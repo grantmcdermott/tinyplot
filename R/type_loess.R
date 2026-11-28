@@ -123,15 +123,22 @@ data_loess = function(span, degree, family, control, se, level, n = 100, weights
                 nd$y = approx(lw$x, lw$y, xout = nd$x, ties = "ordered")$y
                 return(nd)
             }
-            fit = loess(y ~ x, data = dat, span = span, degree = degree, family = family, control = control, weights = .w)
+            # loess() can't handle classed x (e.g., Date, POSIXct), so fit and
+            # predict on numeric x; nd keeps the original class for drawing
+            fit = loess(
+                y ~ x, data = list(x = as.numeric(dat$x), y = dat$y),
+                span = span, degree = degree, family = family,
+                control = control, weights = .w
+            )
+            newx = data.frame(x = as.numeric(nd$x))
             if (se == TRUE) {
-                p = predict(fit, newdata = nd, se = TRUE)
+                p = predict(fit, newdata = newx, se = TRUE)
                 p = ci(p$fit, p$se.fit, conf.level = level, p$df)
                 nd$y = p$estimate
                 nd$ymax = p$conf.high
                 nd$ymin = p$conf.low
             } else {
-                nd$y = predict(fit, nd)
+                nd$y = predict(fit, newx)
             }
             nd
         })

@@ -111,3 +111,10 @@ f = function() {
   plt_add(type = type_loess(span = 0.1), col = "black")
 }
 expect_snapshot_plot(f, label = "model_loess_logx")
+
+# loess() itself can't fit a classed x like Date, so the fit runs on numeric x
+f = function() {
+  aq = transform(airquality, Date = as.Date(paste(1973, Month, Day, sep = "-")))
+  plt(Temp ~ Date, data = aq, type = "loess")
+}
+expect_snapshot_plot(f, label = "model_loess_date")

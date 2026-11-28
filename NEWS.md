@@ -12,6 +12,9 @@ where the formatting is also better._
   labels, which previously ignored it. (#748 @grantmcdermott)
 - `legend` lists that start with a labeller no longer error when the labeller
   is a dictionary with several entries. (#751 @wachtermh)
+- `type_loess()` now works with date-time `x` variables (e.g., `Date` or
+  `POSIXct`), which previously errored because `stats::loess()` doesn't
+  support them. (#754 @grantmcdermott)
 
 ### Internals
 

@@ -141,12 +141,12 @@
 #' demo_plot(theme = "clean", xaxr = 45)
 #' # 2) dynamic theme + labeller function (here: dictionary w/ newline spacing)
 #' dict = c(
-#'   "factor(cyl)4"             = "Manual\n4 Cyclinders",
-#'   "factor(cyl)6"             = "Manual\n6 Cyclinders",
-#'   "factor(cyl)8"             = "Manual\n8 Cyclinders",
-#'   "factor(am)1"              = "Automatic\n4 Cylinders",
-#'   "factor(cyl)6:factor(am)1" = "Automatic\n6 Cylinders",
-#'   "factor(cyl)8:factor(am)1" = "Automatic\n8 Cylinders"
+#'   "factor(cyl)4"             = "Automatic\n4 Cylinders",
+#'   "factor(cyl)6"             = "Automatic\n6 Cylinders",
+#'   "factor(cyl)8"             = "Automatic\n8 Cylinders",
+#'   "factor(am)1"              = "Manual\n4 Cylinders",
+#'   "factor(cyl)6:factor(am)1" = "Manual\n6 Cylinders",
+#'   "factor(cyl)8:factor(am)1" = "Manual\n8 Cylinders"
 #' )
 #' demo_plot(theme = "clean", xaxl = dict)
 #' # 3) dynamic theme + flipped axes

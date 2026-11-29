@@ -15,7 +15,9 @@ Win Builder
 
 ## Reverse dependency checks
 
-TODO: update with revdep results.
+We checked all 20 reverse dependencies on CRAN, comparing R CMD check
+results against the current CRAN version of tinyplot. There were no new
+problems.
 
 P.S. We continue to run a comprehensive test suite comprising hundreds of test
 snapshots (i.e., SVG images) as part of our CI development workflow. See:

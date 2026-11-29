@@ -1,15 +1,8 @@
 ## Overview
 
-**tinyplot** v0.8.0 is a feature release. It adds several new plot types
-(hexbin, tile, heatmap, sina), a new `tinyplot.array()` method, substantial
-facet enhancements, new arguments for ordering and labelling categorical
-variables, performance improvements, and many bug fixes. See NEWS.md for the
-full list of changes.
-
-This release includes one minor breaking change: line types now order
-categorical `x` data by factor levels, rather than order of appearance, for
-consistency with other plot types. The old behaviour remains available via
-an explicit argument.
+**tinyplot** v0.8.1 is a patch release. It fixes several bugs and makes
+grouped and faceted plots faster. There are no breaking changes. See NEWS.md
+for the full list of changes.
 
 ## Test environments
 Arch Linux (local)
@@ -22,12 +15,9 @@ Win Builder
 
 ## Reverse dependency checks
 
-We ran reverse-dependency checks on all 16 CRAN revdeps. All packages that
-could be checked showed no status change from the current CRAN version of
-tinyplot. One package, 'RTMB', failed to install in our CI environment under
-both the old and new versions of tinyplot (identical ERROR, unrelated to this
-submission -- RTMB requires a TMB/C++ toolchain build that did not complete in
-our runner).
+We checked all 20 reverse dependencies on CRAN, comparing R CMD check
+results against the current CRAN version of tinyplot. There were no new
+problems.
 
 P.S. We continue to run a comprehensive test suite comprising hundreds of test
 snapshots (i.e., SVG images) as part of our CI development workflow. See:

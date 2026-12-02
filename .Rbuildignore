@@ -27,5 +27,7 @@ Makefile
 ^.devcontainer
 Rplots.pdf
 ^CLAUDE\.md$
+^AGENTS\.md$
+^context$
 ^.claude/
 ^revdep$

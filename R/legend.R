@@ -188,12 +188,10 @@ legend_outer_margins = function(legend_env, apply = TRUE) {
   legend_env$lmar = lmar
 
   # Without a fresh plot.new() (i.e. a second legend in a multi-legend), the
-  # par(mar) above leaves R's character-size mapping stale until the next
-  # plot.window(), so legend(plot = FALSE) would mis-measure the width.
-  if (!legend_env$new_plot) {
-    u = par("usr")
-    plot.window(u[1:2], u[3:4], xaxs = "i", yaxs = "i")
-  }
+  # par(mar) above leaves R's character-size mapping stale until the
+  # coordinate system is next set, so legend(plot = FALSE) would mis-measure
+  # the width. Re-setting usr refreshes it, and is safe on log axes too.
+  if (!legend_env$new_plot) par(usr = par("usr"))
 
   # Step 2: Measure legend dimensions
   legend_env$dims = measure_fake_legend(legend_env)

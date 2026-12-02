@@ -308,7 +308,9 @@ restore_plot_region = function(mar_before) {
 # still matches, or -- if the user has since changed the arrangement, e.g. with
 # par(mfrow = ...), which moves plt but not mar -- mar itself still does.
 arm_mar_reset = function(mar, plt) {
-  .tinyplot_env[[".mar_pending"]] = list(mar = mar, plt = plt, mar_left = par("mar"))
+  .tinyplot_env[[".mar_pending"]] = list(
+    mar = mar, plt = plt, mar_left = par("mar"), dev = dev.cur()
+  )
   hks = getHook("before.plot.new")
   if (!any(vapply(hks, function(h) isTRUE(attr(h, "tinyplot_mar")), logical(1)))) {
     # first in line, so a theme's own margin hook still has the last word
@@ -325,8 +327,11 @@ reset_pending_mar = function() {
   pending = .tinyplot_env[[".mar_pending"]]
   if (is.null(pending)) return(invisible(NULL))
   .tinyplot_env[[".mar_pending"]] = NULL
-  # par() would *open* a device if the user has closed theirs since
-  if (is.null(dev.list())) return(invisible(NULL))
+  # Only on the device it was armed on: par() would *open* one if the user has
+  # closed theirs since, and another device's margins are none of our business
+  if (is.null(dev.list()) || !identical(dev.cur(), pending[["dev"]])) {
+    return(invisible(NULL))
+  }
   if (all(par("plt") == pending[["plt"]]) || all(par("mar") == pending[["mar_left"]])) {
     par(mar = pending[["mar"]])
   }

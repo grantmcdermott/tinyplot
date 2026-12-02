@@ -2079,8 +2079,10 @@ tinyplot.default = function(
     )
 
     # Our margins stay in place for tinyplot_add() and friends; the next plot
-    # gets the caller's back. (Not if par is restored on exit anyway.)
-    if (!restore.par && is.null(facet) && !isTRUE(all(par("mar") == opar[["mar"]]))) {
+    # gets the caller's back. (Not if par is restored on exit anyway, nor for a
+    # `file` device, which is closed on exit.)
+    if (!restore.par && is.null(facet) && is.null(file) &&
+        !isTRUE(all(par("mar") == opar[["mar"]]))) {
       arm_mar_reset(opar[["mar"]], par("plt"))
     }
   }

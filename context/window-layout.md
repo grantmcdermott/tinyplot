@@ -73,12 +73,17 @@ Consequences to keep in mind:
   user's layout. The split takes `ooma + omar`, so moving soma between the two
   leaves facet geometry unchanged.
 
-- **Re-measuring after `par(mar = ...)` needs a `plot.window()` first.** R
-  doesn't refresh its character-size mapping when `mar` changes, only at the
-  next `plot.new()`/`plot.window()`. So `legend(plot = FALSE)` measured in
-  between gets the width wrong (e.g. 9.018 vs 9.084 lines). A second legend in
-  a multi-legend (`new_plot = FALSE`) hits this; `legend_outer_margins()`
-  refreshes with `plot.window(par("usr"), xaxs = "i", yaxs = "i")`.
+- **Never overwrite `mar` on a legend side with an absolute value.** Set the
+  base value first, then add the soma with `legend_mar()`. E.g. the
+  `has_rhs_axis` reservation (`omar[4] = 2.1`, spineplot) runs *before*
+  `legend_mar()` in `draw_facet_window()`; the other way round, the plot
+  covers a "right!" legend.
+- **Re-measuring after `par(mar = ...)` needs a coordinate refresh first.** R
+  doesn't refresh its character-size mapping when `mar` changes, only when the
+  coordinate system is next set. So `legend(plot = FALSE)` measured in between
+  gets the width wrong (e.g. 9.018 vs 9.084 lines). A second legend in a
+  multi-legend (`new_plot = FALSE`) hits this; `legend_outer_margins()` calls
+  `par(usr = par("usr"))`, which (unlike `plot.window()`) is safe on log axes.
 
 ---
 
@@ -88,8 +93,10 @@ A tinyplot leaves its margins (soma included) in place on exit, so that
 `tinyplot_add()` and low-level calls like `abline()` draw into the same region.
 The *next* plot must start from the caller's margins again:
 
-- `arm_mar_reset(mar, plt)` stores the caller's `mar` plus two sentinels:
-  the `plt` and `mar` we left behind.
+- `arm_mar_reset(mar, plt)` stores the caller's `mar`, the device, and two
+  sentinels: the `plt` and `mar` we left behind. It only ever fires on that
+  device, and isn't armed for a `file` device (closed on exit; its number may
+  be reused).
 - `reset_pending_mar()` restores it if either sentinel still matches. The `mar`
   sentinel covers a user `par(mfrow = ...)` in between, which moves `plt` but
   not `mar`. It runs from a prepended `before.plot.new` hook (base plots) and

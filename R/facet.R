@@ -190,7 +190,7 @@ draw_facet_window = function(
       # the wider axis and reserves dead space on the narrower one.
       .cex_xaxs = get_tpar("cex.xaxs", tpar_list = tpars, default = par("cex.axis"))
       .cex_yaxs = get_tpar("cex.yaxs", tpar_list = tpars, default = par("cex.axis"))
-      omar = legend_mar(dynmar_computed, legend_env)
+      omar = dynmar_computed
       omar[3] = dynmar_computed[3] + (1 + facet_newlines + 0.1) * facet_text
       # Ensure fmar[3] doesn't exceed omar[3] - 0.1, which would make
       # noma[3] negative and get clamped to 0, creating excess top space.
@@ -263,6 +263,9 @@ draw_facet_window = function(
 
       # reserve RHS margin for types with a secondary axis (e.g. spineplot)
       if (isTRUE(type_hints[["has_rhs_axis"]])) omar[4] = 2.1
+      # ... and only then add an outer legend's space, which the override above
+      # would otherwise wipe out (it lives in mar, not oma)
+      omar = legend_mar(omar, legend_env)
 
       # FIXME: Is this causing issues for lhs legends with facet_grid?
       # catch for missing rhs legend
@@ -312,9 +315,11 @@ draw_facet_window = function(
     # Per-side tick-label cex; see the faceted branch above.
     .cex_xaxs = get_tpar("cex.xaxs", tpar_list = tpars, default = par("cex.axis"))
     .cex_yaxs = get_tpar("cex.yaxs", tpar_list = tpars, default = par("cex.axis"))
-    omar = legend_mar(dynmar_computed, legend_env)
-    # reserve RHS margin for types with a secondary axis (e.g. spineplot)
+    omar = dynmar_computed
+    # reserve RHS margin for types with a secondary axis (e.g. spineplot),
+    # then add an outer legend's space on top (see the faceted branch above)
     if (isTRUE(type_hints[["has_rhs_axis"]])) omar[4] = 2.1
+    omar = legend_mar(omar, legend_env)
     if (!is.null(yaxr) || par("las") %in% 1:2) {
       # extra whitespace bump on the y axis
       yaxlabs = axis_tick_labels(

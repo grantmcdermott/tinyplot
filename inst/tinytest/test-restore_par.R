@@ -19,6 +19,9 @@ f1 = function() {
 }
 expect_snapshot_plot(f1, label = "restore_par_bottom")
 
+# With restore.par = FALSE (the default), tinyplot's margins -- incl. the
+# legend's space -- persist until the next plot, so that post-hoc additions
+# line up with the plot region
 f2 = function() {
   tinyplot(
     mpg ~ wt | cyl, mtcars,
@@ -27,7 +30,6 @@ f2 = function() {
     legend = legend("right!", title = "How many cylinders do you have?")
   )
   lines(lowess(mtcars[["wt"]], mtcars[["mpg"]]))
-  plot(1:10)
 }
 expect_snapshot_plot(f2, label = "restore_par_FALSE")
 

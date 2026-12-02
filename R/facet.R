@@ -36,6 +36,8 @@ draw_facet_window = function(
     draw,
     grid,
     has_legend,
+    legend_right = FALSE,
+    legend_env = NULL,
     main,
     sub,
     cap,
@@ -171,7 +173,7 @@ draw_facet_window = function(
     if (isTRUE(attr(facet, "facet_grid"))) {
       fmar[3] = max(0, fmar[3] - facet_text)
       # Indent for RHS facet_grid title strip if "right!" legend
-      if (has_legend && ooma[4] > 0) ooma[4] = ooma[4] + 1
+      if (legend_right) ooma[4] = ooma[4] + 1
     }
     fmar[3] = fmar[3] + facet_newlines * facet_text
 
@@ -188,7 +190,7 @@ draw_facet_window = function(
       # the wider axis and reserves dead space on the narrower one.
       .cex_xaxs = get_tpar("cex.xaxs", tpar_list = tpars, default = par("cex.axis"))
       .cex_yaxs = get_tpar("cex.yaxs", tpar_list = tpars, default = par("cex.axis"))
-      omar = dynmar_computed
+      omar = legend_mar(dynmar_computed, legend_env)
       omar[3] = dynmar_computed[3] + (1 + facet_newlines + 0.1) * facet_text
       # Ensure fmar[3] doesn't exceed omar[3] - 0.1, which would make
       # noma[3] negative and get clamped to 0, creating excess top space.
@@ -310,7 +312,7 @@ draw_facet_window = function(
     # Per-side tick-label cex; see the faceted branch above.
     .cex_xaxs = get_tpar("cex.xaxs", tpar_list = tpars, default = par("cex.axis"))
     .cex_yaxs = get_tpar("cex.yaxs", tpar_list = tpars, default = par("cex.axis"))
-    omar = dynmar_computed
+    omar = legend_mar(dynmar_computed, legend_env)
     # reserve RHS margin for types with a secondary axis (e.g. spineplot)
     if (isTRUE(type_hints[["has_rhs_axis"]])) omar[4] = 2.1
     if (!is.null(yaxr) || par("las") %in% 1:2) {

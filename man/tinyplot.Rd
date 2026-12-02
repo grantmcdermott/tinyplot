@@ -645,10 +645,13 @@ will only depict points.}
 \item{restore.par}{a logical value indicating whether the
 \code{\link[graphics]{par}} settings prior to calling \code{tinyplot} should be
 restored on exit. Defaults to FALSE, which makes it possible to add
-elements to the plot after it has been drawn. However, note the the outer
-margins of the graphics device may have been altered to make space for the
-\code{tinyplot} legend. Users can opt out of this persistent behaviour by
-setting to TRUE instead. See also \link{get_saved_par} for another option to
+elements to the plot after it has been drawn. Note that the inner margins
+(\code{par("mar")}) stay as \code{tinyplot} left them, e.g. with extra space for an
+outer legend, until the next plot is started; the next plot then gets the
+original margins back. Users can opt out of this persistent behaviour by
+setting to TRUE instead. Either way, the device's window arrangement
+(\code{par("mfrow")}, \code{\link[graphics]{layout}}, outer margins) is left
+alone. See also \link{get_saved_par} for another option to
 recover the original \code{\link[graphics]{par}} settings, as well as
 longer discussion about the trade-offs involved.}
 
@@ -668,7 +671,12 @@ corresponding \code{width} and \code{height} arguments below, otherwise will fal
 back to the \code{"file.width"} and \code{"file.height"} values held in
 \code{\link[tinyplot]{tpar}} (i.e., both defaulting to 7 inches, and where
 the default resolution for bitmap files is also specified as 300
-DPI).}
+DPI). Note that \code{file} writes a single plot: the device is closed again
+once the plot is drawn, so it cannot collect several plots (e.g. in a
+\code{par(mfrow = ...)} or \code{\link[graphics]{layout}} arrangement) or
+layers added later via \code{\link{tinyplot_add}}. For those, open and close the
+device yourself, e.g.
+\verb{png("plots.png"); par(mfrow = c(1, 2)); plt(...); plt(...); dev.off()}.}
 
 \item{width}{numeric giving the plot width in inches. Together with \code{height},
 typically used in conjunction with the \code{file} argument above, overriding the

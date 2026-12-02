@@ -244,55 +244,28 @@ swap_columns = function(dp, a, b) {
 }
 
 
-#' Restore outer margin defaults
+# Graphical parameters that describe the device's window arrangement. Setting
+# any of oma/omd/omi, even to its current value, makes R jump to the last figure
+# of an mfrow/layout arrangement; setting mfrow/mfcol replaces a user's layout()
+# outright; and setting fig/fin starts a single-figure page. The rest (mfg and
+# the derived pin/plt) only make sense alongside those. So when restoring a
+# saved par() list we leave all of them alone and let mar/mai carry the plot
+# region. (#329, #426)
+layout_pars = c("fig", "fin", "mfcol", "mfg", "mfrow", "oma", "omd", "omi",
+                "pin", "plt")
+
+#' Drop window-arrangement parameters from a saved par() list
 #'
-#' @description Resets the outer margin display (omd) to default full device.
-#'   Used to clean up after legend drawing that may have adjusted margins.
+#' @param op A list of graphical parameters, e.g. from
+#'   `par(no.readonly = TRUE)`.
 #'
-#' @returns NULL (called for side effect of resetting par("omd"))
+#' @returns `op` without the parameters in `layout_pars`, so that `par(op)`
+#'   restores the plotting state without disturbing an `mfrow`/`layout()`
+#'   arrangement.
 #'
 #' @keywords internal
-restore_margin_outer = function() {
-  par(omd = c(0, 1, 0, 1))
-}
-
-
-#' Restore inner margin defaults
-#'
-#' @description Resets inner margins that may have been adjusted for legend
-#'   placement. Handles special cases for each margin side and checks for
-#'   custom mfrow layouts.
-#'
-#' @param ooma Outer margins (from par("oma"))
-#' @param topmar_epsilon Small epsilon value for top margin adjustment (default 0.1)
-#'
-#' @returns NULL (called for side effect of resetting par("mar"))
-#'
-#' @keywords internal
-restore_margin_inner = function(ooma, topmar_epsilon = 0.1) {
-  ooma = par("oma")
-  omar = par("mar")
-
-  # omd reset (from restore_margin_outer) clears oma as a side-effect, so
-  # detect dirty margins directly from mar values rather than relying on oma.
-  top_dirty = omar[3] > 4.1
-  right_dirty = omar[4] == 0
-  left_dirty = ooma[2] != 0 && omar[2] == par("mgp")[1] + 1 * par("cex.lab")
-  bottom_dirty = ooma[1] != 0 && omar[1] == par("mgp")[1] + 1 * par("cex.lab")
-
-  if (!any(ooma != 0) && !top_dirty && !right_dirty) return(invisible(NULL))
-
-  # Restore inner margin defaults (in case affected by preceding tinyplot call)
-  if (bottom_dirty) omar[1] = 5.1
-  if (left_dirty) omar[2] = 4.1
-  if (top_dirty) omar[3] = 4.1
-  if (right_dirty) omar[4] = 2.1
-  par(mar = omar)
-
-  # Restore outer margin defaults (with a catch for custom mfrow plots)
-  if (all(par("mfrow") == c(1, 1))) {
-    par(omd = c(0, 1, 0, 1))
-  }
+par_safe = function(op) {
+  op[setdiff(names(op), layout_pars)]
 }
 
 
@@ -323,10 +296,19 @@ restore_plot_region = function(mar_before) {
   dplt = .tinyplot_env[[".saved_par_after"]][["plt"]]
   if (is.null(dplt) || all(par("plt") == dplt)) return(invisible(NULL))
   par(plt = dplt)
-  # Arm the reset for the next plot.new(). `dplt` doubles as the sentinel: mar
-  # and plt are derived from each other, so plt still matching on the way out
-  # means nothing else has claimed the margins since.
-  .tinyplot_env[[".mar_pending"]] = list(mar = mar_before, plt = dplt)
+  arm_mar_reset(mar_before, dplt)
+}
+
+
+# Hand `mar` back at the next plot.new(). A tinyplot leaves its own margins in
+# place on exit (they include e.g. an outer legend's space), so that
+# tinyplot_add() and low-level calls like abline() still draw into the same
+# region; the next plot then starts from `mar` again. The sentinel is that
+# nothing else has claimed the margins since: either `plt` (derived from mar)
+# still matches, or -- if the user has since changed the arrangement, e.g. with
+# par(mfrow = ...), which moves plt but not mar -- mar itself still does.
+arm_mar_reset = function(mar, plt) {
+  .tinyplot_env[[".mar_pending"]] = list(mar = mar, plt = plt, mar_left = par("mar"))
   hks = getHook("before.plot.new")
   if (!any(vapply(hks, function(h) isTRUE(attr(h, "tinyplot_mar")), logical(1)))) {
     # first in line, so a theme's own margin hook still has the last word
@@ -336,19 +318,29 @@ restore_plot_region = function(mar_before) {
 }
 
 
-# Installed once by restore_plot_region() and then left registered, so that
+# Apply a pending margin hand-back now. Called by the hook below, and directly
+# at the start of each new tinyplot() so that everything it measures before its
+# first plot.new() already sees the handed-back margins.
+reset_pending_mar = function() {
+  pending = .tinyplot_env[[".mar_pending"]]
+  if (is.null(pending)) return(invisible(NULL))
+  .tinyplot_env[[".mar_pending"]] = NULL
+  # par() would *open* a device if the user has closed theirs since
+  if (is.null(dev.list())) return(invisible(NULL))
+  if (all(par("plt") == pending[["plt"]]) || all(par("mar") == pending[["mar_left"]])) {
+    par(mar = pending[["mar"]])
+  }
+  invisible(NULL)
+}
+
+
+# Installed once by arm_mar_reset() and then left registered, so that
 # re-arming is a bare assignment. Every tinyplot_add() layer re-enters
 # restore_plot_region() -- the theme rollback resets `plt` just beforehand --
 # and setHook()/getHook() churn on each of them measurably outweighs leaving
 # an inert closure in place. A no-op unless some plot has armed it.
 mar_reset_hook = structure(
-  function() {
-    pending = .tinyplot_env[[".mar_pending"]]
-    if (is.null(pending)) return(invisible(NULL))
-    .tinyplot_env[[".mar_pending"]] = NULL
-    if (all(par("plt") == pending[["plt"]])) par(mar = pending[["mar"]])
-    invisible(NULL)
-  },
+  function() reset_pending_mar(),
   tinyplot_mar = TRUE
 )
 

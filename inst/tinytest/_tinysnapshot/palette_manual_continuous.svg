@@ -43,17 +43,8 @@
 <line x1='449.75' y1='238.13' x2='453.35' y2='238.13' style='stroke-width: 0.75; stroke: #FFFFFF;' />
 <line x1='449.75' y1='220.68' x2='453.35' y2='220.68' style='stroke-width: 0.75; stroke: #FFFFFF;' />
 <text x='435.35' y='191.44' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='64.69px' lengthAdjust='spacingAndGlyphs'>Sepal.Width</text>
-</g>
-<defs>
-  <clipPath id='cpMC4wMHw0MTguMDd8MC4wMHw1MDQuMDA='>
-    <rect x='0.00' y='0.00' width='418.07' height='504.00' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMC4wMHw0MTguMDd8MC4wMHw1MDQuMDA=)'>
 <text x='238.56' y='485.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='67.36px' lengthAdjust='spacingAndGlyphs'>Petal.Length</text>
 <text transform='translate(12.96,244.80) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='70.70px' lengthAdjust='spacingAndGlyphs'>Sepal.Length</text>
-</g>
-<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
 <line x1='72.34' y1='430.56' x2='410.41' y2='430.56' style='stroke-width: 0.75;' />
 <line x1='72.34' y1='430.56' x2='72.34' y2='437.76' style='stroke-width: 0.75;' />
 <line x1='128.68' y1='430.56' x2='128.68' y2='437.76' style='stroke-width: 0.75;' />
@@ -212,7 +203,7 @@
 <circle cx='314.62' cy='216.13' r='2.70' style='stroke-width: 0.75; stroke: #5054BE;' />
 <circle cx='325.89' cy='206.58' r='2.70' style='stroke-width: 0.75; stroke: #5D4CC6;' />
 <circle cx='393.51' cy='91.91' r='2.70' style='stroke-width: 0.75; stroke: #286FA4;' />
-<circle cx='404.77' cy='91.91' r='2.70' style='stroke-width: 0.75; stroke: #773BD6;' />
+<circle cx='404.78' cy='91.91' r='2.70' style='stroke-width: 0.75; stroke: #773BD6;' />
 <circle cx='297.72' cy='254.36' r='2.70' style='stroke-width: 0.75; stroke: #9328E7;' />
 <circle cx='337.16' cy='168.36' r='2.70' style='stroke-width: 0.75; stroke: #5054BE;' />
 <circle cx='292.08' cy='292.58' r='2.70' style='stroke-width: 0.75; stroke: #6A43CE;' />

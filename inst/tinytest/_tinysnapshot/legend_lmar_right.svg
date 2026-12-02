@@ -38,17 +38,8 @@
 <text x='479.66' y='256.13' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>7</text>
 <text x='479.66' y='270.53' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>8</text>
 <text x='479.66' y='284.93' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>9</text>
-</g>
-<defs>
-  <clipPath id='cpMC4wMHw0MzYuNDZ8MC4wMHw1MDQuMDA='>
-    <rect x='0.00' y='0.00' width='436.46' height='504.00' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMC4wMHw0MzYuNDZ8MC4wMHw1MDQuMDA=)'>
 <text x='247.75' y='485.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='21.34px' lengthAdjust='spacingAndGlyphs'>Day</text>
 <text transform='translate(12.96,244.80) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='29.34px' lengthAdjust='spacingAndGlyphs'>Temp</text>
-</g>
-<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
 <line x1='61.37' y1='430.56' x2='410.83' y2='430.56' style='stroke-width: 0.75;' />
 <line x1='61.37' y1='430.56' x2='61.37' y2='437.76' style='stroke-width: 0.75;' />
 <line x1='119.61' y1='430.56' x2='119.61' y2='437.76' style='stroke-width: 0.75;' />
@@ -236,7 +227,7 @@
 <circle cx='410.83' cy='316.12' r='2.70' style='stroke-width: 0.75; stroke: #28E2E5;' />
 </g>
 <g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
-<polygon points='0.00,504.00 436.46,504.00 436.46,0.00 0.00,0.00 ' style='stroke-width: 0.75; stroke: #0000FF; stroke-dasharray: 4.00,4.00;' />
+<polygon points='0.00,504.00 504.00,504.00 504.00,0.00 0.00,0.00 ' style='stroke-width: 0.75; stroke: #0000FF; stroke-dasharray: 4.00,4.00;' />
 </g>
 </g>
 </svg>

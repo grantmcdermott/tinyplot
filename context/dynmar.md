@@ -3,7 +3,8 @@
 Quick reference for tinyplot's dynamic margin system. For the full derivation
 with empirical methodology and diagnostic scripts, see `dynmar-internals.md`.
 
-Last checked against the code: 2026-12-02 (main @ 446e87a0). Formulas are
+Last checked against the code: 2026-12-02 (main @ 446e87a0; outer-legend
+sections updated for #329). Formulas are
 stable; if a function name below no longer exists, trust the code.
 
 ---
@@ -222,10 +223,10 @@ output.
 
 ### The "top!" problem (solved in #605)
 
-"top!" can't use `oma[3]` (like "bottom!" uses `oma[1]`) because the desired
-stacking is title → legend → plot. If the legend were in `oma[3]` it would
-render ABOVE the title (oma is the outermost layer). So both title and legend
-must share `mar[3]`.
+"top!" shares `mar[3]` with the title, because the desired stacking is
+title → legend → plot. (Historically the other outer legends used `oma`;
+since #329 they all keep their space in `mar` too, but only "top!" has to
+coexist with a title on its side. See `window-layout.md`.)
 
 This creates a conflict with `recordGraphics`: `tinylegend`'s replay resets
 `omar` to `omar_base` and adds `soma` (legend height). If `omar_base` is just
@@ -244,7 +245,8 @@ Pass the pre-computed `dynmar_computed[3]` into the legend system as
 `dynmar_title_mar`. When set:
 - `tinylegend` uses `omar[3] = dynmar_title_mar + soma` (not `omar_base + soma`)
 - After `draw_legend`, update `dynmar_computed[3] = par("mar")[3] - whtsbp[3]`
-- Skip `oma[3] += topmar_epsilon` (it would shift the figure region down)
+- The legend still sits `topmar_epsilon` (0.1 lines) above the plot via its
+  inset (`measure_legend_inset()`); that epsilon no longer touches `oma`
 
 This gives structurally identical title-to-device-edge distance:
 ```
@@ -253,12 +255,16 @@ distance = mar[3] - line_main = (dynmar_computed[3] + soma) - (soma + gap_main -
 ```
 Same formula as the "right!" case: `dynmar_computed[3] - (gap_main - 0.1)`.
 
-### `par(omd = c(0,1,0,1))` clears `par("oma")`
+### Other outer legends carry their soma in `mar` too
 
-This is an undocumented R side-effect. `restore_margin_outer()` calls
-`par(omd = ...)` which zeroes `oma`. So `restore_margin_inner()` can't rely
-on `oma` to detect dirty state from a previous plot — detect from `mar` values
-directly instead (e.g., `mar[3] > 4.1` means a previous "top!" inflated it).
+"right!", "left!" and "bottom!" add their soma to that side's `mar`
+(`apply_legend_soma()`), recorded as `legend_env$mar_added`. `dynmar_computed`
+itself stays *without* it: `legend_mar()` adds it back where the margins are
+reinstated after `draw_legend` and in `draw_facet_window()`, both inside
+`recordGraphics()`, because the soma is re-measured on resize and is not
+exactly size-invariant (e.g. under `tinytheme("clean")`).
+Margins left over from a previous plot are handed back by
+`reset_pending_mar()`, not guessed from magic values. See `window-layout.md`.
 
 ### Subtitle with side.sub = 3
 

@@ -4,6 +4,34 @@ _If you are viewing this file on CRAN, please check the
 [latest NEWS](https://grantmcdermott.com/tinyplot/NEWS.html) on our website
 where the formatting is also better._
 
+## Development version
+
+### Bug fixes
+
+- Plots with an outer legend (`"right!"`, `"bottom!"`, etc.) now respect the
+  user's window arrangement, so they work inside `layout()` and
+  `par(mfrow = ...)` grids. Previously each such plot jumped to the last cell
+  of the arrangement, because the legend's space was reserved via the outer
+  margins (`par("oma")`), and setting those makes base R eject any
+  multi-figure arrangement. The legend's space now lives in the plot's own
+  inner margins instead. Similarly, `restore.par = TRUE` no longer resets a
+  user's `layout()`, and a plot's legend margins no longer leak into the next
+  plot. (#329 @grantmcdermott)
+- Related outer legend fixes that fall out of the above (#329
+  @grantmcdermott):
+  - Long titles are no longer clipped at the edge of a `"right!"` legend's
+    space.
+  - The gap between the plot and an outer legend is now exactly `lmar[1]`
+    under themes like `"basic"`, instead of 0.1 lines wider.
+  - `"top!"` legends under dynamic themes without a title no longer get 0.1
+    lines of extra space above them.
+  - The second legend of a dual legend (e.g. bubble plots) is now measured
+    correctly.
+- `file` no longer carries the current device's window arrangement (e.g.
+  `par(mfrow = ...)`) over to the new file device, which wrote the plot into
+  a fraction of the canvas. The `file` docs now explain how to save several
+  plots or layers to one file instead. (#426 @grantmcdermott)
+
 ## v0.8.1
 
 ### Bug fixes

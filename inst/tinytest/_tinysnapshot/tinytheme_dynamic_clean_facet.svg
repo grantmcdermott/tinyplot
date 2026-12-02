@@ -41,13 +41,6 @@
 <line x1='473.29' y1='227.82' x2='476.89' y2='227.82' style='stroke-width: 0.75; stroke: #FFFFFF;' />
 <text x='458.89' y='197.71' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='22.02px' lengthAdjust='spacingAndGlyphs'>disp</text>
 <text x='64.79' y='36.29' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='113.78px' lengthAdjust='spacingAndGlyphs'>Works with facets too</text>
-</g>
-<defs>
-  <clipPath id='cpMC4wMHw0NDEuNjF8MC4wMHw1MDQuMDA='>
-    <rect x='0.00' y='0.00' width='441.61' height='504.00' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMC4wMHw0NDEuNjF8MC4wMHw1MDQuMDA=)'>
 <text x='64.79' y='20.45' style='font-size: 14.40px; font-weight: bold; font-family: "Liberation Sans";' textLength='351.91px' lengthAdjust='spacingAndGlyphs'>Dynamic plot adjustment and whitespace reduction</text>
 <text x='253.20' y='499.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='56.02px' lengthAdjust='spacingAndGlyphs'>I(hp * 100)</text>
 <text transform='translate(12.96,243.51) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='72.69px' lengthAdjust='spacingAndGlyphs'>I(mpg * 1000)</text>

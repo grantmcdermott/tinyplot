@@ -60,6 +60,8 @@ draw_facet_window(
   draw,
   grid,
   has_legend,
+  legend_right = FALSE,
+  legend_env = NULL,
   main,
   sub,
   cap,

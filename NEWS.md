@@ -38,9 +38,15 @@ where the formatting is also better._
   `restore.par = TRUE` now restores the plot region under an ephemeral theme,
   instead of leaving the themed plot's region in place. (#761
   @grantmcdermott)
-- After tinyplot is reloaded within a session (e.g. with
-  `pkgload::load_all()`), a base plot following a themed tinyplot no longer
-  inherits the themed plot's region. (#761 @grantmcdermott)
+
+### Documentation
+
+- `restore.par` is superseded. Since `tinyplot` now hands its margins back
+  when the next plot starts, there is rarely a reason to restore them on exit,
+  which also stops later annotations from lining up with the plot. The
+  argument still works, but may be deprecated in a future release. The
+  `get_saved_par()` docs and examples are updated to match. (#761
+  @grantmcdermott)
 
 ## v0.8.1
 

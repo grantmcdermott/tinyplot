@@ -4,7 +4,7 @@ How tinyplot shares the device with a user's `par(mfrow = ...)` or `layout()`
 arrangement, and which graphical parameters it must never write. Read before
 changing outer legends, facet arrangement, `restore.par`, or `setup_device()`.
 
-Last checked against the code: 2026-12-02 (branch fix/layout-safe-legends).
+Last checked against the code: 2026-12-03 (branch fix/layout-safe-legends).
 
 ---
 
@@ -93,17 +93,67 @@ A tinyplot leaves its margins (soma included) in place on exit, so that
 `tinyplot_add()` and low-level calls like `abline()` draw into the same region.
 The *next* plot must start from the caller's margins again:
 
-- `arm_mar_reset(mar, plt)` stores the caller's `mar`, the device, and two
-  sentinels: the `plt` and `mar` we left behind. Resets are kept per device,
-  so a plot on another device in between doesn't lose this one's, and one
-  only ever fires on its own device. A closed device's reset is dropped at
-  the next check, and none is armed for a `file` device (closed on exit; its
-  number may be reused).
-- `reset_pending_mar()` restores it if either sentinel still matches. The `mar`
-  sentinel covers a user `par(mfrow = ...)` in between, which moves `plt` but
-  not `mar`. It runs from a prepended `before.plot.new` hook (base plots) and
-  directly at the start of `tinyplot.default()`, before anything is measured.
-- A user's explicit `par(mar = ...)` changes both sentinels, so it wins.
+- `arm_mar_reset(mar)` stores the caller's `mar` and the device, and
+  `refresh_pending_mar()` adds three sentinels describing the state we left
+  behind: `mar`, `plt`, and the arrangement cell (`layout_signature()`:
+  `fig`, `mfg`, `mfrow`, `oma`). Resets are kept per device, so a plot on
+  another device in between doesn't lose this one's, and one only ever fires
+  on its own device. A closed device's reset is dropped at the next check,
+  and none is armed for a `file` device (closed on exit; its number may be
+  reused).
+- `reset_pending_mar()` runs from a prepended `before.plot.new` hook (base
+  plots) and directly at the start of `tinyplot.default()`, before anything is
+  measured. Sentinels are compared with `near_equal()` (absolute 1e-8), never
+  `==`: a replay leaves floating-point noise (~1e-15) in `mar`.
+  - `mar` changed: the user set it, theirs wins. Do nothing.
+  - Otherwise restore the caller's `mar`. That recomputes `plt`, which is right
+    if nothing changed or the user moved to another cell (`par(mfrow = ...)`,
+    `layout()`: `plt` and the cell move, `mar` doesn't).
+  - If `plt` changed but the cell did not, the user set an explicit region
+    (`par(plt = ...)`, `par(pin = ...)`): put it back after restoring `mar`.
+    Restoring `mar` regardless matters. Skipping it lets the next tinyplot
+    start from the legend's margins, and "top!" then adds its space again
+    on every plot (8.2, 12.3, 16.4, ... lines).
+
+### Replays (window resize, `replayPlot()`, recorded plots)
+
+Base `plot.new()` entries in the display list replay at C level and never
+run R hooks, but `tinylegend()` sits inside `recordGraphics()` and calls
+`plot.new()` itself, on every replay, at any size. Two rules follow:
+
+- **Internal `plot.new()` calls leave the hand-back hook out.**
+  `tinylegend()` filters it from the hook list (`is_mar_reset_hook()`) for its
+  redraw. Otherwise a replay uses up the reset part-way through, and the next
+  plot inherits the legend's margins. A `dev.size()` check cannot replace
+  this: same-size replays (`replayPlot()`, printing a recorded plot) hit it
+  too. (Positron's Ark device does not replay in R on a pane resize at all.)
+- **The sentinels are refreshed at the end of every replay.** A resize
+  re-measures the legend (its space shifted by ~0.02 lines on Quartz) and
+  changes `plt`, so sentinels from the original draw no longer match.
+  `record_mar_refresh()` records `refresh_pending_mar()` on the display list
+  after the plot, so it runs last. It only updates an existing entry, never
+  creates one, so a replay onto another device can't arm that device.
+
+For the same reason, `restore_plot_region()` (#629: under an ephemeral theme,
+put the drawn-into region back on exit) sets `plt` inside `recordGraphics()`,
+reading it from `.saved_par_after`, which the replay has just re-recorded. A
+plain `par(plt = ...)` would be recorded with the original size's values,
+and a resize would end in the old region, so additions after it misalign.
+
+### `restore.par = TRUE`
+
+No hand-back is armed, and `restore_plot_region()` is skipped: the caller's
+state comes back on exit and no additions are expected. An explicit plot
+region on entry (`plt_is_explicit()`: `plt` differs from what `mai`/`fin`
+imply) is put back last, after the theme rollback, because `par_safe()` has to
+leave `plt` alone for the derived case.
+
+### Reloading the namespace
+
+The hook is a closure in the namespace. `install_mar_reset_hook()` replaces
+any `tinyplot_mar` hook that isn't the current one, and `.onUnload()` removes
+it. Otherwise a hook from an earlier `pkgload::load_all()` stays registered,
+reads the old namespace's state, and the hand-back silently stops working.
 
 This replaced the old `restore_margin_inner()`/`restore_margin_outer()`
 heuristics, which guessed "dirty" margins from magic values (`mar[4] == 0`,

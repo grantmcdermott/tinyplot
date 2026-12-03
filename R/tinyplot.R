@@ -985,9 +985,22 @@ tinyplot.default = function(
           tinytheme(ptheme)
         }
         reset_tpar(ptpar)
-        restore_plot_region(opar[["mar"]]) # See #629
+        # Keep the drawn-into region for later additions (#629) -- unless
+        # restore.par = TRUE, which promises the caller's state on exit and
+        # expects no additions.
+        if (!restore.par) restore_plot_region(opar[["mar"]])
       }, add = TRUE)
     }
+  }
+
+  # restore.par = TRUE and an explicit plot region on entry (par(plt = ...) or
+  # par(pin = ...)): par_safe() leaves plt alone, so that a margin-derived
+  # region doesn't follow the user into the next layout cell. An explicit
+  # one should come back, as base R keeps it until mar is next set.
+  # Registered after the theme rollback above, which resets mar, so that it
+  # runs after it.
+  if (restore.par && is.null(facet) && plt_is_explicit(opar)) {
+    on.exit(par(plt = opar[["plt"]]), add = TRUE)
   }
 
   #
@@ -2082,8 +2095,9 @@ tinyplot.default = function(
     # gets the caller's back. (Not if par is restored on exit anyway, nor for a
     # `file` device, which is closed on exit.)
     if (!restore.par && is.null(facet) && is.null(file) &&
-        !isTRUE(all(par("mar") == opar[["mar"]]))) {
-      arm_mar_reset(opar[["mar"]], par("plt"))
+        !near_equal(par("mar"), opar[["mar"]])) {
+      arm_mar_reset(opar[["mar"]])
+      record_mar_refresh()
     }
   }
   

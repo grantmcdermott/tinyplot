@@ -128,3 +128,15 @@
     "ypad_user"
   ))
 }
+
+#' Operations on package unload
+#' @param libpath library path
+#' @keywords internal
+#' @noRd
+.onUnload = function(libpath) {
+  # Remove the margin hand-back hook (see arm_mar_reset()). Left behind, it
+  # would keep reading this namespace's state after a reload.
+  hks = getHook("before.plot.new")
+  ours = vapply(hks, is_mar_reset_hook, logical(1))
+  if (any(ours)) setHook("before.plot.new", hks[!ours], action = "replace")
+}

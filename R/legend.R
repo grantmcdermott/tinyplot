@@ -303,9 +303,23 @@ tinylegend = function(legend_env) {
 
   # Refresh plot area for exact inset spacing
   # (Uses hook to preserve existing plot with par(new = TRUE))
+  # The margin hand-back hook is left out: it belongs to the user's next plot,
+  # not to this internal redraw. This code also runs on every display-list
+  # replay (e.g. a window resize), where the hook would otherwise use up the
+  # pending reset before the plot has finished replaying. See
+  # reset_pending_mar().
   oldhook = getHook("before.plot.new")
-  setHook("before.plot.new", function() par(new = TRUE), action = "append")
-  setHook("before.plot.new", function() par(mar = legend_env$omar), action = "append")
+  setHook(
+    "before.plot.new",
+    c(
+      Filter(Negate(is_mar_reset_hook), oldhook),
+      list(
+        function() par(new = TRUE),
+        function() par(mar = legend_env$omar)
+      )
+    ),
+    action = "replace"
+  )
   plot.new()
   setHook("before.plot.new", oldhook, action = "replace")
 

@@ -25,5 +25,11 @@ or \code{type_text(xpd = NA)}). See #629.
 Fix: put the original (drawn-into) region back, then hand \code{mar_before}
 back at the next \code{plot.new()} so the theme's margins don't leak into the
 following plot.
+
+The region is put back inside \code{recordGraphics()}. A plain
+\code{par(plt = ...)} would be recorded on the display list with this size's
+values, so a replay at another size (e.g. a window resize) would end in
+the old region. The recorded version re-reads the region from
+\code{.saved_par_after}, which the replay has just re-recorded at the new size.
 }
 \keyword{internal}

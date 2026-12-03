@@ -460,15 +460,19 @@
 #'   simply captured and evaluated as-is within `tinyplot()` and thus has
 #'   access to the local definition of all variables such as `x`, `y`, etc.
 #'   See Examples.
-#' @param restore.par a logical value indicating whether the
+#' @param restore.par (Superseded) a logical value indicating whether the
 #'   \code{\link[graphics]{par}} settings prior to calling `tinyplot` should be
-#'   restored on exit. Defaults to FALSE, which makes it possible to add
-#'   elements to the plot after it has been drawn. However, note the the outer
-#'   margins of the graphics device may have been altered to make space for the
-#'   `tinyplot` legend. Users can opt out of this persistent behaviour by
-#'   setting to TRUE instead. See also [get_saved_par] for another option to
-#'   recover the original \code{\link[graphics]{par}} settings, as well as
-#'   longer discussion about the trade-offs involved.
+#'   restored on exit. Defaults to FALSE. This is rarely needed now: `tinyplot`
+#'   keeps its inner margins (`par("mar")`, e.g. with extra space for an outer
+#'   legend) only until the next plot is started, which then gets the original
+#'   margins back. In the meantime, annotations like
+#'   \code{\link[graphics]{abline}} line up with the plot. Setting to TRUE
+#'   restores the original settings on exit instead, so such annotations no
+#'   longer line up. Kept for backwards compatibility, but may be deprecated in
+#'   a future release. Either way, the device's window arrangement
+#'   (`par("mfrow")`, \code{\link[graphics]{layout}}, outer margins) is left
+#'   alone. See also [get_saved_par] to recover the original
+#'   \code{\link[graphics]{par}} settings.
 #' @param empty logical indicating whether the interior plot region should be
 #'  left empty. The default is `FALSE`. Setting to `TRUE` has a similar effect
 #'  to invoking `type = "n"` above, except that any legend artifacts owing to a
@@ -492,7 +496,12 @@
 #'   back to the `"file.width"` and `"file.height"` values held in
 #'   \code{\link[tinyplot]{tpar}} (i.e., both defaulting to 7 inches, and where
 #'   the default resolution for bitmap files is also specified as 300
-#'   DPI).
+#'   DPI). Note that `file` writes a single plot: the device is closed again
+#'   once the plot is drawn, so it cannot collect several plots (e.g. in a
+#'   `par(mfrow = ...)` or \code{\link[graphics]{layout}} arrangement) or
+#'   layers added later via [`tinyplot_add`]. For those, open and close the
+#'   device yourself, e.g.
+#'   `png("plots.png"); par(mfrow = c(1, 2)); plt(...); plt(...); dev.off()`.
 #' @param width numeric giving the plot width in inches. Together with `height`,
 #'  typically used in conjunction with the `file` argument above, overriding the
 #'  default values held in `tpar("file.width", "file.height")`. If either `width`
@@ -901,13 +910,23 @@ tinyplot.default = function(
     }
   }
 
+  # A new plot starts from the margins the previous tinyplot found, not the
+  # ones it left behind (e.g. with an outer legend's space). See arm_mar_reset().
+  if (!add) reset_pending_mar()
+
   # Save current graphical parameters
   opar = par(no.readonly = TRUE)
   if (restore.par || !is.null(facet)) {
     if (!is.null(file) || !is.null(width) || !is.null(height)) {
       opar$new = FALSE # catch for some interfaces
     }
-    on.exit(par(opar), add = TRUE)
+    # Restoring the window arrangement would break a user's mfrow/layout(), so
+    # leave it alone -- except under facets, which set up their own mfrow.
+    if (is.null(facet)) {
+      on.exit(par(par_safe(opar)), add = TRUE)
+    } else {
+      on.exit(par(opar), add = TRUE)
+    }
   }
   set_saved_par(when = "before", opar)
 
@@ -967,9 +986,22 @@ tinyplot.default = function(
           tinytheme(ptheme)
         }
         reset_tpar(ptpar)
-        restore_plot_region(opar[["mar"]]) # See #629
+        # Keep the drawn-into region for later additions (#629) -- unless
+        # restore.par = TRUE, which promises the caller's state on exit and
+        # expects no additions.
+        if (!restore.par) restore_plot_region(opar[["mar"]])
       }, add = TRUE)
     }
+  }
+
+  # restore.par = TRUE and an explicit plot region on entry (par(plt = ...) or
+  # par(pin = ...)): par_safe() leaves plt alone, so that a margin-derived
+  # region doesn't follow the user into the next layout cell. An explicit
+  # one should come back, as base R keeps it until mar is next set.
+  # Registered after the theme rollback above, which resets mar, so that it
+  # runs after it.
+  if (restore.par && is.null(facet) && plt_is_explicit(opar)) {
+    on.exit(par(plt = opar[["plt"]]), add = TRUE)
   }
 
   #
@@ -1378,12 +1410,14 @@ tinyplot.default = function(
     )
     if (.ymgp_shift > 0) .dyn[2] = .dyn[2] - .ymgp_shift
     # Drop the theme's baseline padding on outer-legend sides so the plot
-    # region meets the legend's oma flush. Only .theme_mar is zeroed — the
+    # region meets the legend's space flush. Only .theme_mar is zeroed — the
     # axis-driven bumps in .dyn (tick rows, axis labels, main/sub) are kept
     # so that "left!" and "bottom!" legends don't collide with axis content.
-    # Exception: "top!" lives in mar[3] (not oma), so keep the baseline padding.
-    .outer_sides_oma = .outer_sides & c(TRUE, TRUE, FALSE, TRUE)
-    .theme_mar[.outer_sides_oma] = 0
+    # The legend's own space is added to these sides once it has been
+    # measured (see legend_mar() below). Exception: "top!" shares mar[3] with
+    # the title, so keep the baseline padding there.
+    .outer_sides_flush = .outer_sides & c(TRUE, TRUE, FALSE, TRUE)
+    .theme_mar[.outer_sides_flush] = 0
 
     # whtsbp uses strwidth(units="figure") + grconvertX("nfc" → "lines"),
     # both of which give device-default font metrics without requiring
@@ -1567,6 +1601,7 @@ tinyplot.default = function(
   # bands laid out left-to-right just runs it backwards. Drop the hint.
   if (isTRUE(flip)) type_hints[["legend_reversed"]] = NULL
 
+  legend_env = NULL
   if (legend_draw_flag && !identical(legend_args[["x"]], "direct")) {
     if (!multi_legend) {
       ## simple case: single legend only
@@ -1600,17 +1635,8 @@ tinyplot.default = function(
     }
 
     has_legend = TRUE
+    legend_env = get_environment_variable(".last_legend_env")
     } else if (legend_args[["x"]] %in% c("none", "direct") && !isTRUE(add)) {
-    omar = par("mar")
-    ooma = par("oma")
-    topmar_epsilon = 0.1
-
-    # Catch to avoid recursive offsets, e.g. repeated tinyplot calls with
-    # "bottom!" legend position.
-    restore_margin_inner(ooma)
-    # clean up for now
-    rm(omar, ooma, topmar_epsilon)
-
     # Draw new plot
     plot.new()
   }
@@ -1637,7 +1663,16 @@ tinyplot.default = function(
       if (has_legend && .outer_sides[3]) {
         dynmar_computed[3] = par("mar")[3] - .whtsbp[3]
       }
-      par(mar = dynmar_computed + .whtsbp)
+      # An outer legend on the bottom/left/right keeps its space in that
+      # side's mar (see apply_legend_soma()), so add it back to the margins
+      # reinstated here -- in recordGraphics(), since the legend re-measures
+      # it on a resize. draw_facet_window() does the same.
+      recordGraphics(
+        par(mar = legend_mar(dynmar_computed, legend_env) + .whtsbp),
+        list = list(dynmar_computed = dynmar_computed,
+                    legend_env = legend_env, .whtsbp = .whtsbp),
+        env = getNamespace("tinyplot")
+      )
       if (!is.null(xlim) && !is.null(ylim)) {
         plot.window(xlim = xlim, ylim = ylim,
                   xaxs = if (is.null(xpad)) par("xaxs") else "i",
@@ -1737,6 +1772,9 @@ tinyplot.default = function(
     dl_overshoot = dl_label_lines * cex_fct_adj * 0.5
   }
 
+  # A "right!" legend: facet grids indent their RHS strip titles past it.
+  legend_right = has_legend && grepl("right!$", legend_args[["x"]] %||% "")
+
   facet_window_args = recordGraphics(
     draw_facet_window(
       add = add,
@@ -1764,6 +1802,8 @@ tinyplot.default = function(
       draw = draw,
       grid = grid,
       has_legend = has_legend,
+      legend_right = legend_right,
+      legend_env = legend_env,
       main = main,
       sub = sub,
       cap = cap,
@@ -1800,6 +1840,8 @@ tinyplot.default = function(
       draw = draw,
       grid = grid,
       has_legend = has_legend,
+      legend_right = legend_right,
+      legend_env = legend_env,
       main = main,
       sub = sub,
       cap = cap,
@@ -2049,6 +2091,15 @@ tinyplot.default = function(
       list = list(),
       env = getNamespace('tinyplot')
     )
+
+    # Our margins stay in place for tinyplot_add() and friends; the next plot
+    # gets the caller's back. (Not if par is restored on exit anyway, nor for a
+    # `file` device, which is closed on exit.)
+    if (!restore.par && is.null(facet) && is.null(file) &&
+        !near_equal(par("mar"), opar[["mar"]])) {
+      arm_mar_reset(opar[["mar"]])
+      record_mar_refresh()
+    }
   }
   
   if (isTRUE(record)) {

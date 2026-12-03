@@ -11,6 +11,8 @@
 #' @param outer_right Logical flag for outer right placement
 #' @param outer_bottom Logical flag for outer bottom placement
 #' @param user_inset Logical flag indicating user-supplied inset
+#' @param mar_base Inner margins before the legend's own space was added; used
+#'   for the axis-label gap between the plot and a "left!"/"bottom!" swatch.
 #'
 #' @returns NULL (draws gradient legend as side effect)
 #'
@@ -23,7 +25,8 @@ draw_gradient_swatch = function(
   outer_end,
   outer_right,
   outer_bottom,
-  user_inset = FALSE
+  user_inset = FALSE,
+  mar_base = par("mar")
 ) {
   pal = legend_args[["col"]]
   lgnd_labs = legend_args[["legend"]]
@@ -94,7 +97,7 @@ draw_gradient_swatch = function(
       rasterbox[3] = rasterbox[1] + rb3_adj
       rasterbox[4] = rasterbox[2] + rb4_adj
     } else {
-      rb1_adj = rb1_adj + lines_to_user_x(par("mar")[2] + 1)
+      rb1_adj = rb1_adj + lines_to_user_x(mar_base[2] + 1)
       rasterbox[1] = corners[1] - rb1_adj
       rasterbox[2] = rb2_adj
       rasterbox[3] = rasterbox[1] - rb3_adj
@@ -108,7 +111,7 @@ draw_gradient_swatch = function(
     rb4_adj = lines_to_user_y(1.25)
 
     if (outer_bottom) {
-      rb2_adj = rb2_adj + lines_to_user_y(par("mar")[1])
+      rb2_adj = rb2_adj + lines_to_user_y(mar_base[1])
       rasterbox[1] = rb1_adj
       rasterbox[2] = corners[3] - rb2_adj
       rasterbox[3] = rasterbox[1] + rb3_adj

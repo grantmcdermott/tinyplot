@@ -164,6 +164,10 @@ print.recordedtinyplot = function(x, ...) {
   }
   # Undo the leak noted above, mirroring what an ephemeral theme does on exit.
   par(pre_par)
+  # That moved mar/plt after the replay's own refresh of a pending margin
+  # hand-back, so refresh it again, or the next plot would read the change as
+  # the user's and keep the margins. See reset_pending_mar().
+  refresh_pending_mar()
   return(invisible(x))
 }
 

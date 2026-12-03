@@ -16,16 +16,14 @@ draw_title = function(main, sub, cap, xlab, ylab, legend, legend_args, opar,
   # For the "top!" legend case, bump main title up to make space for the
   # legend beneath it: Take the normal main title line gap (i.e., 1.7 lines)
   # and add the difference between original top margin and new one (i.e.,
-  # which should equal the height of the new legend). Note that we also
-  # include a 0.1 epsilon bump, which we're using to reset the tinyplot
-  # window in case of recursive "top!" calls. (See draw_legend code.)
+  # which should equal the height of the new legend).
 
   if (isTRUE(adj_title) && isTRUE(get_tpar("dynmar", FALSE))) {
     gap_main = get_tpar("gap.main", 0.7)
     top_soma = get_environment_variable(".top_legend_soma") %||% 0
     line_main = top_soma + gap_main - 0.1
   } else if (isTRUE(adj_title)) {
-    line_main = par("mar")[3] - opar[["mar"]][3] + 1.7 + 0.1
+    line_main = par("mar")[3] - opar[["mar"]][3] + 1.7
   } else if (isTRUE(get_tpar("dynmar", FALSE))) {
     gap_main = get_tpar("gap.main", 0.7)
     line_main = get_tpar("mgp")[3] + gap_main - 0.1

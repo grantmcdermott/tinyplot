@@ -74,10 +74,54 @@ lines_to_user_y = function(val) {
 }
 
 
+# The outer legend's space ("soma") lives in the plot's own inner margin on the
+# legend side, never in par("oma"). Setting oma (or omd), even to its current
+# value, makes R jump to the last figure of an mfrow/layout arrangement, so
+# touching it here would break any multi-figure layout. (#329)
+#
+# Write the soma onto `omar` (the legend's base margins) on the legend's side.
+# Returns the soma added to each side, as c(bottom, left, top, right).
+apply_legend_soma = function(legend_env, soma) {
+  added = c(0, 0, 0, 0)
+  if (legend_env$outer_side) {
+    side = if (legend_env$outer_right) 4 else 2
+    added[side] = soma
+  } else if (legend_env$outer_end) {
+    if (legend_env$outer_bottom) {
+      added[1] = soma
+      if (legend_env$has_cap) added[1] = added[1] + get_tpar("cex.cap", 1) + 0.2
+    } else if (!is.null(legend_env$dynmar_title_mar)) {
+      legend_env$omar[3] = legend_env$dynmar_title_mar
+      added[3] = soma
+    } else {
+      added[3] = soma
+    }
+  }
+  legend_env$omar = legend_env$omar + added
+  # Kept on the env (not just a global) so that code replayed after the legend
+  # on a resize reads the soma re-measured for the new size; see legend_mar().
+  legend_env$mar_added = added
+  par(mar = legend_env$omar)
+  if (added[3] > 0) set_environment_variable(.top_legend_soma = soma)
+  invisible(added)
+}
+
+
+# Add an outer "right!"/"left!"/"bottom!" legend's space to margins `mar` that
+# were computed without it (e.g. dynmar_computed). Call this inside
+# recordGraphics(), with the legend env bound there too: the legend's soma is
+# re-measured on every replay, and is not exactly size-invariant. "top!" has
+# its own path (dynmar_title_mar), so side 3 is left alone.
+legend_mar = function(mar, legend_env = NULL) {
+  added = if (is.environment(legend_env)) legend_env$mar_added
+  if (!is.null(added)) mar[-3] = mar[-3] + added[-3]
+  mar
+}
+
+
 # Adjust margins for outer legend placement, measure, and apply soma
 legend_outer_margins = function(legend_env, apply = TRUE) {
   omar = legend_env$omar
-  ooma = legend_env$ooma
   lmar = legend_env$lmar
 
   # Step 1: Prepare margins before measuring
@@ -118,11 +162,6 @@ legend_outer_margins = function(legend_env, apply = TRUE) {
       if (legend_env$has_sub && (is.null(.tpar[["side.sub"]]) || .tpar[["side.sub"]] == 1)) {
         omar[1] = omar[1] + 1 * par("cex.sub")
       }
-    } else {
-      if (is.null(legend_env$dynmar_title_mar)) {
-        ooma[3] = ooma[3] + legend_env$topmar_epsilon
-        par(oma = ooma)
-      }
     }
     par(mar = omar)
 
@@ -136,11 +175,6 @@ legend_outer_margins = function(legend_env, apply = TRUE) {
           if (legend_env$has_sub && (is.null(.tpar[["side.sub"]]) || .tpar[["side.sub"]] == 1)) {
             omar[1] = omar[1] + 1 * par("cex.sub")
           }
-        } else {
-          if (is.null(legend_env$dynmar_title_mar)) {
-            ooma[3] = ooma[3] + legend_env$topmar_epsilon
-            par(oma = ooma)
-          }
         }
         par(mar = omar)
       }
@@ -151,54 +185,46 @@ legend_outer_margins = function(legend_env, apply = TRUE) {
 
   # Update legend environment with prepared margins
   legend_env$omar = omar
-  legend_env$ooma = ooma
   legend_env$lmar = lmar
+
+  # Without a fresh plot.new() (i.e. a second legend in a multi-legend), the
+  # par(mar) above leaves R's character-size mapping stale until the
+  # coordinate system is next set, so legend(plot = FALSE) would mis-measure
+  # the width. Re-setting usr refreshes it, and is safe on log axes too.
+  if (!legend_env$new_plot) par(usr = par("usr"))
 
   # Step 2: Measure legend dimensions
   legend_env$dims = measure_fake_legend(legend_env)
 
   # Step 3: Apply soma if drawing
-  if (apply) {
-    soma = if (legend_env$outer_side) {
-      grconvertX(legend_env$dims$rect$w, to = "lines") - grconvertX(0, to = "lines")
-    } else if (legend_env$outer_end) {
-      grconvertY(legend_env$dims$rect$h, to = "lines") - grconvertY(0, to = "lines")
-    } else {
-      0
-    }
-    soma = soma + sum(legend_env$lmar)
-
-    if (legend_env$outer_side) {
-      legend_env$ooma[if (legend_env$outer_right) 4 else 2] = soma
-    } else if (legend_env$outer_end) {
-      if (legend_env$outer_bottom) {
-        legend_env$ooma[1] = soma
-        if (legend_env$has_cap) {
-          cex_cap = get_tpar("cex.cap", 1)
-          legend_env$ooma[1] = legend_env$ooma[1] + cex_cap + 0.2
-        }
-      } else {
-        if (!is.null(legend_env$dynmar_title_mar)) {
-          legend_env$omar[3] = legend_env$dynmar_title_mar + soma
-        } else {
-          legend_env$omar[3] = legend_env$omar[3] + soma - legend_env$topmar_epsilon
-        }
-        par(mar = legend_env$omar)
-        set_environment_variable(.top_legend_soma = soma)
-      }
-    }
-    par(oma = legend_env$ooma)
-  }
+  if (apply) apply_legend_soma(legend_env, legend_soma(legend_env))
 }
 
 
-# Calculate legend inset for outer placement
+# Space (in lines) an outer legend needs on its side: the legend box plus the
+# inner and outer legend margins (lmar).
+legend_soma = function(legend_env) {
+  soma = if (legend_env$outer_side) {
+    grconvertX(legend_env$dims$rect$w, to = "lines") - grconvertX(0, to = "lines")
+  } else if (legend_env$outer_end) {
+    grconvertY(legend_env$dims$rect$h, to = "lines") - grconvertY(0, to = "lines")
+  } else {
+    0
+  }
+  soma + sum(legend_env$lmar)
+}
+
+
+# Calculate legend inset for outer placement. The axis-label space between the
+# plot and a "left!"/"bottom!" legend is the base margin on that side, i.e.
+# before the legend's own soma was added to it.
 measure_legend_inset = function(legend_env) {
+  mar_base = legend_env$omar_base %||% par("mar")
   if (legend_env$outer_side) {
     inset_val = lines_to_npc_x(legend_env$lmar[1])
     # Extra space needed for "left!" because of lhs inner margin
     if (!legend_env$outer_right) {
-      inset_val = inset_val + lines_to_npc_x(par("mar")[2])
+      inset_val = inset_val + lines_to_npc_x(mar_base[2])
     }
     c(1 + inset_val, 0)
 
@@ -208,7 +234,7 @@ measure_legend_inset = function(legend_env) {
                 grconvertY(0, from = "lines", to = "npc")
     if (legend_env$outer_bottom) {
       # Extra space needed for "bottom!" because of lhs inner margin
-      inset_bump = grconvertY(par("mar")[1], from = "lines", to = "npc") -
+      inset_bump = grconvertY(mar_base[1], from = "lines", to = "npc") -
                    grconvertY(0, from = "lines", to = "npc")
       inset_val = inset_val + inset_bump
     } else {
@@ -250,7 +276,6 @@ tinylegend = function(legend_env) {
   # This is necessary because legend_env is passed by reference and modifications
   # persist across recordGraphics() replays
   legend_env$omar = legend_env$omar_base
-  legend_env$ooma = legend_env$ooma_base
   legend_env$args[["inset"]] = legend_env$inset_base
 
   # Clear stale text.width before measuring (measurement doesn't need it)
@@ -267,53 +292,40 @@ tinylegend = function(legend_env) {
     legend_env$dims = measure_fake_legend(legend_env)
   }
 
-  # Calculate and apply soma (outer margin adjustment based on legend size)
+  # Calculate and apply soma (the legend's space in the plot margin)
   # When soma_target is set (multi-legend), use it directly so all legends
-  # share the same outer margin and their left edges align.
-  if (!is.null(legend_env$soma_target)) {
-    soma = legend_env$soma_target
-  } else {
-    soma = if (legend_env$outer_side) {
-      grconvertX(legend_env$dims$rect$w, to = "lines") - grconvertX(0, to = "lines")
-    } else if (legend_env$outer_end) {
-      grconvertY(legend_env$dims$rect$h, to = "lines") - grconvertY(0, to = "lines")
-    } else {
-      0
-    }
-    soma = soma + sum(legend_env$lmar)
-  }
-
-  if (legend_env$outer_side) {
-    legend_env$ooma[if (legend_env$outer_right) 4 else 2] = soma
-  } else if (legend_env$outer_end) {
-    if (legend_env$outer_bottom) {
-      legend_env$ooma[1] = soma
-      if (legend_env$has_cap) {
-        cex_cap = get_tpar("cex.cap", 1)
-        legend_env$ooma[1] = legend_env$ooma[1] + cex_cap + 0.2
-      }
-    } else {
-      if (!is.null(legend_env$dynmar_title_mar)) {
-        legend_env$omar[3] = legend_env$dynmar_title_mar + soma
-      } else {
-        legend_env$omar[3] = legend_env$omar[3] + soma - legend_env$topmar_epsilon
-      }
-      par(mar = legend_env$omar)
-      set_environment_variable(.top_legend_soma = soma)
-    }
-  }
-  par(oma = legend_env$ooma)
+  # share the same margin and their left edges align.
+  soma = legend_env$soma_target %||% legend_soma(legend_env)
+  apply_legend_soma(legend_env, soma)
 
   # Calculate inset for legend positioning
   legend_env$inset = measure_legend_inset(legend_env)
 
   # Refresh plot area for exact inset spacing
   # (Uses hook to preserve existing plot with par(new = TRUE))
+  # The margin hand-back hook is left out: it belongs to the user's next plot,
+  # not to this internal redraw. This code also runs on every display-list
+  # replay (e.g. a window resize), where the hook would otherwise use up the
+  # pending reset before the plot has finished replaying. See
+  # reset_pending_mar().
   oldhook = getHook("before.plot.new")
-  setHook("before.plot.new", function() par(new = TRUE), action = "append")
-  setHook("before.plot.new", function() par(mar = legend_env$omar), action = "append")
-  plot.new()
-  setHook("before.plot.new", oldhook, action = "replace")
+  setHook(
+    "before.plot.new",
+    c(
+      Filter(Negate(is_mar_reset_hook), oldhook),
+      list(
+        function() par(new = TRUE),
+        function() par(mar = legend_env$omar)
+      )
+    ),
+    action = "replace"
+  )
+  # Put the hook list back even if plot.new() fails (e.g. "figure margins too
+  # large"), or the hand-back hook would stay out and ours would stay in.
+  tryCatch(
+    plot.new(),
+    finally = setHook("before.plot.new", oldhook, action = "replace")
+  )
 
   # Recompute text.width in the final coordinate context
   if (isTRUE(legend_env$ljust)) {
@@ -344,22 +356,26 @@ tinylegend = function(legend_env) {
       outer_end = legend_env$outer_end,
       outer_right = legend_env$outer_right,
       outer_bottom = legend_env$outer_bottom,
-      user_inset = legend_env$user_inset
+      user_inset = legend_env$user_inset,
+      mar_base = legend_env$omar_base
     )
   } else {
     do.call("legend", legend_env$args)
   }
 
+  # Caption beneath a "bottom!" legend: last line of the figure region,
+  # justified across the figure's width (not the plot's).
   if (legend_env$outer_bottom && legend_env$has_cap) {
-    cex_cap = get_tpar("cex.cap", 1)
+    adj_cap = get_tpar(c("adj.cap", "adj")) %||% par("adj")
     mtext(
       legend_env$cap_text,
       side = 1,
-      outer = TRUE,
-      line = par("oma")[1] - 1,
-      cex = cex_cap,
+      line = legend_env$omar[1] - 1,
+      at = grconvertX(adj_cap, from = "nfc", to = "user"),
+      adj = adj_cap,
+      xpd = NA,
+      cex = get_tpar("cex.cap", 1),
       col = get_tpar("col.cap", "black"),
-      adj = get_tpar(c("adj.cap", "adj")),
       font = get_tpar("font.cap", 1),
       las = 1
     )
@@ -875,7 +891,6 @@ build_legend_env = function(
 
   # Initialize margins
   legend_env$omar = par("mar")
-  legend_env$ooma = par("oma")
   legend_env$lmar = lmar
 
   # Initialize dimensions and layout
@@ -934,7 +949,7 @@ build_legend_env = function(
 #' @param draw Logical. If `FALSE`, no legend is drawn but the sizes are
 #'   returned. Note that a new (blank) plot frame will still need to be started
 #'   in order to perform the calculations.
-#' @param soma_target Numeric. Shared outer margin target (in lines) for
+#' @param soma_target Numeric. Shared legend margin target (in lines) for
 #'   multi-legend alignment. If `NULL`, each legend computes its own margin.
 #' @param dynmar_title_mar Numeric or `NULL`. The pre-computed `dynmar_computed[3]`
 #'   value for "top!" legends under dynmar themes. When set, the legend margin
@@ -965,7 +980,7 @@ build_legend_env = function(
 #'   col = 1:2
 #' )
 #'
-#' # The legend is placed in the outer margin...
+#' # The legend is placed in the margin, next to the figure edge...
 #' box("figure", col = "cyan", lty = 4)
 #' # ... and the plot is proportionally adjusted against the edge of this
 #' # margin.
@@ -978,7 +993,9 @@ build_legend_env = function(
 #' # etc.
 #'
 #' # Important: A side effect of draw_legend is that the inner margins have been
-#' # adjusted. (Here: The right margin, since we called "right!" above.)
+#' # adjusted to make room for the legend. (Here: The right margin, since we
+#' # called "right!" above.) The outer margins (`par("oma")`) are left alone, so
+#' # that this also works inside a `layout()` or `par(mfrow = ...)` arrangement.
 #' par("mar")
 #'
 #' # To reset you should call `dev.off()` or just reset manually.
@@ -1051,13 +1068,9 @@ draw_legend = function(
   assert_logical(new_plot)
   assert_logical(draw)
 
-  # Restore margin defaults
-  dynmar = isTRUE(.tpar[["dynmar"]])
-  restore_margin_outer()
-  if (!dynmar) {
-    restore_margin_inner(par("oma"), topmar_epsilon = 0.1)
-  }
-  set_environment_variable(.top_legend_soma = NULL)
+  # Margins left over from a previous plot are handed back by
+  # reset_pending_mar() at the start of tinyplot(); see restore_plot_region().
+  set_environment_variable(.top_legend_soma = NULL, .last_legend_env = NULL)
 
   # Build legend environment
   legend_env = build_legend_env(
@@ -1143,8 +1156,11 @@ draw_legend = function(
   # Store base values AFTER legend_outer_margins setup (before soma/inset are applied)
   # These are needed so tinylegend() can reset to them on each recordGraphics replay
   legend_env$omar_base = legend_env$omar
-  legend_env$ooma_base = legend_env$ooma
   legend_env$inset_base = legend_env$args[["inset"]]
+
+  # For tinyplot(), which has to replay the legend's space into the margins it
+  # sets later; see legend_mar().
+  set_environment_variable(.last_legend_env = legend_env)
 
   # Wrap margin application, inset calculation, and drawing in recordGraphics()
   # so everything recalculates correctly when the plot window is resized

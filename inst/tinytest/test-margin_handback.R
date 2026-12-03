@@ -219,13 +219,23 @@ for (theme in list(NULL, "clean")) {
   dev.off()
 }
 
-# ... including an explicit region set before the call
+# ... including an explicit region set before the call. Faceted plots also
+# restore par on exit, so they put it back too, and it survives the next plot.
 for (theme in list(NULL, "clean")) {
   fresh_device()
   par(plt = user_plt)
   iris_plot(legend = "right!", theme = theme, restore.par = TRUE)
   expect_equal(par("plt"), user_plt,
                info = paste("restore.par explicit plt:", theme))
+  dev.off()
+
+  fresh_device()
+  par(plt = user_plt)
+  iris_plot(facet = "by", theme = theme)
+  expect_equal(par("plt"), user_plt, info = paste("facet explicit plt:", theme))
+  plot(1:10)
+  expect_equal(par("plt"), user_plt,
+               info = paste("facet explicit plt, next plot:", theme))
   dev.off()
 }
 

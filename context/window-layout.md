@@ -152,7 +152,9 @@ No hand-back is armed, and `restore_plot_region()` is skipped: the caller's
 state comes back on exit and no additions are expected. An explicit plot
 region on entry (`plt_is_explicit()`: `plt` differs from what `mai`/`fin`
 imply) is put back last, after the theme rollback, because `par_safe()` has to
-leave `plt` alone for the derived case.
+leave `plt` alone for the derived case. Faceted plots also restore par on exit
+(their text size and panel regions), so they put an explicit region back the
+same way.
 
 ### Reloading the namespace
 

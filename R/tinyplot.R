@@ -991,13 +991,13 @@ tinyplot.default = function(
     }
   }
 
-  # restore.par = TRUE and an explicit plot region on entry (par(plt = ...) or
-  # par(pin = ...)): par_safe() leaves plt alone, so that a margin-derived
-  # region doesn't follow the user into the next layout cell. An explicit
-  # one should come back, as base R keeps it until mar is next set.
-  # Registered after the theme rollback above, which resets mar, so that it
-  # runs after it.
-  if (restore.par && is.null(facet) && plt_is_explicit(opar)) {
+  # restore.par = TRUE or facets (both restore par on exit) and an explicit
+  # plot region on entry (par(plt = ...) or par(pin = ...)): par_safe() leaves
+  # plt alone, so that a margin-derived region doesn't follow the user into
+  # the next layout cell. An explicit one should come back, as base R keeps it
+  # until mar is next set. Registered after the theme rollback above, which
+  # resets mar, so that it runs after it.
+  if ((restore.par || !is.null(facet)) && plt_is_explicit(opar)) {
     on.exit(par(plt = opar[["plt"]]), add = TRUE)
   }
 

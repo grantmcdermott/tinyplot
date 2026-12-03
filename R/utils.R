@@ -307,10 +307,16 @@ restore_plot_region = function(mar_before) {
 # nothing else has claimed the margins since: either `plt` (derived from mar)
 # still matches, or -- if the user has since changed the arrangement, e.g. with
 # par(mfrow = ...), which moves plt but not mar -- mar itself still does.
+#
+# Pending resets are kept per device (keyed by device number), so that drawing
+# on another device in between doesn't lose this one's.
 arm_mar_reset = function(mar, plt) {
-  .tinyplot_env[[".mar_pending"]] = list(
-    mar = mar, plt = plt, mar_left = par("mar"), dev = dev.cur()
+  dev = dev.cur()
+  pending = .tinyplot_env[[".mar_pending"]]
+  pending[[as.character(dev)]] = list(
+    mar = mar, plt = plt, mar_left = par("mar"), dev = dev
   )
+  .tinyplot_env[[".mar_pending"]] = pending
   hks = getHook("before.plot.new")
   if (!any(vapply(hks, function(h) isTRUE(attr(h, "tinyplot_mar")), logical(1)))) {
     # first in line, so a theme's own margin hook still has the last word
@@ -326,14 +332,19 @@ arm_mar_reset = function(mar, plt) {
 reset_pending_mar = function() {
   pending = .tinyplot_env[[".mar_pending"]]
   if (is.null(pending)) return(invisible(NULL))
-  .tinyplot_env[[".mar_pending"]] = NULL
-  # Only on the device it was armed on: par() would *open* one if the user has
-  # closed theirs since, and another device's margins are none of our business
-  if (is.null(dev.list()) || !identical(dev.cur(), pending[["dev"]])) {
+  # Consume this device's reset. Keep those of other open devices for when the
+  # user returns to them; drop those of closed devices, whose number a new
+  # device may reuse. (par() would also *open* a device if none is.)
+  key = as.character(dev.cur())
+  this = pending[[key]]
+  keep = setdiff(intersect(names(pending), as.character(dev.list())), key)
+  .tinyplot_env[[".mar_pending"]] = if (length(keep)) pending[keep]
+  # identical() also compares the device name, as a guard against reuse
+  if (is.null(this) || !identical(dev.cur(), this[["dev"]])) {
     return(invisible(NULL))
   }
-  if (all(par("plt") == pending[["plt"]]) || all(par("mar") == pending[["mar_left"]])) {
-    par(mar = pending[["mar"]])
+  if (all(par("plt") == this[["plt"]]) || all(par("mar") == this[["mar_left"]])) {
+    par(mar = this[["mar"]])
   }
   invisible(NULL)
 }

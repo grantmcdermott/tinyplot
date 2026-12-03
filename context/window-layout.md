@@ -94,9 +94,11 @@ A tinyplot leaves its margins (soma included) in place on exit, so that
 The *next* plot must start from the caller's margins again:
 
 - `arm_mar_reset(mar, plt)` stores the caller's `mar`, the device, and two
-  sentinels: the `plt` and `mar` we left behind. It only ever fires on that
-  device, and isn't armed for a `file` device (closed on exit; its number may
-  be reused).
+  sentinels: the `plt` and `mar` we left behind. Resets are kept per device,
+  so a plot on another device in between doesn't lose this one's, and one
+  only ever fires on its own device. A closed device's reset is dropped at
+  the next check, and none is armed for a `file` device (closed on exit; its
+  number may be reused).
 - `reset_pending_mar()` restores it if either sentinel still matches. The `mar`
   sentinel covers a user `par(mfrow = ...)` in between, which moves `plt` but
   not `mar`. It runs from a prepended `before.plot.new` hook (base plots) and

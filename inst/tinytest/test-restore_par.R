@@ -48,3 +48,19 @@ f3 = function() {
   plot(1:10)
 }
 expect_snapshot_plot(f3, label = "restore_par_TRUE")
+
+# A plot on another device in between doesn't lose the margin hand-back: the
+# next plot on this device still starts from the original margins (#761)
+f4 = function() {
+  tinyplot(
+    mpg ~ wt | cyl, mtcars,
+    legend = legend("right!", title = "How many cylinders do you have?")
+  )
+  a = dev.cur()
+  pdf(NULL)
+  plot(1)
+  dev.off()
+  dev.set(a)
+  plot(1:10)
+}
+expect_snapshot_plot(f4, label = "restore_par_other_device")

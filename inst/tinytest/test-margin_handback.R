@@ -114,6 +114,49 @@ for (i in 1:3) {
 expect_equal(tops, rep(tops[1], 3))
 dev.off()
 
+# ... also when set after moving to another cell, and for pin
+arrangements = list(
+  mfrow = function() par(mfrow = c(2, 2)),
+  layout = function() layout(matrix(1:2, nrow = 1)),
+  fig = function() par(fig = c(0.1, 0.9, 0.1, 0.9))
+)
+for (nm in names(arrangements)) {
+  fresh_device()
+  iris_plot(legend = "right!")
+  arrangements[[nm]]()
+  par(plt = user_plt)
+  plot(1:10)
+  expect_equal(par("plt"), user_plt, info = paste("explicit plt after", nm))
+  dev.off()
+}
+fresh_device()
+iris_plot(legend = "right!")
+par(mfrow = c(2, 2))
+par(pin = c(2, 2))
+plot(1:10)
+expect_equal(par("pin"), c(2, 2))
+dev.off()
+
+# Under an ephemeral theme our own region is explicit too. It must not be
+# mistaken for the user's, with or without a new arrangement in between ...
+for (nm in c("none", "mfrow")) {
+  original = fresh_device()
+  iris_plot(legend = "right!", theme = "clean")
+  if (nm == "mfrow") par(mfrow = c(2, 2))
+  plot(1:10)
+  expect_equal(par("mar"), original, info = paste("themed mar:", nm))
+  expect_equal(par("plt"), plt_for_mar(original),
+               info = paste("themed region not handed on:", nm))
+  dev.off()
+}
+# ... while a region the user sets after it is kept
+fresh_device()
+iris_plot(legend = "right!", theme = "clean")
+par(plt = user_plt)
+plot(1:10)
+expect_equal(par("plt"), user_plt)
+dev.off()
+
 # An explicit mar after a plot wins outright
 fresh_device()
 iris_plot(legend = "right!")
@@ -142,6 +185,24 @@ layout(matrix(1:2, nrow = 1))
 plot(1:10)
 expect_equal(par("mar"), original)
 dev.off()
+
+
+#
+## Recorded plots -----
+
+# Printing a recorded plot after another plot: print() resets the theme's
+# par after the replay, and the next plot still gets the caller's margins
+for (theme in list(NULL, "clean")) {
+  original = fresh_device()
+  rec = iris_plot(legend = "right!", theme = theme, record = TRUE)
+  tinyplot(mpg ~ wt | factor(cyl), data = mtcars, legend = "right!")
+  print(rec)
+  plot(1:10)
+  expect_equal(par("mar"), original, info = paste("print mar:", theme))
+  expect_equal(par("plt"), plt_for_mar(original),
+               info = paste("print plt:", theme))
+  dev.off()
+}
 
 
 #
@@ -182,5 +243,16 @@ iris_plot(legend = "right!")
 hks = Filter(is_ours, getHook("before.plot.new"))
 expect_equal(length(hks), 1L)
 expect_identical(hks[[1]], tinyplot:::mar_reset_hook)
+dev.off()
+
+# The legend swaps the hook list around its internal plot.new(). If that
+# fails, the list is still put back: hand-back hook in, temporary hooks out.
+pdf(NULL, width = 4, height = 4)
+iris_plot(legend = "right!")
+lenv = tinyplot:::get_environment_variable(".last_legend_env")
+lenv[["omar_base"]] = c(20, 20, 20, 20)  # figure margins too large
+hooks_before = getHook("before.plot.new")
+expect_error(tinyplot:::tinylegend(lenv))
+expect_identical(getHook("before.plot.new"), hooks_before)
 dev.off()
 

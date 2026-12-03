@@ -320,8 +320,12 @@ tinylegend = function(legend_env) {
     ),
     action = "replace"
   )
-  plot.new()
-  setHook("before.plot.new", oldhook, action = "replace")
+  # Put the hook list back even if plot.new() fails (e.g. "figure margins too
+  # large"), or the hand-back hook would stay out and ours would stay in.
+  tryCatch(
+    plot.new(),
+    finally = setHook("before.plot.new", oldhook, action = "replace")
+  )
 
   # Recompute text.width in the final coordinate context
   if (isTRUE(legend_env$ljust)) {

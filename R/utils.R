@@ -276,14 +276,6 @@ near_equal = function(x, y, tol = 1e-8) {
   length(x) == length(y) && all(abs(x - y) < tol)
 }
 
-# Which cell of the device's arrangement we are in. Stable across a resize
-# (all are fractions or lines), but changed by par(mfrow/mfcol/mfg/fig/oma) or
-# layout(). Used to tell "the user moved to another cell" apart from "the user
-# set an explicit plot region" (par(plt = ...) or par(pin = ...)).
-layout_signature = function() {
-  unlist(par(c("fig", "mfg", "mfrow", "oma")), use.names = FALSE)
-}
-
 # Was `op$plt` set explicitly, rather than derived from the margins? R does not
 # say, but a derived plt equals mai/fin exactly. (A region set explicitly to
 # its derived value is indistinguishable, and harmless to treat as derived.)
@@ -356,7 +348,7 @@ reinstate_plot_region = function() {
 # Pending resets are kept per device (keyed by device number), so that drawing
 # on another device in between doesn't lose this one's. Each entry holds the
 # caller's `mar` plus sentinels describing the state we left behind (`mar`,
-# `plt`, arrangement cell); see reset_pending_mar() for how they are read.
+# `plt`); see reset_pending_mar() for how they are read.
 # Call record_mar_refresh() after arming, so that a replay updates the
 # sentinels to the replayed state.
 arm_mar_reset = function(mar) {
@@ -384,7 +376,6 @@ refresh_pending_mar = function() {
   }
   this[["mar_left"]] = par("mar")
   this[["plt"]] = par("plt")
-  this[["layout"]] = layout_signature()
   pending[[key]] = this
   .tinyplot_env[[".mar_pending"]] = pending
   invisible(NULL)
@@ -407,10 +398,15 @@ record_mar_refresh = function() {
 # - Otherwise restore the caller's `mar`. That also recomputes `plt`, which is
 #   right if nothing changed or if the user moved to another cell
 #   (par(mfrow = ...), layout(), ...: plt moves, mar doesn't).
-# - If instead `plt` changed while the cell did not, the user set an explicit
-#   region (par(plt = ...) or par(pin = ...)); put it back after restoring
-#   `mar`. Restoring `mar` regardless matters: skipping it would let the next
-#   tinyplot() start from our legend margins and add the legend's space again.
+# - If the live `plt` is explicit (not derived from the margins) and differs
+#   from the region we left behind, the user set it (par(plt = ...) or
+#   par(pin = ...)), possibly after moving to another cell: put it back after
+#   restoring `mar`. Both conditions are needed. Under an ephemeral theme our
+#   own region is explicit too (restore_plot_region()), and an explicit plt
+#   survives par(mfrow = ...), so "explicit" alone would hand the themed
+#   region on to the next plot.
+# Restoring `mar` regardless matters: skipping it would let the next tinyplot()
+# start from our legend margins and add the legend's space again.
 reset_pending_mar = function() {
   pending = .tinyplot_env[[".mar_pending"]]
   if (is.null(pending)) return(invisible(NULL))
@@ -428,11 +424,10 @@ reset_pending_mar = function() {
     return(invisible(NULL))
   }
   if (!near_equal(par("mar"), this[["mar_left"]])) return(invisible(NULL))
-  plt_now = par("plt")
-  explicit_plt = !near_equal(plt_now, this[["plt"]]) &&
-    near_equal(layout_signature(), this[["layout"]])
+  live = par(c("plt", "mai", "fin"))
+  user_plt = plt_is_explicit(live) && !near_equal(live[["plt"]], this[["plt"]])
   par(mar = this[["mar"]])
-  if (explicit_plt) par(plt = plt_now)
+  if (user_plt) par(plt = live[["plt"]])
   invisible(NULL)
 }
 
@@ -440,11 +435,12 @@ reset_pending_mar = function() {
 is_mar_reset_hook = function(h) isTRUE(attr(h, "tinyplot_mar"))
 
 # Make sure the current mar_reset_hook is registered, first in line (so that a
-# theme's own margin hook still has the last word), and that no copy from an
-# earlier load of the namespace is left behind: that one would read the old
-# namespace's state and silently do nothing. Cheap when nothing needs doing,
-# which matters because every tinyplot_add() layer under an ephemeral theme
-# re-arms.
+# theme's own margin hook still has the last word), replacing any copy from an
+# earlier load of the namespace. That copy reads the old namespace's state, so
+# it can't serve resets armed by this one. (It is deliberately not removed on
+# unload: until a new reset is armed it is what finishes one the old namespace
+# armed.) Cheap when nothing needs doing, which matters because every
+# tinyplot_add() layer under an ephemeral theme re-arms.
 install_mar_reset_hook = function() {
   hks = getHook("before.plot.new")
   ours = vapply(hks, is_mar_reset_hook, logical(1))
@@ -459,7 +455,7 @@ install_mar_reset_hook = function() {
 }
 
 # Left registered once installed, so that re-arming is a bare assignment. A
-# no-op unless some plot has armed it. Removed again in .onUnload().
+# no-op unless some plot has armed it.
 mar_reset_hook = structure(
   function() reset_pending_mar(),
   tinyplot_mar = TRUE

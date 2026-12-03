@@ -94,9 +94,8 @@ A tinyplot leaves its margins (soma included) in place on exit, so that
 The *next* plot must start from the caller's margins again:
 
 - `arm_mar_reset(mar)` stores the caller's `mar` and the device, and
-  `refresh_pending_mar()` adds three sentinels describing the state we left
-  behind: `mar`, `plt`, and the arrangement cell (`layout_signature()`:
-  `fig`, `mfg`, `mfrow`, `oma`). Resets are kept per device, so a plot on
+  `refresh_pending_mar()` adds two sentinels describing the state we left
+  behind: `mar` and `plt`. Resets are kept per device, so a plot on
   another device in between doesn't lose this one's, and one only ever fires
   on its own device. A closed device's reset is dropped at the next check,
   and none is armed for a `file` device (closed on exit; its number may be
@@ -109,9 +108,16 @@ The *next* plot must start from the caller's margins again:
   - Otherwise restore the caller's `mar`. That recomputes `plt`, which is right
     if nothing changed or the user moved to another cell (`par(mfrow = ...)`,
     `layout()`: `plt` and the cell move, `mar` doesn't).
-  - If `plt` changed but the cell did not, the user set an explicit region
-    (`par(plt = ...)`, `par(pin = ...)`): put it back after restoring `mar`.
-    Restoring `mar` regardless matters. Skipping it lets the next tinyplot
+  - If the live `plt` is explicit (`plt_is_explicit()`: it differs from what
+    `mai`/`fin` imply) *and* differs from the `plt` sentinel, the user set a
+    region (`par(plt = ...)`, `par(pin = ...)`), possibly after moving to
+    another cell: put it back after restoring `mar`. Both tests are needed.
+    Under an ephemeral theme our own region is explicit too
+    (`restore_plot_region()`), and an explicit `plt` survives
+    `par(mfrow = ...)`, so "explicit" alone would hand the themed region on.
+    A cell-change test (the earlier design) misses a region set *after*
+    `par(mfrow = ...)`.
+  - Restoring `mar` regardless matters. Skipping it lets the next tinyplot
     start from the legend's margins, and "top!" then adds its space again
     on every plot (8.2, 12.3, 16.4, ... lines).
 
@@ -123,16 +129,20 @@ run R hooks, but `tinylegend()` sits inside `recordGraphics()` and calls
 
 - **Internal `plot.new()` calls leave the hand-back hook out.**
   `tinylegend()` filters it from the hook list (`is_mar_reset_hook()`) for its
-  redraw. Otherwise a replay uses up the reset part-way through, and the next
-  plot inherits the legend's margins. A `dev.size()` check cannot replace
-  this: same-size replays (`replayPlot()`, printing a recorded plot) hit it
-  too. (Positron's Ark device does not replay in R on a pane resize at all.)
+  redraw, and puts the list back even if `plot.new()` fails
+  (`tryCatch(..., finally = )`). Otherwise a replay uses up the reset
+  part-way through, and the next plot inherits the legend's margins. A
+  `dev.size()` check cannot replace this: same-size replays (`replayPlot()`,
+  printing a recorded plot) hit it too. (Positron's Ark device does not
+  replay in R on a pane resize at all.)
 - **The sentinels are refreshed at the end of every replay.** A resize
   re-measures the legend (its space shifted by ~0.02 lines on Quartz) and
   changes `plt`, so sentinels from the original draw no longer match.
   `record_mar_refresh()` records `refresh_pending_mar()` on the display list
   after the plot, so it runs last. It only updates an existing entry, never
   creates one, so a replay onto another device can't arm that device.
+  Anything that changes `mar`/`plt` after a replay must refresh again:
+  `print.recordedtinyplot()` does, after it resets the theme's `par`.
 
 For the same reason, `restore_plot_region()` (#629: under an ephemeral theme,
 put the drawn-into region back on exit) sets `plt` inside `recordGraphics()`,
@@ -150,10 +160,13 @@ leave `plt` alone for the derived case.
 
 ### Reloading the namespace
 
-The hook is a closure in the namespace. `install_mar_reset_hook()` replaces
-any `tinyplot_mar` hook that isn't the current one, and `.onUnload()` removes
-it. Otherwise a hook from an earlier `pkgload::load_all()` stays registered,
-reads the old namespace's state, and the hand-back silently stops working.
+The hook is a closure in the namespace and reads that namespace's state.
+`install_mar_reset_hook()` replaces any `tinyplot_mar` hook that isn't the
+current one when a reset is armed. Otherwise a hook from an earlier
+`pkgload::load_all()` stays first in line, the current one is never
+installed, and resets armed after the reload are never applied. Do **not**
+remove the hook in `.onUnload()`: until a new reset is armed, the old hook is
+what finishes one the old namespace armed (themed plot, reload, base plot).
 
 This replaced the old `restore_margin_inner()`/`restore_margin_outer()`
 heuristics, which guessed "dirty" margins from magic values (`mar[4] == 0`,

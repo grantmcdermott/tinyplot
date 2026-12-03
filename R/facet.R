@@ -164,7 +164,9 @@ draw_facet_window = function(
       fmar = fmar - 0.5
     }
 
-    ooma = par("oma")
+    # Extra outer margin around the grid, on top of the user's own par("oma"),
+    # which already lies outside the figure region the grid is drawn in.
+    ooma = c(0, 0, 0, 0)
 
     # Bump top margin for facet strip. Use facet_text (not / cex_fct_adj)
     # because nmar = (fmar + 0.1) / cex_fct_adj already divides — using
@@ -288,8 +290,9 @@ draw_facet_window = function(
     }
 
     # Now we set the margins. The trick here is that we simultaneously adjust
-    # inner (mar) and outer (oma) margins by the same amount, but in opposite
-    # directions, to preserve the overall facet and plot centroids.
+    # each panel's margin (nmar) and the grid's outer margin (noma) by the same
+    # amount, but in opposite directions, to preserve the overall facet and plot
+    # centroids. Both are in lines at the panel text size, `cex_fct_adj`.
     nmar = (fmar + .1) / cex_fct_adj
     noma = (ooma + omar - fmar - .1) / cex_fct_adj
     # Catch in case of negative oma values. (Probably only occurs with some
@@ -300,13 +303,20 @@ draw_facet_window = function(
       # noma_diff = noma-noma_orig
       # nmar = nmar + noma_diff
     }
-    # apply changes
-    par(oma = noma)
-    par(mar = nmar)
-
-    # Now that the margins have been set, arrange facet rows and columns based
-    # on our earlier calculations.
-    par(mfrow = c(nfacet_rows, nfacet_cols))
+    # Lay the panels out inside the current figure region via par(plt) alone,
+    # never par(mfrow/oma/mfg), which would break a user's own mfrow/layout()
+    # arrangement. The panel text shrinks as under mfrow (cf. cex_fct_adj in
+    # facet_layout()), but relative to the current size rather than replacing
+    # it, so that inside a user's mfrow (which shrinks text too) the two
+    # compound, as do the margins measured at that size. The grid is stored,
+    # rather than the panel regions, so that facet_focus() recomputes them on
+    # replay, i.e. when resized. (Re-setting `mex` makes R refresh its
+    # character and margin-line sizes, which par(cex) alone leaves stale:
+    # facet_plt() would get the old line height for the first panel.)
+    par(cex = par("cex") * cex_fct_adj, mex = par("mex"))
+    set_environment_variable(.facet_grid = list(
+      nrow = nfacet_rows, ncol = nfacet_cols, oma = noma, mar = nmar
+    ))
   } else if (dynmar) {
     # Dynamic plot margin adjustments (no facets). Margins were pre-computed
     # in tinyplot.default and passed via dynmar_computed; use them directly.
@@ -378,12 +388,7 @@ draw_facet_window = function(
     }
 
     # See: https://github.com/grantmcdermott/tinyplot/issues/65
-    if (nfacets > 1) {
-      mfgi = ceiling(ii / nfacet_cols)
-      mfgj = ii %% nfacet_cols
-      if (mfgj == 0) mfgj = nfacet_cols
-      par(mfg = c(mfgi, mfgj))
-    }
+    if (nfacets > 1) facet_focus(ii)
 
     ## Set the plot window
     ## Problem: Passing extra args through ... (e.g., legend_args) to plot.window
@@ -1009,6 +1014,53 @@ drop_facet_levels = function(f) {
 }
 
 
+## The plot region of facet panel `k` (row-major), as a `plt` value: a fraction
+## of the current figure region. Reproduces the region that
+## par(mfrow = c(nrow, ncol), oma = oma, mar = mar) gives -- equal cells inside
+## the outer margin, each inset by the panel margin -- but without touching the
+## window arrangement, so the grid fits whatever figure region it is drawn in
+## (the device, or a cell of the user's own layout). `oma` and `mar` are in
+## lines at the current text size, par("cex"), which plays the role of mfrow's
+## base cex. `p` holds the par() values it needs.
+facet_plt = function(k, grid, p = par(c("csi", "mex", "fin"))) {
+  lh = p[["csi"]] * p[["mex"]]
+  fin = p[["fin"]]
+  om = grid[["oma"]] * lh
+  fm = grid[["mar"]] * lh
+  cw = (fin[1] - om[2] - om[4]) / grid[["ncol"]]
+  ch = (fin[2] - om[1] - om[3]) / grid[["nrow"]]
+  x0 = om[2] + (k - 1) %% grid[["ncol"]] * cw
+  y1 = fin[2] - om[3] - (k - 1) %/% grid[["ncol"]] * ch
+  c(x0 + fm[2], x0 + cw - fm[4], y1 - ch + fm[1], y1 - fm[3]) /
+    fin[c(1, 1, 2, 2)]
+}
+
+
+## Make facet panel `k` the current plot region, for drawing into it. With
+## `free` scales, also switch to that panel's own coordinates (see `.fusr` in
+## draw_facet_window()). Call via recordGraphics(), so that the panel is
+## recomputed on replay.
+facet_focus = function(k, free = FALSE) {
+  p = par(c("csi", "mex", "fin", "usr", "xpd", "xlog", "ylog"))
+  usr = if (free) get_environment_variable(".fusr")[[k]] else p[["usr"]]
+  # Set `usr` too, even if unchanged: par(plt) doesn't update the mapping from
+  # user coordinates, which R recomputes only in plot.window() and par(usr).
+  # (Under mfrow the panels all shared one `plt`, so the mapping carried over.)
+  par(plt = facet_plt(k, get_environment_variable(".facet_grid"), p), usr = usr)
+  # Nor, unlike par(mfg), does par(plt) move the device's clipping region to
+  # the new panel: R only re-clips when `xpd` changes. So do that here too.
+  # (Clipping to the figure or the device, under xpd = TRUE or NA, is the same
+  # for every panel.) clip() wants data units, where `usr` is log10 on a log
+  # axis; usr[1] is the left edge even on a reversed axis.
+  if (isFALSE(p[["xpd"]])) {
+    if (p[["xlog"]]) usr[1:2] = 10^usr[1:2]
+    if (p[["ylog"]]) usr[3:4] = 10^usr[3:4]
+    clip(usr[1], usr[2], usr[3], usr[4])
+  }
+  invisible(NULL)
+}
+
+
 #' @rdname facet
 #' @keywords internal
 #' @param settings A list of settings as created by `tinyplot()`.
@@ -1067,9 +1119,10 @@ facet_layout = function(settings) {
     ifacet = seq_along(facets)
     nfacets = length(facets)
     if (isTRUE(add)) {
-      omfrow = par("mfrow")
-      nfacet_rows = omfrow[1]
-      nfacet_cols = omfrow[2]
+      # the grid of the plot being added to; see draw_facet_window()
+      fgrid = get_environment_variable(".facet_grid")
+      nfacet_rows = fgrid[["nrow"]] %||% 1
+      nfacet_cols = fgrid[["ncol"]] %||% 1
     } else {
       if (isTRUE(attr(facet, "facet_grid"))) {
         facet.args[["nrow"]] = attr(facet, "facet_nrow")
@@ -1448,8 +1501,8 @@ get_facet_fml = function(formula, data = NULL) {
 
 ## Combine the column (x) and row (y) facet factors into a single grid facet,
 ## with the attributes that facet_layout() and facet_titles() expect. NOTE: the
-## columns come first (i.e. we "swap" a formula's LHS and RHS), since mfrow
-## plots rowwise.
+## columns come first (i.e. we "swap" a formula's LHS and RHS), since the
+## panels are laid out row-wise (see facet_plt()).
 facet_grid_factor = function(xfacet, yfacet, xvars, yvars) {
   out = interaction(xfacet, yfacet, sep = "~")
   attr(out, "facet_grid") = TRUE

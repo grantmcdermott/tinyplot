@@ -267,9 +267,10 @@ that area; don't load them all up front.
   (e.g. text drifting as `cex` scales).
 - `context/window-layout.md` — Which `par()` settings break a user's
   `mfrow`/`layout()` (never write `oma`/`omd`/`mfrow`/`fig`; restore via
-  `par_safe()`), how outer legends keep their space in `mar`, and the margin
-  hand-back to the next plot. Read before changing outer legends, facet
-  arrangement, `restore.par`, or `setup_device()`.
+  `par_safe()`), how outer legends keep their space in `mar`, how facets lay
+  out their panels with `plt` (and the base-R gotchas that come with it), and
+  the margin hand-back to the next plot. Read before changing outer legends,
+  facet arrangement, `restore.par`, or `setup_device()`.
 
 When you learn something durable about the design, update the relevant note
 (or add a new one and list it here) rather than leaving it in `SCRATCH/`.

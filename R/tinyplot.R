@@ -921,19 +921,16 @@ tinyplot.default = function(
       opar$new = FALSE # catch for some interfaces
     }
     # Restoring the window arrangement would break a user's mfrow/layout(), so
-    # leave it alone -- except under facets, which set up their own mfrow.
-    if (is.null(facet)) {
-      on.exit(par(par_safe(opar)), add = TRUE)
-    } else {
-      on.exit(par(opar), add = TRUE)
-    }
+    # leave it alone (tinyplot never changes it, facets included).
+    on.exit(par(par_safe(opar)), add = TRUE)
   }
   set_saved_par(when = "before", opar)
 
-  # Catch for adding to existing facet plot
+  # Catch for adding to existing facet plot: back to its panel text size etc.
+  # (the panels themselves are recomputed by facet_focus() below)
   if (!is.null(facet) && add) {
     recordGraphics(
-      par(get_saved_par(when = "after")),
+      par(par_safe(get_saved_par(when = "after"))),
       list = list(),
       env = getNamespace('tinyplot')
     )
@@ -1901,21 +1898,14 @@ tinyplot.default = function(
       }
     }
     
-    # Set the facet "window" manually
+    # Set the facet "window" manually, incl. a free facet's own extent.
     # See: https://github.com/grantmcdermott/tinyplot/issues/65
     if (nfacets > 1) {
-      mfgi = ceiling(i / nfacet_cols)
-      mfgj = i %% nfacet_cols
-      if (mfgj == 0) mfgj = nfacet_cols
-      par(mfg = c(mfgi, mfgj))
-
-      # For free facets, we need to reset par(usr) based extent of that
-      # particular facet... which we calculated and saved to the .fusr env var
-      # (list) back in draw_facet_window()
-      if (isTRUE(facet.args[["free"]])) {
-        fusr = get(".fusr", envir = get(".tinyplot_env", envir = parent.env(environment())))
-        par(usr = fusr[[i]])
-      }
+      recordGraphics(
+        facet_focus(i, free = isTRUE(facet.args[["free"]])),
+        list = list(i = i, facet.args = facet.args),
+        env = getNamespace("tinyplot")
+      )
     }
 
 
@@ -2035,14 +2025,11 @@ tinyplot.default = function(
 
     for (fi in seq_along(.dl_info)) {
       if (nfacets > 1) {
-        mfgi = ceiling(fi / nfacet_cols)
-        mfgj = fi %% nfacet_cols
-        if (mfgj == 0) mfgj = nfacet_cols
-        par(mfg = c(mfgi, mfgj))
-        if (isTRUE(facet.args[["free"]])) {
-          fusr = get(".fusr", envir = get(".tinyplot_env", envir = parent.env(environment())))
-          par(usr = fusr[[fi]])
-        }
+        recordGraphics(
+          facet_focus(fi, free = isTRUE(facet.args[["free"]])),
+          list = list(fi = fi, facet.args = facet.args),
+          env = getNamespace("tinyplot")
+        )
       }
 
       fi_info = .dl_info[[fi]]

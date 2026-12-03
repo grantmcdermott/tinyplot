@@ -17,6 +17,13 @@ where the formatting is also better._
   inner margins instead. Similarly, `restore.par = TRUE` no longer resets a
   user's `layout()`, and a plot's legend margins no longer leak into the next
   plot. (#329 @grantmcdermott)
+- Faceted plots now respect the user's window arrangement too. The facet panels
+  are laid out inside the current figure region rather than with
+  `par(mfrow = ...)`, which previously sent a faceted plot to its own page and
+  replaced the user's `layout()` or `mfrow` grid on exit. Inside a user's
+  `mfrow` grid, the facets' smaller text compounds with the grid's own, and
+  facets no longer discard a user's `par(cex = ...)` or `par(mex = ...)`.
+  Geometry is otherwise unchanged. (#329 @grantmcdermott)
 - Related outer legend fixes that fall out of the above (#329
   @grantmcdermott):
   - Long titles are no longer clipped at the edge of a `"right!"` legend's

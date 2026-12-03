@@ -28,3 +28,30 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "layout_mfrow_outer_legends")
 par(op)
+
+# Faceted plots too: the facet grid is laid out inside the current cell (via
+# par(plt)), not with mfrow/oma, so it neither moves to the last cell nor
+# replaces the user's arrangement on exit. (#329)
+f = function() {
+  layout(matrix(c(1, 1, 2, 3), nrow = 2, byrow = TRUE))
+  tinyplot(mpg ~ wt | factor(gear), data = mtcars, facet = ~am)
+  tinyplot(mpg ~ hp, data = mtcars, facet = ~vs, theme = "clean")
+  tinyplot(hp ~ disp, data = mtcars)
+}
+expect_snapshot_plot(f, label = "layout_facets")
+par(op)
+
+# ... and within mfrow, whose own text shrink compounds with the facets'.
+# Covers a layer on a faceted plot, free scales, a facet grid, and a base plot
+# landing in the last cell afterwards.
+f = function() {
+  par(mfrow = c(2, 2))
+  tinyplot(mpg ~ wt | factor(gear), data = mtcars, facet = ~am)
+  tinyplot_add(type = "lm")
+  tinyplot(mpg ~ hp, data = mtcars, facet = ~cyl,
+           facet.args = list(free = TRUE))
+  tinyplot(mpg ~ wt, data = mtcars, facet = am ~ vs)
+  plot(1:10)
+}
+expect_snapshot_plot(f, label = "layout_mfrow_facets")
+par(op)

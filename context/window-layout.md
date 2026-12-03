@@ -4,7 +4,7 @@ How tinyplot shares the device with a user's `par(mfrow = ...)` or `layout()`
 arrangement, and which graphical parameters it must never write. Read before
 changing outer legends, facet arrangement, `restore.par`, or `setup_device()`.
 
-Last checked against the code: 2026-12-03 (branch fix/layout-safe-legends).
+Last checked against the code: 2026-12-03 (branch fix/layout-safe-facets).
 
 ---
 
@@ -12,7 +12,7 @@ Last checked against the code: 2026-12-03 (branch fix/layout-safe-legends).
 
 A tinyplot owns **one figure region**: whatever the next `plot.new()` gives it
 (the whole device, or the current `mfrow`/`layout()` cell). It divides that
-region with `mar` (and, in future, `plt`) only. It must not write:
+region with `mar` and `plt` only. It must not write:
 
 | Parameter | What setting it does |
 |-----------|----------------------|
@@ -68,10 +68,6 @@ Consequences to keep in mind:
 - **The bottom!-legend caption** is drawn with `mtext(at = grconvertX(adj,
   "nfc", "user"))`, i.e. justified across the figure, which is what
   `mtext(outer = TRUE)` did before.
-- **Faceted plots still use `oma`** (`draw_facet_window()` splits margins into
-  `noma`/`nmar` and sets `par(mfrow)`), so facets do not yet work inside a
-  user's layout. The split takes `ooma + omar`, so moving soma between the two
-  leaves facet geometry unchanged.
 
 - **Never overwrite `mar` on a legend side with an absolute value.** Set the
   base value first, then add the soma with `legend_mar()`. E.g. the
@@ -184,12 +180,56 @@ under `@param file`).
 
 ---
 
+## Facets: a `plt` grid inside the figure
+
+`draw_facet_window()` used to set `par(oma = noma, mar = nmar, mfrow = ...)`
+and select panels with `par(mfg = ...)`, which broke any user arrangement and
+replaced it on exit. Now it keeps the same `noma`/`nmar` arithmetic but treats
+`noma` as a *virtual* outer margin inside the current figure region:
+
+- `facet_plt(k, grid)` gives panel `k`'s plot region as a `plt` value: equal
+  cells inside `noma`, each inset by `nmar`, exactly the regions mfrow would
+  give (checked to ~1e-16 NDC on every facet snapshot). The grid spec (rows,
+  columns, `noma`, `nmar`, in lines) lives in `.tinyplot_env$.facet_grid`, so
+  `tinyplot_add()` finds it too (it used to read `par("mfrow")`).
+- `facet_focus(k)` selects a panel. Call it via `recordGraphics()`: `plt` is a
+  fraction of the figure, so a recorded literal `par(plt = )` would be wrong
+  after a resize (a recorded `par(mfg = )` wasn't, being an index).
+- mfrow's automatic text shrink (`cexbase` 0.83/0.66, mirrored by
+  `cex_fct_adj`) becomes `par(cex = par("cex") * cex_fct_adj)`. Relative, not
+  absolute, so inside a user's mfrow the two shrinks compound, matching the
+  margins, which were measured at the user's size. Margin lines are
+  `mex * cex * cin[2]` either way.
+
+Three base-R gotchas that mfrow used to handle for us, all in `facet_focus()`
+or next to `par(cex = )`:
+
+- **`par(plt = )` leaves the user-coordinate mapping stale.** R recomputes it
+  only in `plot.window()` and `par(usr = )`, so points land in the previous
+  panel. Under mfrow every panel shared one `plt`, so the stale mapping was
+  still right. Fix: `par(usr = par("usr"))` (log-safe) after setting `plt`.
+- **`par(plt = )` doesn't move the clipping region.** R re-clips only when
+  `xpd` changes, or on `plot.new()`/`par(mfg = )`, so drawing gets clipped to
+  the previous panel. Fix: `clip()` to the panel's corners (via `npc`, for
+  reversed and log axes) when `xpd` is `FALSE`. Clipping to the figure or the
+  device is the same for every panel. Nothing in tinyplot uses `xpd = TRUE`,
+  except `segments(xpd = 2)` in `draw_facet_box()`, which R reads as `TRUE`:
+  the frame now clips to the whole figure rather than the panel's cell, with
+  no visible difference.
+- **`par(cex = )` leaves `par("csi")` and the margin-line size stale** until
+  something calls `GReset()`. Re-setting `mex` to itself in the same call does.
+  Without it the first panel gets the old line height.
+
+Byte-level check (2026-12-02): rendering every snapshot fresh on this branch
+and on fix/layout-safe-legends, 645 of 646 SVGs draw the same elements under
+the same clip regions. The exception is the `draw_facet_box()` clip above. The
+remaining text differences are empty clip groups: the old `on.exit(par(opar))`
+restored `mfg`, which forced one last re-clip.
+
+---
+
 ## Not done yet (see the plan for #329/#472)
 
-- Facets as a `plt` grid inside the current figure instead of `mfrow` +
-  `oma`. That needs per-panel `plt`/`usr` stored for `tinyplot_add()`, and an
-  explicit `par(cex, mex)` in place of mfrow's automatic `cexbase` shrink
-  (0.83/0.66).
 - One `recordGraphics()` pass for all legends, placing each at explicit
   coordinates in a shared band, so that more than two legends can stack (#472).
   While rewriting the legend code, try to simplify the margin hand-back
@@ -210,6 +250,8 @@ under `@param file`).
   - **Centralise the legend's share of `mar`.** One shared band could own
     `mar_added`, so that fewer places need to know to add it back with
     `legend_mar()`.
+- Pairs plots (`tinyplot.data.frame()`) still use `par(mfrow = c(n, n))`, so a
+  pairs plot can't sit inside a user's layout.
 - Later, not tied to a PR: when `restore.par` is finally removed, its branches
   go too (skipping `restore_plot_region()`, and the explicit-region restore on
   exit).

@@ -66,6 +66,8 @@ where the formatting is also better._
   - Margins adjusted for a plot (e.g., to fit a legend) are handed back when
     the next plot starts, replacing the old heuristics that guessed which
     margins to reset.
+  - Facet panels are laid out with `par(plt = ...)` inside the current figure
+    region, instead of with `par(mfrow = ...)` and `par(oma = ...)`. (#329)
   - The rules, and the base R behaviour behind them, are documented for
     contributors in `context/window-layout.md` (new) and `context/dynmar.md`.
 

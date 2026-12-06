@@ -12,7 +12,8 @@ draw_gradient_swatch(
   outer_end,
   outer_right,
   outer_bottom,
-  user_inset = FALSE
+  user_inset = FALSE,
+  mar_base = par("mar")
 )
 }
 \arguments{
@@ -31,6 +32,9 @@ draw_gradient_swatch(
 \item{outer_bottom}{Logical flag for outer bottom placement}
 
 \item{user_inset}{Logical flag indicating user-supplied inset}
+
+\item{mar_base}{Inner margins before the legend's own space was added; used
+for the axis-label gap between the plot and a "left!"/"bottom!" swatch.}
 }
 \value{
 NULL (draws gradient legend as side effect)

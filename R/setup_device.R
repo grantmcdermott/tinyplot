@@ -34,7 +34,7 @@ setup_device = function(settings) {
     # tinyplot, so enabling it here has no effect on the user's own devices.
     if (isTRUE(record)) dev.control(displaylist = "enable")
     dop$new = FALSE # catch for some interfaces
-    par(dop)
+    par(par_safe(dop))
 
     # interactive plot with user-specified width/height
   } else if (!is.null(width) || !is.null(height)) {
@@ -51,6 +51,6 @@ setup_device = function(settings) {
     if (isTRUE(fkdev)) dev.off()
     dev.new(width = devwidth, height = devheight)
     dop$new = FALSE # catch for some interfaces
-    par(dop)
+    par(par_safe(dop))
   }
 }

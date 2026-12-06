@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='504.00pt' height='504.00pt' viewBox='0 0 504.00 504.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA='>
+    <rect x='0.00' y='0.00' width='504.00' height='504.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<rect x='450.43' y='229.23' width='16.75' height='16.75' style='stroke-width: 0.75; fill: #4E79A7;' />
+<rect x='450.43' y='247.23' width='16.75' height='16.75' style='stroke-width: 0.75; fill: #F28E2B;' />
+<rect x='450.43' y='265.23' width='16.75' height='16.75' style='stroke-width: 0.75; fill: #E15759;' />
+<rect x='450.43' y='283.23' width='16.75' height='16.75' style='stroke-width: 0.75; fill: #76B7B2;' />
+<text x='453.42' y='217.80' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='30.02px' lengthAdjust='spacingAndGlyphs'>Class</text>
+<text x='469.61' y='241.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.00px' lengthAdjust='spacingAndGlyphs'>1st</text>
+<text x='469.61' y='259.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='20.02px' lengthAdjust='spacingAndGlyphs'>2nd</text>
+<text x='469.61' y='277.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='17.34px' lengthAdjust='spacingAndGlyphs'>3rd</text>
+<text x='469.61' y='295.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='28.02px' lengthAdjust='spacingAndGlyphs'>Crew</text>
+<text x='238.83' y='499.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Sex</text>
+<text transform='translate(12.96,232.56) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='46.69px' lengthAdjust='spacingAndGlyphs'>Survived</text>
+</g>
+<defs>
+  <clipPath id='cpNTkuOTB8MTk0LjQ4fDI0LjQ4fDQ1Ni40OA=='>
+    <rect x='59.90' y='24.48' width='134.59' height='432.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTkuOTB8MTk0LjQ4fDI0LjQ4fDQ1Ni40OA==)'>
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<rect x='59.90' y='8.64' width='134.59' height='15.84' style='stroke-width: 0.75; fill: #E5E5E5;' />
+<text x='127.19' y='20.69' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='27.36px' lengthAdjust='spacingAndGlyphs'>Child</text>
+</g>
+<g clip-path='url(#cpNTkuOTB8MTk0LjQ4fDI0LjQ4fDQ1Ni40OA==)'>
+<line x1='59.90' y1='456.48' x2='59.90' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='86.29' y1='456.48' x2='86.29' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='112.68' y1='456.48' x2='112.68' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='139.07' y1='456.48' x2='139.07' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='165.46' y1='456.48' x2='165.46' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='191.85' y1='456.48' x2='191.85' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='59.90' y1='456.48' x2='194.48' y2='456.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='59.90' y1='370.08' x2='194.48' y2='370.08' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='59.90' y1='283.68' x2='194.48' y2='283.68' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='59.90' y1='197.28' x2='194.48' y2='197.28' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='59.90' y1='110.88' x2='194.48' y2='110.88' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='59.90' y1='24.48' x2='194.48' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+</g>
+<defs>
+  <clipPath id='cpMjUyLjk0fDM4Ny41M3wyNC40OHw0NTYuNDg='>
+    <rect x='252.94' y='24.48' width='134.59' height='432.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMjUyLjk0fDM4Ny41M3wyNC40OHw0NTYuNDg=)'>
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<rect x='252.94' y='8.64' width='134.59' height='15.84' style='stroke-width: 0.75; fill: #E5E5E5;' />
+<text x='320.24' y='20.69' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='27.34px' lengthAdjust='spacingAndGlyphs'>Adult</text>
+</g>
+<g clip-path='url(#cpMjUyLjk0fDM4Ny41M3wyNC40OHw0NTYuNDg=)'>
+<line x1='252.94' y1='456.48' x2='252.94' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='279.33' y1='456.48' x2='279.33' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='305.72' y1='456.48' x2='305.72' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='332.11' y1='456.48' x2='332.11' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='358.50' y1='456.48' x2='358.50' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='384.89' y1='456.48' x2='384.89' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='252.94' y1='456.48' x2='387.53' y2='456.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='252.94' y1='370.08' x2='387.53' y2='370.08' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='252.94' y1='283.68' x2='387.53' y2='283.68' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='252.94' y1='197.28' x2='387.53' y2='197.28' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='252.94' y1='110.88' x2='387.53' y2='110.88' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='252.94' y1='24.48' x2='387.53' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+</g>
+<g clip-path='url(#cpNTkuOTB8MTk0LjQ4fDI0LjQ4fDQ1Ni40OA==)'>
+<rect x='59.90' y='24.48' width='109.96' height='432.00' style='stroke-width: 0.75; fill: #4D79A7;' />
+<rect x='59.90' y='24.48' width='109.96' height='0.00' style='stroke-width: 0.75; fill: #DEE9FB;' />
+<rect x='172.49' y='24.48' width='21.99' height='432.00' style='stroke-width: 0.75; fill: #4D79A7;' />
+<rect x='172.49' y='24.48' width='21.99' height='0.00' style='stroke-width: 0.75; fill: #DEE9FB;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<text x='114.88' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>Male</text>
+<text x='183.49' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='40.02px' lengthAdjust='spacingAndGlyphs'>Female</text>
+<text x='49.82' y='352.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Yes</text>
+<text x='49.82' y='136.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='15.34px' lengthAdjust='spacingAndGlyphs'>No</text>
+</g>
+<g clip-path='url(#cpNTkuOTB8MTk0LjQ4fDI0LjQ4fDQ1Ni40OA==)'>
+<rect x='59.90' y='24.48' width='60.48' height='432.00' style='stroke-width: 0.75; fill: #F38E2C;' />
+<rect x='59.90' y='24.48' width='60.48' height='0.00' style='stroke-width: 0.75; fill: #FFDFCA;' />
+<rect x='123.01' y='24.48' width='71.47' height='432.00' style='stroke-width: 0.75; fill: #F38E2C;' />
+<rect x='123.01' y='24.48' width='71.47' height='0.00' style='stroke-width: 0.75; fill: #FFDFCA;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<text x='114.88' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>Male</text>
+<text x='183.49' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='40.02px' lengthAdjust='spacingAndGlyphs'>Female</text>
+<text x='49.82' y='352.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Yes</text>
+<text x='49.82' y='136.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='15.34px' lengthAdjust='spacingAndGlyphs'>No</text>
+</g>
+<g clip-path='url(#cpNTkuOTB8MTk0LjQ4fDI0LjQ4fDQ1Ni40OA==)'>
+<rect x='59.90' y='339.48' width='80.17' height='117.00' style='stroke-width: 0.75; fill: #E25759;' />
+<rect x='59.90' y='24.48' width='80.17' height='315.00' style='stroke-width: 0.75; fill: #FFDADA;' />
+<rect x='142.71' y='261.38' width='51.78' height='195.10' style='stroke-width: 0.75; fill: #E25759;' />
+<rect x='142.71' y='24.48' width='51.78' height='236.90' style='stroke-width: 0.75; fill: #FFDADA;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<text x='114.88' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>Male</text>
+<text x='183.49' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='40.02px' lengthAdjust='spacingAndGlyphs'>Female</text>
+<text x='49.82' y='352.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Yes</text>
+<text x='49.82' y='136.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='15.34px' lengthAdjust='spacingAndGlyphs'>No</text>
+<text x='114.88' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>Male</text>
+<text x='183.49' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='40.02px' lengthAdjust='spacingAndGlyphs'>Female</text>
+<text x='49.82' y='352.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Yes</text>
+<text x='49.82' y='136.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='15.34px' lengthAdjust='spacingAndGlyphs'>No</text>
+</g>
+<g clip-path='url(#cpMjUyLjk0fDM4Ny41M3wyNC40OHw0NTYuNDg=)'>
+<rect x='252.94' y='315.77' width='72.38' height='140.71' style='stroke-width: 0.75; fill: #4D79A7;' />
+<rect x='252.94' y='24.48' width='72.38' height='291.29' style='stroke-width: 0.75; fill: #DEE9FB;' />
+<rect x='327.97' y='36.48' width='59.56' height='420.00' style='stroke-width: 0.75; fill: #4D79A7;' />
+<rect x='327.97' y='24.48' width='59.56' height='12.00' style='stroke-width: 0.75; fill: #DEE9FB;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<text x='283.18' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>Male</text>
+<text x='351.79' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='40.02px' lengthAdjust='spacingAndGlyphs'>Female</text>
+<text x='242.86' y='352.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Yes</text>
+<text x='242.86' y='136.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='15.34px' lengthAdjust='spacingAndGlyphs'>No</text>
+<line x1='387.53' y1='456.48' x2='387.53' y2='24.48' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='456.48' x2='391.85' y2='456.48' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='370.08' x2='391.85' y2='370.08' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='283.68' x2='391.85' y2='283.68' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='197.28' x2='391.85' y2='197.28' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='110.88' x2='391.85' y2='110.88' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='24.48' x2='391.85' y2='24.48' style='stroke-width: 0.75;' />
+<text x='397.61' y='460.61' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text x='397.61' y='374.21' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.2</text>
+<text x='397.61' y='287.81' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.4</text>
+<text x='397.61' y='201.41' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.6</text>
+<text x='397.61' y='115.01' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.8</text>
+<text x='397.61' y='28.61' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+</g>
+<g clip-path='url(#cpMjUyLjk0fDM4Ny41M3wyNC40OHw0NTYuNDg=)'>
+<rect x='252.94' y='420.48' width='84.93' height='36.00' style='stroke-width: 0.75; fill: #F38E2C;' />
+<rect x='252.94' y='24.48' width='84.93' height='396.00' style='stroke-width: 0.75; fill: #FFDFCA;' />
+<rect x='340.51' y='84.87' width='47.02' height='371.61' style='stroke-width: 0.75; fill: #F38E2C;' />
+<rect x='340.51' y='24.48' width='47.02' height='60.39' style='stroke-width: 0.75; fill: #FFDFCA;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<text x='283.18' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>Male</text>
+<text x='351.79' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='40.02px' lengthAdjust='spacingAndGlyphs'>Female</text>
+<text x='242.86' y='352.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Yes</text>
+<text x='242.86' y='136.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='15.34px' lengthAdjust='spacingAndGlyphs'>No</text>
+<line x1='387.53' y1='456.48' x2='387.53' y2='24.48' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='456.48' x2='391.85' y2='456.48' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='370.08' x2='391.85' y2='370.08' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='283.68' x2='391.85' y2='283.68' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='197.28' x2='391.85' y2='197.28' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='110.88' x2='391.85' y2='110.88' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='24.48' x2='391.85' y2='24.48' style='stroke-width: 0.75;' />
+<text x='397.61' y='460.61' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text x='397.61' y='374.21' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.2</text>
+<text x='397.61' y='287.81' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.4</text>
+<text x='397.61' y='201.41' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.6</text>
+<text x='397.61' y='115.01' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.8</text>
+<text x='397.61' y='28.61' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+</g>
+<g clip-path='url(#cpMjUyLjk0fDM4Ny41M3wyNC40OHw0NTYuNDg=)'>
+<rect x='252.94' y='386.35' width='97.22' height='70.13' style='stroke-width: 0.75; fill: #E25759;' />
+<rect x='252.94' y='24.48' width='97.22' height='361.87' style='stroke-width: 0.75; fill: #FFDADA;' />
+<rect x='352.81' y='257.50' width='34.72' height='198.98' style='stroke-width: 0.75; fill: #E25759;' />
+<rect x='352.81' y='24.48' width='34.72' height='233.02' style='stroke-width: 0.75; fill: #FFDADA;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<text x='283.18' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>Male</text>
+<text x='351.79' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='40.02px' lengthAdjust='spacingAndGlyphs'>Female</text>
+<text x='242.86' y='352.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Yes</text>
+<text x='242.86' y='136.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='15.34px' lengthAdjust='spacingAndGlyphs'>No</text>
+<line x1='387.53' y1='456.48' x2='387.53' y2='24.48' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='456.48' x2='391.85' y2='456.48' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='370.08' x2='391.85' y2='370.08' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='283.68' x2='391.85' y2='283.68' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='197.28' x2='391.85' y2='197.28' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='110.88' x2='391.85' y2='110.88' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='24.48' x2='391.85' y2='24.48' style='stroke-width: 0.75;' />
+<text x='397.61' y='460.61' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text x='397.61' y='374.21' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.2</text>
+<text x='397.61' y='287.81' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.4</text>
+<text x='397.61' y='201.41' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.6</text>
+<text x='397.61' y='115.01' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.8</text>
+<text x='397.61' y='28.61' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+</g>
+<g clip-path='url(#cpMjUyLjk0fDM4Ny41M3wyNC40OHw0NTYuNDg=)'>
+<rect x='252.94' y='360.26' width='128.52' height='96.22' style='stroke-width: 0.75; fill: #75B7B2;' />
+<rect x='252.94' y='24.48' width='128.52' height='335.78' style='stroke-width: 0.75; fill: #D8ECEA;' />
+<rect x='384.10' y='80.83' width='3.43' height='375.65' style='stroke-width: 0.75; fill: #75B7B2;' />
+<rect x='384.10' y='24.48' width='3.43' height='56.35' style='stroke-width: 0.75; fill: #D8ECEA;' />
+</g>
+<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<text x='283.18' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>Male</text>
+<text x='351.79' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='40.02px' lengthAdjust='spacingAndGlyphs'>Female</text>
+<text x='242.86' y='352.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Yes</text>
+<text x='242.86' y='136.61' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='15.34px' lengthAdjust='spacingAndGlyphs'>No</text>
+<line x1='387.53' y1='456.48' x2='387.53' y2='24.48' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='456.48' x2='391.85' y2='456.48' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='370.08' x2='391.85' y2='370.08' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='283.68' x2='391.85' y2='283.68' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='197.28' x2='391.85' y2='197.28' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='110.88' x2='391.85' y2='110.88' style='stroke-width: 0.75;' />
+<line x1='387.53' y1='24.48' x2='391.85' y2='24.48' style='stroke-width: 0.75;' />
+<text x='397.61' y='460.61' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text x='397.61' y='374.21' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.2</text>
+<text x='397.61' y='287.81' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.4</text>
+<text x='397.61' y='201.41' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.6</text>
+<text x='397.61' y='115.01' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.8</text>
+<text x='397.61' y='28.61' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+</g>
+<defs>
+  <clipPath id='cpODMuNTJ8MzgwLjMzfDU5LjA0fDQwNi4wOA=='>
+    <rect x='83.52' y='59.04' width='296.81' height='347.04' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpODMuNTJ8MzgwLjMzfDU5LjA0fDQwNi4wOA==)'>
+</g>
+</g>
+</svg>

@@ -26,27 +26,18 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
-<line x1='421.46' y1='237.60' x2='443.06' y2='237.60' style='stroke-width: 0.75;' />
-<line x1='421.46' y1='252.00' x2='443.06' y2='252.00' style='stroke-width: 0.75; stroke: #DF536B;' />
-<line x1='421.46' y1='266.40' x2='443.06' y2='266.40' style='stroke-width: 0.75; stroke: #61D04F;' />
-<circle cx='432.26' cy='237.60' r='2.70' style='stroke-width: 0.75; stroke: none; fill: #000000;' />
-<circle cx='432.26' cy='252.00' r='2.70' style='stroke-width: 0.75; stroke: none; fill: #DF536B;' />
-<circle cx='432.26' cy='266.40' r='2.70' style='stroke-width: 0.75; stroke: none; fill: #61D04F;' />
-<text x='423.62' y='223.20' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='32.69px' lengthAdjust='spacingAndGlyphs'>model</text>
-<text x='453.86' y='241.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='43.36px' lengthAdjust='spacingAndGlyphs'>Model A</text>
-<text x='453.86' y='256.13' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='44.02px' lengthAdjust='spacingAndGlyphs'>Model B</text>
-<text x='453.86' y='270.53' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='44.69px' lengthAdjust='spacingAndGlyphs'>Model C</text>
-</g>
-<defs>
-  <clipPath id='cpMC4wMHw0MDIuNDN8MC4wMHw1MDQuMDA='>
-    <rect x='0.00' y='0.00' width='402.43' height='504.00' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMC4wMHw0MDIuNDN8MC4wMHw1MDQuMDA=)'>
+<line x1='420.07' y1='237.60' x2='441.67' y2='237.60' style='stroke-width: 0.75;' />
+<line x1='420.07' y1='252.00' x2='441.67' y2='252.00' style='stroke-width: 0.75; stroke: #DF536B;' />
+<line x1='420.07' y1='266.40' x2='441.67' y2='266.40' style='stroke-width: 0.75; stroke: #61D04F;' />
+<circle cx='430.87' cy='237.60' r='2.70' style='stroke-width: 0.75; stroke: none; fill: #000000;' />
+<circle cx='430.87' cy='252.00' r='2.70' style='stroke-width: 0.75; stroke: none; fill: #DF536B;' />
+<circle cx='430.87' cy='266.40' r='2.70' style='stroke-width: 0.75; stroke: none; fill: #61D04F;' />
+<text x='422.23' y='223.20' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='32.69px' lengthAdjust='spacingAndGlyphs'>model</text>
+<text x='452.47' y='241.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='43.36px' lengthAdjust='spacingAndGlyphs'>Model A</text>
+<text x='452.47' y='256.13' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='44.02px' lengthAdjust='spacingAndGlyphs'>Model B</text>
+<text x='452.47' y='270.53' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='44.69px' lengthAdjust='spacingAndGlyphs'>Model C</text>
 <text x='230.74' y='485.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='45.34px' lengthAdjust='spacingAndGlyphs'>estimate</text>
 <text transform='translate(12.96,244.80) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='24.00px' lengthAdjust='spacingAndGlyphs'>term</text>
-</g>
-<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
 <line x1='113.27' y1='430.56' x2='369.27' y2='430.56' style='stroke-width: 0.75;' />
 <line x1='113.27' y1='430.56' x2='113.27' y2='437.76' style='stroke-width: 0.75;' />
 <line x1='177.27' y1='430.56' x2='177.27' y2='437.76' style='stroke-width: 0.75;' />

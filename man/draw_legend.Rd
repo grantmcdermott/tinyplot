@@ -84,7 +84,7 @@ position is "bottom!". Ignored otherwise.}
 returned. Note that a new (blank) plot frame will still need to be started
 in order to perform the calculations.}
 
-\item{soma_target}{Numeric. Shared outer margin target (in lines) for
+\item{soma_target}{Numeric. Shared legend margin target (in lines) for
 multi-legend alignment. If \code{NULL}, each legend computes its own margin.}
 
 \item{dynmar_title_mar}{Numeric or \code{NULL}. The pre-computed \code{dynmar_computed[3]}
@@ -122,7 +122,7 @@ draw_legend(
   col = 1:2
 )
 
-# The legend is placed in the outer margin...
+# The legend is placed in the margin, next to the figure edge...
 box("figure", col = "cyan", lty = 4)
 # ... and the plot is proportionally adjusted against the edge of this
 # margin.
@@ -135,7 +135,9 @@ axis(1); axis(2)
 # etc.
 
 # Important: A side effect of draw_legend is that the inner margins have been
-# adjusted. (Here: The right margin, since we called "right!" above.)
+# adjusted to make room for the legend. (Here: The right margin, since we
+# called "right!" above.) The outer margins (`par("oma")`) are left alone, so
+# that this also works inside a `layout()` or `par(mfrow = ...)` arrangement.
 par("mar")
 
 # To reset you should call `dev.off()` or just reset manually.

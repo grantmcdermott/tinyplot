@@ -175,3 +175,11 @@ spine_d = data.frame(
 f = function() tinyplot(resp ~ grp, data = spine_d, type = "spineplot", xaxl = toupper)
 expect_snapshot_plot(f, label = "spineplot_xaxl_toupper")
 
+
+# Outer legend + secondary (RHS) axis under a dynamic theme: reserving the RHS
+# axis margin must not eat into the legend's space, which lives in mar too
+f = function() {
+  tinyplot(Survived ~ Sex | Class, facet = ~Age, data = as.data.frame(Titanic),
+           weights = Freq, type = "spineplot", theme = "clean")
+}
+expect_snapshot_plot(f, label = "spineplot_legend_dynmar_facet")

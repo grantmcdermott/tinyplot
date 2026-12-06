@@ -124,7 +124,9 @@ setHook("before.plot.new", oldhook, action = "replace")
 ### Legend Positioning
 - Inner positions: `"right"`, `"topleft"`, etc.
 - Outer positions (with `!`): `"right!"`, `"bottom!"`, etc.
-- Outer legends adjust plot margins via `par(oma=...)` and `par(mar=...)`
+- Outer legends reserve their space in the plot's inner margins
+  (`par(mar=...)`), never `par(oma=...)`: setting `oma` breaks any
+  `mfrow`/`layout()` arrangement. See `context/window-layout.md`.
 
 ### Group Offsets / Dodge
 When multiple groups share the same x-position (boxplot, violin, etc.), offsets are computed in the type's `data` function and stored as `group_offsets` + `offsets_axis`. These are saved to `.tinyplot_env` so that `tinyplot_add()` layers (e.g., jitter) can align correctly.
@@ -263,6 +265,11 @@ that area; don't load them all up front.
 - `context/dynmar-internals.md` — Full derivation of how R positions margin
   text, with diagnostic scripts. Read when the quick reference isn't enough
   (e.g. text drifting as `cex` scales).
+- `context/window-layout.md` — Which `par()` settings break a user's
+  `mfrow`/`layout()` (never write `oma`/`omd`/`mfrow`/`fig`; restore via
+  `par_safe()`), how outer legends keep their space in `mar`, and the margin
+  hand-back to the next plot. Read before changing outer legends, facet
+  arrangement, `restore.par`, or `setup_device()`.
 
 When you learn something durable about the design, update the relevant note
 (or add a new one and list it here) rather than leaving it in `SCRATCH/`.

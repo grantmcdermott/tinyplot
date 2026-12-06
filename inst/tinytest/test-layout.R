@@ -83,3 +83,16 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "layout_facets_resize")
 par(op)
+
+# A user's text size and margin-line scale: the facets shrink their text
+# relative to the user's par(cex) (here 1.3 x 0.66 for three panels) and keep
+# their par(mex), and both are back for the plot after. mfrow used to reset
+# both. (Set after layout(), which resets them too.)
+f = function() {
+  layout(matrix(1:2, nrow = 2))
+  par(cex = 1.3, mex = 1.2)
+  tinyplot(mpg ~ wt, data = mtcars, facet = ~cyl)
+  plot(1:10)
+}
+expect_snapshot_plot(f, label = "layout_facets_user_cex_mex")
+par(op)

@@ -8,26 +8,29 @@ where the formatting is also better._
 
 ### Bug fixes
 
-- Plots with an outer legend (`"right!"`, `"bottom!"`, etc.) now respect the
-  user's window arrangement, so they work inside `layout()` and
-  `par(mfrow = ...)` grids. Previously each such plot jumped to the last cell
-  of the arrangement, because the legend's space was reserved via the outer
-  margins (`par("oma")`), and setting those makes base R eject any
-  multi-figure arrangement. The legend's space now lives in the plot's own
-  inner margins instead. Similarly, `restore.par = TRUE` no longer resets a
-  user's `layout()`, and a plot's legend margins no longer leak into the next
-  plot. (#329 @grantmcdermott)
-- Faceted plots now respect the user's window arrangement too. The facet panels
-  are laid out inside the current figure region rather than with
-  `par(mfrow = ...)`, which previously sent a faceted plot to its own page and
-  replaced the user's `layout()` or `mfrow` grid on exit. Inside a user's
-  `mfrow` grid, the facets' smaller text compounds with the grid's own, and
-  facets no longer discard a user's `par(cex = ...)` or `par(mex = ...)`.
-  Geometry is otherwise unchanged, with one exception: drawing with
-  `xpd = TRUE` (e.g. `type_text(xpd = TRUE)`) is now clipped to the whole
-  faceted plot rather than to each panel's own cell, so it can extend into
-  neighbouring panels. (#329 @grantmcdermott)
-- Related outer legend fixes that fall out of the above (#329
+- Plots now respect the user's window arrangement, so they work inside
+  `layout()`, `par(mfrow = ...)` and `split.screen()` grids, with outer legends
+  and facets alike. (#329, #761, #764 @grantmcdermott)
+  - Outer legends (`"right!"`, `"bottom!"`, etc.) used to send each plot to
+    the last cell of the arrangement, because their space was reserved in the
+    outer margins (`par("oma")`), and setting those makes base R eject any
+    multi-figure arrangement. The legend's space now lives in the plot's own
+    inner margins instead.
+  - Faceted plots used to build their panels with `par(mfrow = ...)`, which
+    sent them to a page of their own and replaced the user's `layout()` or
+    `mfrow` grid on exit. The panels are now laid out inside the current
+    figure region. Inside a user's `mfrow` grid, the facets' smaller text
+    compounds with the grid's own, and facets no longer discard a user's
+    `par(cex = ...)` or `par(mex = ...)`. Geometry is otherwise unchanged,
+    with one exception: drawing with `xpd = TRUE` (e.g.
+    `type_text(xpd = TRUE)`) is now clipped to the whole faceted plot rather
+    than to each panel's own cell, so it can extend into neighbouring panels.
+  - `restore.par = TRUE` no longer resets a user's `layout()`, and a plot's
+    legend margins no longer leak into the next plot.
+  - Printing a recorded faceted plot (`record = TRUE`) no longer leaves the
+    facets' grid on the device, which put the next plot into the first
+    panel's slot.
+- Related outer legend fixes that fall out of the above (#761
   @grantmcdermott):
   - Long titles are no longer clipped at the edge of a `"right!"` legend's
     space.
@@ -62,7 +65,7 @@ where the formatting is also better._
 
 - We have overhauled `tinyplot`'s window arrangement logic. This enables
   better integration with custom `layout()` and `par(mfrow = ...)`
-  arrangements. (#761 @grantmcdermott)
+  arrangements. (#761, #764 @grantmcdermott)
   - Outer legends reserve their space in the inner margins (`par("mar")`)
     instead of the outer margins (`par("oma")`), which belong to the
     arrangement.
@@ -70,7 +73,7 @@ where the formatting is also better._
     the next plot starts, replacing the old heuristics that guessed which
     margins to reset.
   - Facet panels are laid out with `par(plt = ...)` inside the current figure
-    region, instead of with `par(mfrow = ...)` and `par(oma = ...)`. (#329)
+    region, instead of with `par(mfrow = ...)` and `par(oma = ...)`.
   - The rules, and the base R behaviour behind them, are documented for
     contributors in `context/window-layout.md` (new) and `context/dynmar.md`.
 

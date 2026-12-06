@@ -4,7 +4,7 @@ How tinyplot shares the device with a user's `par(mfrow = ...)` or `layout()`
 arrangement, and which graphical parameters it must never write. Read before
 changing outer legends, facet arrangement, `restore.par`, or `setup_device()`.
 
-Last checked against the code: 2026-12-03 (branch fix/layout-safe-facets).
+Last checked against the code: 2026-12-05 (branch fix/layout-safe-facets).
 
 ---
 
@@ -196,31 +196,49 @@ replaced it on exit. Now it keeps the same `noma`/`nmar` arithmetic but treats
   `tinyplot_add()` finds it too (it used to read `par("mfrow")`).
 - `facet_focus(k)` selects a panel. Call it via `recordGraphics()`: `plt` is a
   fraction of the figure, so a recorded literal `par(plt = )` would be wrong
-  after a resize (a recorded `par(mfg = )` wasn't, being an index).
+  after a resize (a recorded `par(mfg = )` wasn't, being an index). The
+  `layout_facets_resize` snapshot guards this: it records a faceted plot at
+  one size and redraws it at another.
 - mfrow's automatic text shrink (`cexbase` 0.83/0.66, mirrored by
   `cex_fct_adj`) becomes `par(cex = par("cex") * cex_fct_adj)`. Relative, not
   absolute, so inside a user's mfrow the two shrinks compound, matching the
   margins, which were measured at the user's size. Margin lines are
   `mex * cex * cin[2]` either way.
 
-Three base-R gotchas that mfrow used to handle for us, all in `facet_focus()`
+Four base-R gotchas that mfrow used to handle for us, all in `facet_focus()`
 or next to `par(cex = )`:
 
 - **`par(plt = )` leaves the user-coordinate mapping stale.** R recomputes it
   only in `plot.window()` and `par(usr = )`, so points land in the previous
   panel. Under mfrow every panel shared one `plt`, so the stale mapping was
-  still right. Fix: `par(usr = par("usr"))` (log-safe) after setting `plt`.
+  still right. Fix: set `usr` (to the panel's own extent, or to itself) in the
+  same call as `plt`.
+- **`par(usr = )` resets the tick parameters (`xaxp`/`yaxp`) as if the axes
+  were linear**, which is invalid on a log axis (there the third value must
+  be 1-3). The plot still draws, as `plot.window()` sets them right again, but
+  restoring the saved par afterwards fails, e.g. in `tinyplot_add()` with
+  "invalid value specified for graphical parameter "xaxp"". Fix: for fixed
+  scales, put the previous `xaxp`/`yaxp` back in the same call. (Free scales
+  are reverted to fixed on log axes anyway.)
 - **`par(plt = )` doesn't move the clipping region.** R re-clips only when
   `xpd` changes, or on `plot.new()`/`par(mfg = )`, so drawing gets clipped to
-  the previous panel. Fix: `clip()` to the panel's corners (via `npc`, for
-  reversed and log axes) when `xpd` is `FALSE`. Clipping to the figure or the
-  device is the same for every panel. Nothing in tinyplot uses `xpd = TRUE`,
-  except `segments(xpd = 2)` in `draw_facet_box()`, which R reads as `TRUE`:
-  the frame now clips to the whole figure rather than the panel's cell, with
-  no visible difference.
+  the previous panel. Fix: `clip()` to the panel's `usr` corners (`10^usr` on
+  a log axis; `usr[1]` is the left edge even on a reversed axis) when `xpd` is
+  `FALSE`.
 - **`par(cex = )` leaves `par("csi")` and the margin-line size stale** until
   something calls `GReset()`. Re-setting `mex` to itself in the same call does.
   Without it the first panel gets the old line height.
+
+**A behaviour change that can't be avoided: `xpd = TRUE` clips to the whole
+faceted plot**, not to each panel's cell. Under mfrow each panel was its own
+figure, so `xpd = TRUE` drawing stopped at the panel's cell (including its
+small margins). Now the figure is the whole faceted plot, so lines or labels
+drawn with `xpd = TRUE` can reach into neighbouring panels and the axis
+titles. It can't be emulated: R re-clips to the figure itself whenever `xpd`
+changes mid-drawing, e.g. `text(..., xpd = TRUE)`, which is what
+`type_text(xpd = TRUE)` does, and what `draw_facet_box()`'s
+`segments(xpd = 2)` gets (R reads `2` as `TRUE`). `xpd = NA` (device) and the
+default `FALSE` (panel) are unaffected.
 
 Byte-level check (2026-12-02): rendering every snapshot fresh on this branch
 and on fix/layout-safe-legends, 645 of 646 SVGs draw the same elements under

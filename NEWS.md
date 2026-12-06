@@ -23,7 +23,10 @@ where the formatting is also better._
   replaced the user's `layout()` or `mfrow` grid on exit. Inside a user's
   `mfrow` grid, the facets' smaller text compounds with the grid's own, and
   facets no longer discard a user's `par(cex = ...)` or `par(mex = ...)`.
-  Geometry is otherwise unchanged. (#329 @grantmcdermott)
+  Geometry is otherwise unchanged, with one exception: drawing with
+  `xpd = TRUE` (e.g. `type_text(xpd = TRUE)`) is now clipped to the whole
+  faceted plot rather than to each panel's own cell, so it can extend into
+  neighbouring panels. (#329 @grantmcdermott)
 - Related outer legend fixes that fall out of the above (#329
   @grantmcdermott):
   - Long titles are no longer clipped at the edge of a `"right!"` legend's

@@ -255,5 +255,5 @@ restored `mfg`, which forced one last re-clip.
 - Pairs plots (`tinyplot.data.frame()`) still use `par(mfrow = c(n, n))`, so a
   pairs plot can't sit inside a user's layout.
 - Later, not tied to a PR: when `restore.par` is finally removed, its branches
-  go too (skipping `restore_plot_region()`, and the explicit-region restore on
-  exit).
+  go too (skipping `restore_plot_region()`, and the `restore.par` part of the
+  explicit-region restore, which facets still need).

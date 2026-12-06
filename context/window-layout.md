@@ -192,3 +192,24 @@ under `@param file`).
   (0.83/0.66).
 - One `recordGraphics()` pass for all legends, placing each at explicit
   coordinates in a shared band, so that more than two legends can stack (#472).
+  While rewriting the legend code, try to simplify the margin hand-back
+  (untested ideas, revisit in that PR):
+  - **Drop `tinylegend()`'s internal `plot.new()`.** It only refreshes the
+    plot region after `par(mar = )`. If `par(usr = par("usr"))` can do that
+    instead, as in `legend_outer_margins()`, the hook juggling around it
+    (filtering out the hand-back hook, the `tryCatch(finally = )`) goes, and
+    so does the rule that internal `plot.new()` calls must leave the
+    hand-back hook out. Check what `plot.new()` also resets (clipping, `usr`,
+    `par(new)`) before relying on it.
+  - **Make the reserved legend space size-invariant.** The post-replay
+    refresh (`record_mar_refresh()`) exists because a resize re-measures the
+    legend and its space drifts by ~0.02 lines, which would otherwise look
+    like a user's change to `mar`. If the new engine reserves the same number
+    of lines at any size, that refresh may be unnecessary outside ephemeral
+    themes (`reinstate_plot_region()` refreshes for those anyway).
+  - **Centralise the legend's share of `mar`.** One shared band could own
+    `mar_added`, so that fewer places need to know to add it back with
+    `legend_mar()`.
+- Later, not tied to a PR: when `restore.par` is finally removed, its branches
+  go too (skipping `restore_plot_region()`, and the explicit-region restore on
+  exit).

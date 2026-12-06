@@ -48,6 +48,20 @@ where the formatting is also better._
   `get_saved_par()` docs and examples are updated to match. (#761
   @grantmcdermott)
 
+### Internals
+
+- We have overhauled `tinyplot`'s window arrangement logic. This enables
+  better integration with custom `layout()` and `par(mfrow = ...)`
+  arrangements. (#761 @grantmcdermott)
+  - Outer legends reserve their space in the inner margins (`par("mar")`)
+    instead of the outer margins (`par("oma")`), which belong to the
+    arrangement.
+  - Margins adjusted for a plot (e.g., to fit a legend) are handed back when
+    the next plot starts, replacing the old heuristics that guessed which
+    margins to reset.
+  - The rules, and the base R behaviour behind them, are documented for
+    contributors in `context/window-layout.md` (new) and `context/dynmar.md`.
+
 ## v0.8.1
 
 ### Bug fixes

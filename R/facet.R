@@ -1041,17 +1041,28 @@ facet_plt = function(k, grid, p = par(c("csi", "mex", "fin"))) {
 ## draw_facet_window()). Call via recordGraphics(), so that the panel is
 ## recomputed on replay.
 facet_focus = function(k, free = FALSE) {
-  p = par(c("csi", "mex", "fin", "usr", "xpd", "xlog", "ylog"))
-  usr = if (free) get_environment_variable(".fusr")[[k]] else p[["usr"]]
+  p = par(c("csi", "mex", "fin", "usr", "xpd", "xlog", "ylog", "xaxp", "yaxp"))
+  plt = facet_plt(k, get_environment_variable(".facet_grid"), p)
   # Set `usr` too, even if unchanged: par(plt) doesn't update the mapping from
   # user coordinates, which R recomputes only in plot.window() and par(usr).
   # (Under mfrow the panels all shared one `plt`, so the mapping carried over.)
-  par(plt = facet_plt(k, get_environment_variable(".facet_grid"), p), usr = usr)
+  if (free) {
+    usr = get_environment_variable(".fusr")[[k]]
+    par(plt = plt, usr = usr)
+  } else {
+    # par(usr) also resets the tick parameters (xaxp/yaxp) as if the axes were
+    # linear, which is invalid on a log axis: restoring the saved par later
+    # (e.g. in tinyplot_add()) would then fail. Keep the existing ones.
+    usr = p[["usr"]]
+    par(plt = plt, usr = usr, xaxp = p[["xaxp"]], yaxp = p[["yaxp"]])
+  }
   # Nor, unlike par(mfg), does par(plt) move the device's clipping region to
   # the new panel: R only re-clips when `xpd` changes. So do that here too.
-  # (Clipping to the figure or the device, under xpd = TRUE or NA, is the same
-  # for every panel.) clip() wants data units, where `usr` is log10 on a log
-  # axis; usr[1] is the left edge even on a reversed axis.
+  # Under xpd = TRUE or NA R clips to the figure or the device, which is the
+  # same for every panel; note that the figure is now the whole faceted plot,
+  # not the panel's own cell as under mfrow. clip() wants data units, where
+  # `usr` is log10 on a log axis; usr[1] is the left edge even on a reversed
+  # axis.
   if (isFALSE(p[["xpd"]])) {
     if (p[["xlog"]]) usr[1:2] = 10^usr[1:2]
     if (p[["ylog"]]) usr[3:4] = 10^usr[3:4]

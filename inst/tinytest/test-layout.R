@@ -55,3 +55,31 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "layout_mfrow_facets")
 par(op)
+
+# Resizing: a faceted plot in a layout, recorded at one size and redrawn at
+# the snapshot's size, must match a fresh draw at that size. The facet panels
+# are only recomputed on a redraw if they are selected inside recordGraphics()
+# (see facet_focus()); a recorded par(plt = ...) would keep the old size's
+# proportions. (Recorded on the snapshot's own device type, so that text
+# measures the same.)
+f = function() {
+  snap = dev.cur()
+  do.call(svglite::svglite, c(
+    list(filename = tempfile(fileext = ".svg"), width = 9, height = 5),
+    getOption("tinysnapshot_device_args")
+  ))
+  dev.control("enable")
+  layout(matrix(c(1, 1, 2, 3), nrow = 2, byrow = TRUE))
+  tinyplot(mpg ~ wt | factor(gear), data = mtcars, facet = ~am,
+           legend = "bottom!")
+  tinyplot_add(type = "lm")
+  tinyplot(mpg ~ hp, data = mtcars, facet = ~cyl,
+           facet.args = list(free = TRUE), theme = "clean")
+  plot(1:10)
+  rec = recordPlot()
+  dev.off()
+  dev.set(snap)
+  replayPlot(rec)
+}
+expect_snapshot_plot(f, label = "layout_facets_resize")
+par(op)

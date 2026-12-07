@@ -197,7 +197,7 @@ draw_multi_legend = function(
   # is bigger than half the plot height.
   linset = if (any(lheights > 0.5)) lheights[2] / sum(lheights) else 0.5
 
-  # Shared soma from widest legend so all legends use the same outer margin
+  # Shared soma from widest legend so all legends reserve the same margin
   max_w = max(lwidths)
   lmar_vals = legend_list[[1]]$lmar %||% tpar("lmar")
   soma_target = (grconvertX(max_w, to = "lines") - grconvertX(0, to = "lines")) +

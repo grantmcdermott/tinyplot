@@ -1333,8 +1333,9 @@ tinyplot.default = function(
   # theme_mar (from the theme) is the baseline padding; dynmar_side() adds
   # space for ticks, axis labels, main, and sub. whtsbp adds tick-label
   # width/height for horizontal y-labels or vertical x-labels.
-  # For outer legends ("bottom!", "left!", etc.), skip dynmar_side on the
-  # legend's side — the legend code owns that side's mar via oma.
+  # For outer legends ("bottom!", "left!", etc.), the theme padding on the
+  # legend's side is dropped; the legend adds its own space to that side's mar
+  # once measured (see legend_mar()).
   #
   dynmar_computed = NULL
   .whtsbp = c(0, 0, 0, 0)
@@ -1899,7 +1900,6 @@ tinyplot.default = function(
     }
     
     # Set the facet "window" manually, incl. a free facet's own extent.
-    # See: https://github.com/grantmcdermott/tinyplot/issues/65
     if (nfacets > 1) {
       recordGraphics(
         facet_focus(i, free = isTRUE(facet.args[["free"]])),

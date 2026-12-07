@@ -266,7 +266,7 @@ draw_facet_window = function(
       # reserve RHS margin for types with a secondary axis (e.g. spineplot)
       if (isTRUE(type_hints[["has_rhs_axis"]])) omar[4] = 2.1
       # ... and only then add an outer legend's space, which the override above
-      # would otherwise wipe out (it lives in mar, not oma)
+      # would otherwise wipe out (it is part of omar)
       omar = legend_mar(omar, legend_env)
 
       # FIXME: Is this causing issues for lhs legends with facet_grid?
@@ -295,14 +295,9 @@ draw_facet_window = function(
     # centroids. Both are in lines at the panel text size, `cex_fct_adj`.
     nmar = (fmar + .1) / cex_fct_adj
     noma = (ooma + omar - fmar - .1) / cex_fct_adj
-    # Catch in case of negative oma values. (Probably only occurs with some
+    # Catch negative outer margins. (Probably only occurs with some
     # user-supplied tpar(lmar) values and a "left!" positioned legend.)
-    if (any(noma < 0)) {
-      noma_orig = noma
-      noma[noma < 0] = 0
-      # noma_diff = noma-noma_orig
-      # nmar = nmar + noma_diff
-    }
+    noma[noma < 0] = 0
     # Lay the panels out inside the current figure region via par(plt) alone,
     # never par(mfrow/oma/mfg), which would break a user's own mfrow/layout()
     # arrangement. The panel text shrinks as under mfrow (cf. cex_fct_adj in
@@ -387,7 +382,6 @@ draw_facet_window = function(
       !is.null(pos) && isTRUE(is_facet_position(pos, ii, .fwa))
     }
 
-    # See: https://github.com/grantmcdermott/tinyplot/issues/65
     if (nfacets > 1) facet_focus(ii)
 
     ## Set the plot window

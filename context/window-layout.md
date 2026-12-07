@@ -89,13 +89,14 @@ A tinyplot leaves its margins (soma included) in place on exit, so that
 `tinyplot_add()` and low-level calls like `abline()` draw into the same region.
 The *next* plot must start from the caller's margins again:
 
-- `arm_mar_reset(mar)` stores the caller's `mar` and the device, and
-  `refresh_pending_mar()` adds two sentinels describing the state we left
-  behind: `mar` and `plt`. Resets are kept per device, so a plot on
-  another device in between doesn't lose this one's, and one only ever fires
-  on its own device. A closed device's reset is dropped at the next check,
-  and none is armed for a `file` device (closed on exit; its number may be
-  reused).
+- `arm_mar_reset(mar)` stores the caller's `mar` and the device, and the
+  recorded `refresh_pending_mar()` that follows it adds two sentinels
+  describing the state we left behind: `mar` and `plt`. Resets are kept per
+  device, so a plot on another device in between doesn't lose this one's, and
+  one only ever fires on its own device. A closed device's reset stays until
+  its number is reused, where the device check (`identical(dev.cur(), ...)`,
+  which compares the device type too) and the sentinels reject it. None is
+  armed for a `file` device (closed on exit; its number may be reused).
 - `reset_pending_mar()` runs from a prepended `before.plot.new` hook (base
   plots) and directly at the start of `tinyplot.default()`, before anything is
   measured. Sentinels are compared with `near_equal()` (absolute 1e-8), never

@@ -158,3 +158,12 @@ f = function() {
   tinyplot_add(type = type_summary(median, type = "p"))
 }
 expect_snapshot_plot(f, label = "tinyplot_add_numeric_x_violin")
+
+# Layers on faceted plots with a log axis. Selecting a facet panel re-sets
+# par("usr"), which R follows by resetting the tick parameters as if the axis
+# were linear; restoring those saved values for the layer used to fail. (#329)
+f = function() {
+  tinyplot(mpg ~ hp | factor(am), data = mtcars, facet = ~vs, log = "x")
+  tinyplot_add(type = "lm")
+}
+expect_snapshot_plot(f, label = "tinyplot_add_facet_log")

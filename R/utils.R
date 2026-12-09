@@ -349,14 +349,15 @@ reinstate_plot_region = function() {
 # on another device in between doesn't lose this one's. Each entry holds the
 # caller's `mar` plus sentinels describing the state we left behind (`mar`,
 # `plt`); see reset_pending_mar() for how they are read.
-# Call record_mar_refresh() after arming, so that a replay updates the
-# sentinels to the replayed state.
+# Arming stores the caller's `mar` only. Follow it with a recorded refresh
+# (record_mar_refresh(), or reinstate_plot_region()), which fills in the
+# sentinels now and again on every replay. (Until it does, the hand-back
+# doesn't fire: the safe default.)
 arm_mar_reset = function(mar) {
   dev = dev.cur()
   pending = .tinyplot_env[[".mar_pending"]]
   pending[[as.character(dev)]] = list(mar = mar, dev = dev)
   .tinyplot_env[[".mar_pending"]] = pending
-  refresh_pending_mar()
   install_mar_reset_hook()
   invisible(NULL)
 }
@@ -374,8 +375,9 @@ refresh_pending_mar = function() {
   if (is.null(this) || !identical(dev.cur(), this[["dev"]])) {
     return(invisible(NULL))
   }
-  this[["mar_left"]] = par("mar")
-  this[["plt"]] = par("plt")
+  cur = par(c("mar", "plt"))
+  this[["mar_left"]] = cur[["mar"]]
+  this[["plt"]] = cur[["plt"]]
   pending[[key]] = this
   .tinyplot_env[[".mar_pending"]] = pending
   invisible(NULL)
@@ -410,21 +412,19 @@ record_mar_refresh = function() {
 reset_pending_mar = function() {
   pending = .tinyplot_env[[".mar_pending"]]
   if (is.null(pending)) return(invisible(NULL))
-  # Consume this device's reset. Keep those of other open devices for when the
-  # user returns to them; drop those of closed devices, whose number a new
-  # device may reuse. (par() would also *open* a device if none is.)
   key = as.character(dev.cur())
   this = pending[[key]]
-  keep = setdiff(intersect(names(pending), as.character(dev.list())), key)
-  .tinyplot_env[[".mar_pending"]] = if (length(keep)) pending[keep]
+  if (is.null(this)) return(invisible(NULL))
+  # Consume this device's reset. A closed device's reset stays until its number
+  # is reused; identical() and the sentinels below then reject it.
+  pending[[key]] = NULL
+  .tinyplot_env[[".mar_pending"]] = if (length(pending)) pending
   # identical() also compares the device name, so a device of another type
   # that reused this number is ignored. (A same-type replacement passes; the
   # sentinels below then decide, and rarely match on a fresh device.)
-  if (is.null(this) || !identical(dev.cur(), this[["dev"]])) {
-    return(invisible(NULL))
-  }
-  if (!near_equal(par("mar"), this[["mar_left"]])) return(invisible(NULL))
-  live = par(c("plt", "mai", "fin"))
+  if (!identical(dev.cur(), this[["dev"]])) return(invisible(NULL))
+  live = par(c("mar", "plt", "mai", "fin"))
+  if (!near_equal(live[["mar"]], this[["mar_left"]])) return(invisible(NULL))
   user_plt = plt_is_explicit(live) && !near_equal(live[["plt"]], this[["plt"]])
   par(mar = this[["mar"]])
   if (user_plt) par(plt = live[["plt"]])

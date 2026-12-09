@@ -158,3 +158,16 @@ if (requireNamespace("svglite", quietly = TRUE)) {
 }
 
 tpar(record = NULL)
+
+# Printing a recorded faceted plot leaves the window arrangement alone, so the
+# next plot fills the page. Facets used to build their grid with
+# par(mfrow = ...), which the replay re-applied, so the next plot landed in the
+# first panel's slot. (#329)
+f = function() {
+  dev.control(displaylist = "enable")
+  p = tinyplot(mpg ~ wt, data = mtcars, facet = ~am, record = TRUE)
+  plot(1)
+  print(p)
+  plot(1:10, main = "Next plot after printing a recorded faceted plot")
+}
+expect_snapshot_plot(f, label = "record_facets_next_plot")

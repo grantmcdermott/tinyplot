@@ -921,19 +921,16 @@ tinyplot.default = function(
       opar$new = FALSE # catch for some interfaces
     }
     # Restoring the window arrangement would break a user's mfrow/layout(), so
-    # leave it alone -- except under facets, which set up their own mfrow.
-    if (is.null(facet)) {
-      on.exit(par(par_safe(opar)), add = TRUE)
-    } else {
-      on.exit(par(opar), add = TRUE)
-    }
+    # leave it alone (tinyplot never changes it, facets included).
+    on.exit(par(par_safe(opar)), add = TRUE)
   }
   set_saved_par(when = "before", opar)
 
-  # Catch for adding to existing facet plot
+  # Catch for adding to existing facet plot: back to its panel text size etc.
+  # (the panels themselves are recomputed by facet_focus() below)
   if (!is.null(facet) && add) {
     recordGraphics(
-      par(get_saved_par(when = "after")),
+      par(par_safe(get_saved_par(when = "after"))),
       list = list(),
       env = getNamespace('tinyplot')
     )
@@ -994,13 +991,13 @@ tinyplot.default = function(
     }
   }
 
-  # restore.par = TRUE and an explicit plot region on entry (par(plt = ...) or
-  # par(pin = ...)): par_safe() leaves plt alone, so that a margin-derived
-  # region doesn't follow the user into the next layout cell. An explicit
-  # one should come back, as base R keeps it until mar is next set.
-  # Registered after the theme rollback above, which resets mar, so that it
-  # runs after it.
-  if (restore.par && is.null(facet) && plt_is_explicit(opar)) {
+  # restore.par = TRUE or facets (both restore par on exit) and an explicit
+  # plot region on entry (par(plt = ...) or par(pin = ...)): par_safe() leaves
+  # plt alone, so that a margin-derived region doesn't follow the user into
+  # the next layout cell. An explicit one should come back, as base R keeps it
+  # until mar is next set. Registered after the theme rollback above, which
+  # resets mar, so that it runs after it.
+  if ((restore.par || !is.null(facet)) && plt_is_explicit(opar)) {
     on.exit(par(plt = opar[["plt"]]), add = TRUE)
   }
 
@@ -1336,8 +1333,9 @@ tinyplot.default = function(
   # theme_mar (from the theme) is the baseline padding; dynmar_side() adds
   # space for ticks, axis labels, main, and sub. whtsbp adds tick-label
   # width/height for horizontal y-labels or vertical x-labels.
-  # For outer legends ("bottom!", "left!", etc.), skip dynmar_side on the
-  # legend's side — the legend code owns that side's mar via oma.
+  # For outer legends ("bottom!", "left!", etc.), the theme padding on the
+  # legend's side is dropped; the legend adds its own space to that side's mar
+  # once measured (see legend_mar()).
   #
   dynmar_computed = NULL
   .whtsbp = c(0, 0, 0, 0)
@@ -1901,21 +1899,13 @@ tinyplot.default = function(
       }
     }
     
-    # Set the facet "window" manually
-    # See: https://github.com/grantmcdermott/tinyplot/issues/65
+    # Set the facet "window" manually, incl. a free facet's own extent.
     if (nfacets > 1) {
-      mfgi = ceiling(i / nfacet_cols)
-      mfgj = i %% nfacet_cols
-      if (mfgj == 0) mfgj = nfacet_cols
-      par(mfg = c(mfgi, mfgj))
-
-      # For free facets, we need to reset par(usr) based extent of that
-      # particular facet... which we calculated and saved to the .fusr env var
-      # (list) back in draw_facet_window()
-      if (isTRUE(facet.args[["free"]])) {
-        fusr = get(".fusr", envir = get(".tinyplot_env", envir = parent.env(environment())))
-        par(usr = fusr[[i]])
-      }
+      recordGraphics(
+        facet_focus(i, free = isTRUE(facet.args[["free"]])),
+        list = list(i = i, facet.args = facet.args),
+        env = getNamespace("tinyplot")
+      )
     }
 
 
@@ -2035,14 +2025,11 @@ tinyplot.default = function(
 
     for (fi in seq_along(.dl_info)) {
       if (nfacets > 1) {
-        mfgi = ceiling(fi / nfacet_cols)
-        mfgj = fi %% nfacet_cols
-        if (mfgj == 0) mfgj = nfacet_cols
-        par(mfg = c(mfgi, mfgj))
-        if (isTRUE(facet.args[["free"]])) {
-          fusr = get(".fusr", envir = get(".tinyplot_env", envir = parent.env(environment())))
-          par(usr = fusr[[fi]])
-        }
+        recordGraphics(
+          facet_focus(fi, free = isTRUE(facet.args[["free"]])),
+          list = list(fi = fi, facet.args = facet.args),
+          env = getNamespace("tinyplot")
+        )
       }
 
       fi_info = .dl_info[[fi]]

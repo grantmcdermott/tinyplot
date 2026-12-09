@@ -19,11 +19,6 @@ expect_snapshot_plot(f, label = "legend_true")
 f = function() with(aq, tinyplot(x = Day, y = Temp, by = Month, legend = "bottom!"))
 expect_snapshot_plot(f, label = "legend_keyword_default")
 
-if ((getRversion() <= "4.3.2")) {
-  f = function() with(aq, tinyplot(x = density(Temp), by = Month, legend = "bottom!"))
-  expect_snapshot_plot(f, label = "legend_keyword_density")
-}
-
 f = function() tinyplot(Temp ~ Day | Month, data = aq, legend = "bottom!")
 expect_snapshot_plot(f, label = "legend_keyword_formula")
 

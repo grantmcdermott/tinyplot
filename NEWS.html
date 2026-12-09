@@ -317,8 +317,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="bug-fixes" class="level3">
 <h3 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h3>
 <ul>
-<li>Plots with an outer legend (<code>"right!"</code>, <code>"bottom!"</code>, etc.) now respect the user’s window arrangement, so they work inside <code>layout()</code> and <code>par(mfrow = ...)</code> grids. Previously each such plot jumped to the last cell of the arrangement, because the legend’s space was reserved via the outer margins (<code>par("oma")</code>), and setting those makes base R eject any multi-figure arrangement. The legend’s space now lives in the plot’s own inner margins instead. Similarly, <code>restore.par = TRUE</code> no longer resets a user’s <code>layout()</code>, and a plot’s legend margins no longer leak into the next plot. (<a href="https://github.com/grantmcdermott/tinyplot/issues/329">#329</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
-<li>Related outer legend fixes that fall out of the above (<a href="https://github.com/grantmcdermott/tinyplot/issues/329">#329</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>):
+<li>Plots now respect the user’s window arrangement, so they work inside <code>layout()</code>, <code>par(mfrow = ...)</code> and <code>split.screen()</code> grids, with outer legends and facets alike. (<a href="https://github.com/grantmcdermott/tinyplot/issues/329">#329</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/764">#764</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)
+<ul>
+<li>Outer legends (<code>"right!"</code>, <code>"bottom!"</code>, etc.) used to send each plot to the last cell of the arrangement, because their space was reserved in the outer margins (<code>par("oma")</code>), and setting those makes base R eject any multi-figure arrangement. The legend’s space now lives in the plot’s own inner margins instead.</li>
+<li>Faceted plots used to build their panels with <code>par(mfrow = ...)</code>, which sent them to a page of their own and replaced the user’s <code>layout()</code> or <code>mfrow</code> grid on exit. The panels are now laid out inside the current figure region. Inside a user’s <code>mfrow</code> grid, the facets’ smaller text compounds with the grid’s own, and facets no longer discard a user’s <code>par(cex = ...)</code> or <code>par(mex = ...)</code>. Geometry is otherwise unchanged, with one exception: drawing with <code>xpd = TRUE</code> (e.g. <code>type_text(xpd = TRUE)</code>) is now clipped to the whole faceted plot rather than to each panel’s own cell, so it can extend into neighbouring panels.</li>
+<li><code>restore.par = TRUE</code> no longer resets a user’s <code>layout()</code>, and a plot’s legend margins no longer leak into the next plot.</li>
+<li>Printing a recorded faceted plot (<code>record = TRUE</code>) no longer leaves the facets’ grid on the device, which put the next plot into the first panel’s slot.</li>
+</ul></li>
+<li>Related outer legend fixes that fall out of the above (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>):
 <ul>
 <li>Long titles are no longer clipped at the edge of a <code>"right!"</code> legend’s space.</li>
 <li>The gap between the plot and an outer legend is now exactly <code>lmar[1]</code> under themes like <code>"basic"</code>, instead of 0.1 lines wider.</li>
@@ -338,10 +344,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="internals" class="level3">
 <h3 class="anchored" data-anchor-id="internals">Internals</h3>
 <ul>
-<li>We have overhauled <code>tinyplot</code>’s window arrangement logic. This enables better integration with custom <code>layout()</code> and <code>par(mfrow = ...)</code> arrangements. (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)
+<li>We have overhauled <code>tinyplot</code>’s window arrangement logic. This enables better integration with custom <code>layout()</code> and <code>par(mfrow = ...)</code> arrangements. (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/764">#764</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)
 <ul>
 <li>Outer legends reserve their space in the inner margins (<code>par("mar")</code>) instead of the outer margins (<code>par("oma")</code>), which belong to the arrangement.</li>
 <li>Margins adjusted for a plot (e.g., to fit a legend) are handed back when the next plot starts, replacing the old heuristics that guessed which margins to reset.</li>
+<li>Facet panels are laid out with <code>par(plt = ...)</code> inside the current figure region, instead of with <code>par(mfrow = ...)</code> and <code>par(oma = ...)</code>.</li>
 <li>The rules, and the base R behaviour behind them, are documented for contributors in <code>context/window-layout.md</code> (new) and <code>context/dynmar.md</code>.</li>
 </ul></li>
 </ul>

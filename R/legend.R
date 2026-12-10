@@ -1349,6 +1349,13 @@ setup_legend = function(
     }
   }
 
+  # An end legend aligned to one side takes its title there too, unless the
+  # user set title.adj. (A gradient's title is drawn beside its swatch.)
+  if (legend_env$outer_end && !legend_env$gradient && legend_env$align != "center") {
+    legend_env$args[["title.adj"]] = legend_env$args[["title.adj"]] %||%
+      if (legend_env$align == "left") 0 else 1
+  }
+
   # Base values, before the soma and inset are applied, so that
   # tinylegends() can reset to them on each recordGraphics() replay.
   legend_env$omar_base = legend_env$omar

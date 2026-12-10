@@ -239,7 +239,8 @@
 #'    `legend = list(title = FALSE)`. For the outer positions `"bottom!"` and
 #'    `"top!"`, the tinyplot-specific `align` argument places the whole legend
 #'    along the plot (or facet panels): `"left"`, `"center"` (default) or
-#'    `"right"`, e.g. `legend = list("bottom!", align = "left")`. Likewise for
+#'    `"right"`, e.g. `legend = list("bottom!", align = "left")`, which also
+#'    left-justifies the legend title (override with `title.adj`). Likewise for
 #'    `"right!"` and `"left!"`, with `"top"`, `"center"` or `"bottom"`.
 #'    When a plot has more than one legend (e.g., a `by` grouping plus bubble
 #'    sizes), they share the outer margin and `align` places them as a block.

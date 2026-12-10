@@ -110,7 +110,8 @@ one-legend case and `draw_multi_legend()` the general one.
   `"center"`, `"right"` for end legends, `"top"`, `"center"`, `"bottom"` for
   side ones, relative to the plot region at legend time, i.e. the facet
   panels' outer edges. It is stripped from the args in `build_legend_args()`
-  (`legend()` has no such argument) and ignored for inner legends.
+  (`legend()` has no such argument) and ignored for inner legends. For end
+  legends it also sets the default `title.adj` (0 or 1) in `setup_legend()`.
 - **No internal `plot.new()`.** After the band is applied, `tinylegends()`
   refreshes the coordinate mapping with `par(usr = par("usr"))` and moves the
   clipping region with `clip()`, which is all the old internal `plot.new()`
@@ -302,6 +303,10 @@ restored `mfg`, which forced one last re-clip.
   - **Fewer places that know about the legend's share of `mar`.** The band
     now has one owner (the first legend's `mar_added`), but `legend_mar()`
     still has to be called wherever `mar` is rewritten later.
+- Custom titles for each of several legends. Today only the `by` legend's
+  title can be set (`legend = list(title = )`); a bubble legend's is always
+  the deparsed `cex` argument, set in `prepare_legend_multi()`. To follow
+  this PR (possibly with the formula-aesthetics API).
 - Gradient swatches at the bottom/top are drawn with `ybottom > ytop`, which
   svglite renders one swatch-height too high (overlapping the axis title in
   the SVG snapshots only; PNG and PDF are fine).

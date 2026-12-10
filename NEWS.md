@@ -10,7 +10,8 @@ where the formatting is also better._
 
 - Outer legends can be aligned within their margin via the new `align` legend
   argument. For example, `legend = list("bottom!", align = "left")` lines a
-  bottom legend up with the left edge of the plot (or of the facet panels).
+  bottom legend up with the left edge of the plot (or of the facet panels),
+  and justifies its title to match.
   `"bottom!"` and `"top!"` legends take `"left"`, `"center"` (default) or
   `"right"`; `"right!"` and `"left!"` legends take `"top"`, `"center"` or
   `"bottom"`. (#663 @grantmcdermott)

@@ -403,17 +403,6 @@ legend_dev_key = function() {
 
 
 measure_fake_legend = function(legend_env) {
-  # Record which device this measurement was taken on, so callers can tell
-  # whether a cached result is still valid (see tinylegends()).
-  legend_env$dims_dev = legend_dev_key()
-  do.call("legend", fake_legend_args(legend_env))
-}
-
-
-# Arguments for measuring a legend with legend(plot = FALSE). A gradient
-# legend is measured as a stand-in key of (at least) five labels, since the
-# swatch itself is not a legend() key.
-fake_legend_args = function(legend_env) {
   fklgnd.args = modifyList(
     legend_env$args,
     list(plot = FALSE),
@@ -440,7 +429,20 @@ fake_legend_args = function(legend_env) {
     }
   }
 
-  fklgnd.args
+  # Record which device this measurement was taken on, so callers can tell
+  # whether a cached result is still valid (see tinylegends()).
+  legend_env$dims_dev = legend_dev_key()
+
+  dims = do.call("legend", fklgnd.args)
+  # The same size in inches, which (unlike user units) doesn't depend on the
+  # plot region, so stack_legends() can reuse it after the band moves the
+  # region instead of measuring again. legend() sizes the box from text and
+  # character widths only.
+  legend_env$dims_in = c(
+    grconvertX(dims$rect$w, to = "inches") - grconvertX(0, to = "inches"),
+    grconvertY(dims$rect$h, to = "inches") - grconvertY(0, to = "inches")
+  )
+  dims
 }
 
 
@@ -466,23 +468,23 @@ legend_band_soma = function(envs) {
   # End legends: side by side if they fit in the plot's width, else one row
   # each, so that the heights add up (sharing one lmar).
   w_in = vapply(envs, function(e) legend_extent(e)[1], numeric(1))
-  w_in = grconvertX(w_in, to = "inches") - grconvertX(0, to = "inches")
-  gap_in = legend_gap * par("csi")
+  gap_in = grconvertX(legend_gap, "lines", "inches") - grconvertX(0, "lines", "inches")
   e1$rows = sum(w_in) + gap_in * (length(envs) - 1) > par("pin")[1]
   if (!e1$rows) return(max(somas))
   sum(somas - sum(e1$lmar)) + legend_gap * (length(envs) - 1) + sum(e1$lmar)
 }
 
 
-# Width and height (user units) that a legend takes up. A gradient legend at
-# the end is laid out by hand (title, then swatch; see draw_gradient_swatch()),
-# so its width is that rather than its stand-in key's.
-legend_extent = function(legend_env, dims = legend_env$dims) {
-  ext = c(dims$rect$w, dims$rect$h)
+# Width and height (inches) that a legend takes up. A gradient legend at the
+# end is laid out by hand (title, then swatch; see draw_gradient_swatch()), so
+# its width is that rather than its stand-in key's.
+legend_extent = function(legend_env) {
+  ext = legend_env$dims_in
   if (legend_env$gradient && legend_env$outer_end) {
     labs = legend_env$args[["legend"]]
-    ext[1] = strwidth(paste0(legend_env$args[["title"]], " ")) +
-      lines_to_user_x(5 + 1) + strwidth(tail(labs, 1)) / 2
+    ext[1] = strwidth(paste0(legend_env$args[["title"]], " "), units = "inches") +
+      grconvertX(5 + 1, "lines", "inches") - grconvertX(0, "lines", "inches") +
+      strwidth(tail(labs, 1), units = "inches") / 2
   }
   ext
 }
@@ -497,10 +499,9 @@ stack_legends = function(envs) {
   usr = par("usr")
   dx = usr[2] - usr[1]
   dy = usr[4] - usr[3]
-  # Extents in npc, measured in the final plot region.
-  ext = lapply(envs, function(e) {
-    legend_extent(e, do.call("legend", fake_legend_args(e))) / c(dx, dy)
-  })
+  # Extents in npc of the final plot region.
+  pin = par("pin")
+  ext = lapply(envs, function(e) legend_extent(e) / pin)
   w = vapply(ext, `[`, numeric(1), 1)
   h = vapply(ext, `[`, numeric(1), 2)
   align = e1$align

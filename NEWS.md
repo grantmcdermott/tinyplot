@@ -6,6 +6,21 @@ where the formatting is also better._
 
 ## Development version
 
+### New features
+
+- Outer legends can be aligned within their margin via the new `align` legend
+  argument. For example, `legend = list("bottom!", align = "left")` lines a
+  bottom legend up with the left edge of the plot (or of the facet panels).
+  `"bottom!"` and `"top!"` legends take `"left"`, `"center"` (default) or
+  `"right"`; `"right!"` and `"left!"` legends take `"top"`, `"center"` or
+  `"bottom"`. (#663 @grantmcdermott)
+- Dual legends (e.g., a `by` grouping plus bubble sizes) now work with
+  `"bottom!"` and `"top!"`, where they sit side by side, or one row each if
+  they don't fit. Previously, these positions fell back to `"right!"` with a
+  warning. On the side, the pair is now centred as a block, rather than
+  meeting at the plot's midpoint, and left-justified legends share a left
+  edge under `"left!"` too. (#472 @grantmcdermott)
+
 ### Bug fixes
 
 - Plots now respect the user's window arrangement, so they work inside
@@ -74,6 +89,10 @@ where the formatting is also better._
     margins to reset.
   - Facet panels are laid out with `par(plt = ...)` inside the current figure
     region, instead of with `par(mfrow = ...)` and `par(oma = ...)`.
+  - All of a plot's legends are measured, given one shared band of margin
+    space, and placed in a single pass. This lifts the old two-legend limit
+    of the internal multi-legend code, ahead of any user-facing way to ask
+    for more legends. (#472)
   - The rules, and the base R behaviour behind them, are documented for
     contributors in `context/window-layout.md` (new) and `context/dynmar.md`.
 

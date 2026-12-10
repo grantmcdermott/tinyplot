@@ -236,7 +236,13 @@
 #'    - A list or, equivalently, a dedicated `legend()` function with supported
 #'    legend arguments, e.g. "bty", "horiz", and so forth. To suppress the
 #'    legend title, set `title = NULL` or `title = FALSE`, e.g.
-#'    `legend = list(title = FALSE)`.
+#'    `legend = list(title = FALSE)`. For the outer positions `"bottom!"` and
+#'    `"top!"`, the tinyplot-specific `align` argument places the whole legend
+#'    along the plot (or facet panels): `"left"`, `"center"` (default) or
+#'    `"right"`, e.g. `legend = list("bottom!", align = "left")`. Likewise for
+#'    `"right!"` and `"left!"`, with `"top"`, `"center"` or `"bottom"`.
+#'    When a plot has more than one legend (e.g., a `by` grouping plus bubble
+#'    sizes), they share the outer margin and `align` places them as a block.
 #' @param main a main title for the plot, see also `title`.
 #' @param sub a subtitle for the plot.
 #' @param cap a caption for the plot, drawn at the bottom. Useful for
@@ -1627,6 +1633,10 @@ tinyplot.default = function(
       ## multi-legend case...
       prepare_legend_multi(settings)
       env2env(settings, environment(), c("legend_args", "lgby", "lgbub"))
+      # The band's caption and title space go with its first legend.
+      lgby[["has_cap"]] = has_cap
+      lgby[["cap_text"]] = cap
+      lgby[["dynmar_title_mar"]] = if (!is.null(dynmar_computed) && .outer_sides[3] && text_line_count(main) >= 1L) dynmar_computed[3]
       # draw multi-legend
       draw_multi_legend(list(lgby, lgbub), position = legend_args[["x"]])
 

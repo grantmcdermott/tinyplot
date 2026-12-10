@@ -13,6 +13,8 @@
 #' @param user_inset Logical flag indicating user-supplied inset
 #' @param mar_base Inner margins before the legend's own space was added; used
 #'   for the axis-label gap between the plot and a "left!"/"bottom!" swatch.
+#' @param shift Offset `c(x, y)`, in user units, that moves the swatch from its
+#'   default place to its place in a stack of legends.
 #'
 #' @returns NULL (draws gradient legend as side effect)
 #'
@@ -26,7 +28,8 @@ draw_gradient_swatch = function(
   outer_right,
   outer_bottom,
   user_inset = FALSE,
-  mar_base = par("mar")
+  mar_base = par("mar"),
+  shift = c(0, 0)
 ) {
   pal = legend_args[["col"]]
   lgnd_labs = legend_args[["legend"]]
@@ -124,6 +127,10 @@ draw_gradient_swatch = function(
       rasterbox[4] = rasterbox[2] - rb4_adj
     }
   }
+
+  # Move it to its place in a stack of legends (user units; see
+  # stack_legends()).
+  rasterbox = rasterbox + shift[c(1, 2, 1, 2)]
 
   # Draw the gradient swatch
   rasterImage(

@@ -231,6 +231,34 @@ expect_snapshot_plot(f, label = "legend_ljust_dual_center")
 
 rm(d)
 
+#
+## align (#663) and stacked legends (#472) -----
+#
+
+# "bottom!" legend left-aligned with the facet panels
+f = function() tinyplot(
+  Sepal.Length ~ Petal.Length | Species, data = iris, facet = ~Species,
+  legend = list("bottom!", align = "left")
+)
+expect_snapshot_plot(f, label = "legend_align_facet_bottom_left")
+
+# three legends sharing one margin: stacked on the side, side by side below
+f = function() {
+  l1 = list(lgnd_labs = c("a", "b", "c"), legend_args = list(title = "Colours"),
+            pch = 16, col = 2:4, type = "p")
+  l2 = list(lgnd_labs = c("small", "large"), legend_args = list(title = "Size"),
+            pch = 1, cex = c(1, 2), type = "p")
+  l3 = list(lgnd_labs = c("x", "y"), legend_args = list(title = "Shape"),
+            pch = c(0, 2), type = "p")
+  op = par(mfrow = c(1, 2))
+  on.exit(par(op))
+  draw_multi_legend(list(l1, l2, l3), position = "right!")
+  box("plot")
+  draw_multi_legend(list(l1, l2, l3), position = "bottom!")
+  box("plot")
+}
+expect_snapshot_plot(f, label = "legend_multi_three")
+
 
 # reset par
 par(op)

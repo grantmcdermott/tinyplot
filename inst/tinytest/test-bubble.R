@@ -68,3 +68,23 @@ f = function() tinyplot(
   legend = "left!"
 )
 expect_snapshot_plot(f, label = "bubble_dual_fancy")
+
+# dual legends at the end: side by side if they fit (here, with the caption
+# below them), else one row each (the "top!" case)
+f = function() tinyplot(
+  Sepal.Length ~ Petal.Length | Sepal.Width,
+  data = iris,
+  cex = iris$Petal.Width,
+  legend = "bottom!",
+  cap = "Source: iris"
+)
+expect_snapshot_plot(f, label = "bubble_dual_bottom_continuous")
+
+f = function() tinyplot(
+  Sepal.Length ~ Petal.Length | Species,
+  data = iris,
+  cex = iris$Petal.Width,
+  legend = "top!",
+  main = "Dual legends on top"
+)
+expect_snapshot_plot(f, label = "bubble_dual_top")

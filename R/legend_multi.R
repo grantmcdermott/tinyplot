@@ -57,11 +57,15 @@ prepare_legend_multi = function(settings) {
     has_sub = has_sub
   )
 
-  # Legend for bubble sizes
+  # Legend for bubble sizes (one column on the side; at the bottom or top it
+  # runs in a row, like the grouping legend)
   lgbub = list(
     legend_args = modifyList(
       legend_args,
-      list(title = cex_dep, ncol = 1),
+      c(
+        list(title = cex_dep),
+        if (grepl("right!$|left!$", legend_args[["x"]])) list(ncol = 1)
+      ),
       keep.null = TRUE
     ),
     lgnd_labs = names(bubble_cex),
@@ -87,19 +91,18 @@ prepare_legend_multi = function(settings) {
 
 #' Draw multiple legends with automatic positioning
 #'
-#' @description Handles multiple legends (e.g., color grouping + bubble size) by:
-#'   1. Extracting dimensions from fake legends
-#'   2. Calculating sub-positioning based on dimensions
-#'   3. Drawing legends in ascending order of width (widest last)
+#' @description Draws several legends (e.g., color grouping + bubble size)
+#'   together in one outer margin. They share a single band of margin space,
+#'   measured and placed in one pass, so that any number of them can stack:
+#'   top to bottom for `"right!"` and `"left!"`, and side by side (or one row
+#'   each, if they do not fit) for `"bottom!"` and `"top!"`.
 #'
 #' @md
 #' @param legend_list A list of legend arguments, where each element is itself a
-#'   list of arguments that can be passed on to [draw_legend]. Legends will be
-#'   drawn vertically (top to bottom) in the order that they are provided. Note
-#'   that we currently only support 2 legends, i.e. the top-level list has a
-#'   maximum length of 2.
+#'   list of arguments that can be passed on to [draw_legend]. Legends are
+#'   placed in the order that they are provided.
 #' @param position String indicating the base keyword position for the
-#'   multi-legend. Currently only `"right!"` and `"left!"` are supported.
+#'   multi-legend: one of `"right!"`, `"left!"`, `"bottom!"` or `"top!"`.
 #'
 #' @returns No return value, called for side effect of drawing multiple legends.
 #'
@@ -143,100 +146,35 @@ draw_multi_legend = function(
 ) {
 
   # Validate inputs
-  if (!is.list(legend_list) || length(legend_list) != 2) {
-    stop("Currently only 2 legends are supported in multi-legend mode")
+  if (!is.list(legend_list) || length(legend_list) < 1) {
+    stop("`legend_list` must be a list of one or more legends.")
   }
 
-  # Currently only support right!/left! positioning
-  if (!grepl("right!$|left!$", position)) {
+  if (!grepl("^(right|left|bottom|top)!$", position)) {
     warning(
-      '\nMulti-legends currently only work with "right!" or "left!" keyword positioning.\n',
+      '\nMulti-legends only work with "right!", "left!", "bottom!" or "top!" keyword positioning.\n',
       'Reverting to "right!" default\n'
     )
     position = "right!"
   }
 
-  # Determine sub-positions based on main position
-  if (grepl("right!$", position)) {
-    sub_positions = c("bottomright!", "topright!")
-  } else if (grepl("left!$", position)) {
-    sub_positions = c("bottomleft!", "topleft!")
-  }
+  # Margins left over from a previous plot are handed back by
+  # reset_pending_mar() at the start of tinyplot(); see restore_plot_region().
+  set_environment_variable(.top_legend_soma = NULL, .last_legend_env = NULL)
 
-  # Assign positions of individual legends. Re-sanitize so the new per-legend
-  # position string ("bottomright!" etc.) populates legend_args[["x"]], which
-  # downstream code (e.g. build_legend_args) reads without further normalization.
-  for (ll in seq_along(legend_list)) {
-    legend_list[[ll]][["legend"]] = sub_positions[ll]
-    legend_list[[ll]][["legend_args"]][["x"]] = NULL
-    legend_list[[ll]][["legend_args"]] = sanitize_legend(
-      sub_positions[ll], legend_list[[ll]][["legend_args"]]
-    )
-  }
-
-  #
-  ## Step 1: Extract legend dimensions (by drawing fake legends)
-  #
-
-  legend_dims = vector("list", length(legend_list))
-  for (ll in seq_along(legend_list)) {
+  # Set up each legend at the shared position. Only the first starts the plot.
+  # Re-sanitize so the position populates legend_args[["x"]], which downstream
+  # code (e.g. build_legend_args) reads without further normalization.
+  setup_args = names(formals(setup_legend))
+  envs = lapply(seq_along(legend_list), function(ll) {
     legend_ll = legend_list[[ll]]
-    legend_ll$new_plot = ll == 1  # Only draw new plot for first legend
-    legend_ll$draw = FALSE
-    legend_dims[[ll]] = do.call(draw_legend, legend_ll)
-  }
+    legend_ll[["legend"]] = position
+    legend_ll[["legend_args"]][["x"]] = NULL
+    legend_ll[["legend_args"]] = sanitize_legend(position, legend_ll[["legend_args"]])
+    legend_ll[["new_plot"]] = ll == 1
+    do.call(setup_legend, legend_ll[intersect(names(legend_ll), setup_args)])
+  })
 
-  #
-  ## Step 2: Calculate sub-positioning based on dimensions
-  #
-
-  # Extract dimensions
-  lwidths = sapply(legend_dims, function(x) x$rect$w)
-  lheights = sapply(legend_dims, function(x) x$rect$h)
-  # For inset adjustment, default to 0.5 unless one or more of the two legends
-  # is bigger than half the plot height.
-  linset = if (any(lheights > 0.5)) lheights[2] / sum(lheights) else 0.5
-
-  # Shared soma from widest legend so all legends reserve the same margin
-  max_w = max(lwidths)
-  lmar_vals = legend_list[[1]]$lmar %||% tpar("lmar")
-  soma_target = (grconvertX(max_w, to = "lines") - grconvertX(0, to = "lines")) +
-    sum(lmar_vals)
-
-  # Determine ljust mode (shared across dual legends)
-  ljust_mode = legend_list[[1]]$legend_args[["ljust"]] %||% tpar("ljust") %||% "left"
-  ljust_mode = match.arg(ljust_mode, c("left", "center", "l", "c"))
-  if (ljust_mode == "l") ljust_mode = "left"
-  if (ljust_mode == "c") ljust_mode = "center"
-
-  #
-  ## Step 3: Reposition (via adjusted inset arg) and draw legends
-  #
-
-  # Note: we draw the legends in ascending order of width (i.e., widest legend
-  #   last) in order to correctly set the overall plot dimensions.
-  ## FIXME: current logic only works for "right!"/"left!" legend
-  width_order = order(lwidths)
-
-  # Quick idx for original order (needed for vertical legend placement)
-  for (i in seq_along(legend_list)) legend_list[[i]]$idx = i
-
-  for (o in seq_along(width_order)) {
-    io = width_order[o]
-    legend_o = legend_list[[io]]
-    legend_o$new_plot = FALSE
-    legend_o$draw = TRUE
-    legend_o$soma_target = if (ljust_mode == "center") NULL else soma_target
-    legend_o$legend_args$inset = c(0, 0)
-    legend_o$legend_args$inset[1] = if (ljust_mode == "center") {
-      if (o == 1) -abs(diff(lwidths)) / 2 else 0
-    } else {
-      0
-    }
-    legend_o$legend_args$inset[2] = if (legend_o$idx == 1) linset + 0.01 else 1 - linset + 0.01
-    legend_o$idx = NULL
-    do.call(draw_legend, legend_o)
-  }
-
+  render_legends(envs)
   invisible(NULL)
 }

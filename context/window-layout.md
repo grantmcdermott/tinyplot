@@ -110,7 +110,10 @@ one-legend case and `draw_multi_legend()` the general one.
   `"center"`, `"right"` for end legends, `"top"`, `"center"`, `"bottom"` for
   side ones, relative to the plot region at legend time, i.e. the facet
   panels' outer edges. It is stripped from the args in `build_legend_args()`
-  (`legend()` has no such argument) and ignored for inner legends. For end
+  (`legend()` has no such argument) and ignored for inner legends. Without
+  it, the theme's `tpar(adj.legend)` (0 to 1) applies; `setup_legend()`
+  turns either into one fraction, `legend_env$adj`, which `stack_legends()`
+  uses for every position (0 = left/top, 1 = right/bottom). For end
   legends it also sets the default `title.adj` (0 or 1) in `setup_legend()`.
   A corner keyword for several legends (`"bottomright!"`) is its side
   (`"right!"`) with that corner as the default `align`.

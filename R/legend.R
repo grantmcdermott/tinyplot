@@ -338,7 +338,7 @@ tinylegends = function(envs) {
   }
 
   # More than one legend, or one that is not centred, gets explicit offsets.
-  if (length(envs) > 1 || !identical(e1$align, "center")) stack_legends(envs)
+  if (length(envs) > 1 || e1$adj != 0.5) stack_legends(envs)
 
   for (legend_env in envs) draw_one_legend(legend_env)
 
@@ -504,7 +504,7 @@ stack_legends = function(envs) {
   ext = lapply(envs, function(e) legend_extent(e) / pin)
   w = vapply(ext, `[`, numeric(1), 1)
   h = vapply(ext, `[`, numeric(1), 2)
-  align = e1$align
+  adj = e1$adj
 
   # Where the plot will be along the band, in npc of the current region: from
   # `lo` to `hi`. Usually the whole region. But under a dynamic theme, the
@@ -528,7 +528,7 @@ stack_legends = function(envs) {
   if (e1$outer_side) {
     gap = lines_to_npc_y(legend_gap)
     span = sum(h) + gap * (n - 1)
-    top0 = lo + switch(align, top = 0, bottom = room - span, (room - span) / 2)
+    top0 = lo + adj * (room - span)
     along = top0 + c(0, cumsum(h + gap))[seq_len(n)]
     # Across the band: left-justified legends share their left edge,
     # centred ones their centre. (A "left!" band is anchored on its right.)
@@ -542,7 +542,7 @@ stack_legends = function(envs) {
   } else {
     gap = lines_to_npc_x(legend_gap)
     if (isTRUE(e1$rows)) {
-      along = lo + switch(align, left = rep(0, n), right = room - w, (room - w) / 2)
+      along = lo + adj * (room - w)
       gapy = lines_to_npc_y(legend_gap)
       # Rows run away from the plot, with the first legend nearest to it for
       # "bottom!" and furthest from it for "top!", so they read top to bottom.
@@ -554,7 +554,7 @@ stack_legends = function(envs) {
       }
     } else {
       span = sum(w) + gap * (n - 1)
-      left0 = lo + switch(align, left = 0, right = room - span, (room - span) / 2)
+      left0 = lo + adj * (room - span)
       along = left0 + c(0, cumsum(w + gap))[seq_len(n)]
       across = rep(0, n)
     }
@@ -785,7 +785,7 @@ build_legend_args = function(
 
   # Block alignment of an outer legend in its margin (#663). Not a legend()
   # argument, so take it out before any legend() call; see stack_legends().
-  legend_env$align = legend_args[["align"]] %||% "center"
+  legend_env$align = legend_args[["align"]]
   legend_args[["align"]] = NULL
 
   # Set defaults
@@ -1323,15 +1323,26 @@ setup_legend = function(
   legend_env$args[["ljust"]] = NULL
   legend_env$ljust_mode = ljust_mode
 
-  # `align` runs along the band: up/down for a side legend, left/right for an
-  # end one. An inner legend already has its own keyword, so it is ignored.
-  if (identical(legend_env$align, "centre")) legend_env$align = "center"
-  if (legend_env$outer_side) {
-    assert_choice(legend_env$align, c("top", "center", "bottom"), name = "align")
+  # Where an outer legend sits along its margin, as a fraction from the start
+  # of the band (0: left/top) to its end (1: right/bottom). A keyword `align`
+  # in the legend args wins; else the theme's `adj.legend`; else centred. An
+  # inner legend already has its own keyword, so both are ignored there.
+  align = legend_env$align
+  if (identical(align, "centre")) align = "center"
+  keys = if (legend_env$outer_side) {
+    c(top = 0, center = 0.5, bottom = 1)
   } else if (legend_env$outer_end) {
-    assert_choice(legend_env$align, c("left", "center", "right"), name = "align")
+    c(left = 0, center = 0.5, right = 1)
+  }
+  if (!is.null(align) && !is.null(keys)) {
+    assert_choice(align, names(keys), name = "align")
+  }
+  legend_env$adj = if (is.null(keys)) {
+    0.5
+  } else if (!is.null(align)) {
+    keys[[align]]
   } else {
-    legend_env$align = "center"
+    get_tpar("adj.legend") %||% 0.5
   }
 
   # Initial setup: adjust margins, call plot.new, and measure (but don't apply soma yet)
@@ -1373,9 +1384,8 @@ setup_legend = function(
 
   # An end legend aligned to one side takes its title there too, unless the
   # user set title.adj. (A gradient's title is drawn beside its swatch.)
-  if (legend_env$outer_end && !legend_env$gradient && legend_env$align != "center") {
-    legend_env$args[["title.adj"]] = legend_env$args[["title.adj"]] %||%
-      if (legend_env$align == "left") 0 else 1
+  if (legend_env$outer_end && !legend_env$gradient && legend_env$adj != 0.5) {
+    legend_env$args[["title.adj"]] = legend_env$args[["title.adj"]] %||% legend_env$adj
   }
 
   # Base values, before the soma and inset are applied, so that

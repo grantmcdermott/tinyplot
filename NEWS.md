@@ -14,7 +14,9 @@ where the formatting is also better._
   and justifies its title to match.
   `"bottom!"` and `"top!"` legends take `"left"`, `"center"` (default) or
   `"right"`; `"right!"` and `"left!"` legends take `"top"`, `"center"` or
-  `"bottom"`. (#663 @grantmcdermott)
+  `"bottom"`. Themes (or `tpar()`) can set the default via the new numeric
+  `adj.legend` parameter, from `0` (left/top) to `1` (right/bottom), e.g.
+  `tinytheme("web", adj.legend = 0)`. (#663 @grantmcdermott)
 - Dual legends (e.g., a `by` grouping plus bubble sizes) now work with
   `"bottom!"` and `"top!"`, where they sit side by side, or one row each if
   they don't fit. Previously, these positions fell back to `"right!"` with a

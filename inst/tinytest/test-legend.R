@@ -353,3 +353,14 @@ f = function() tinyplot(
   theme = "clean"
 )
 expect_snapshot_plot(f, label = "legend_align_dynmar")
+
+# a theme can set the default alignment via tpar(adj.legend)
+f = function() {
+  tinytheme("web", adj.legend = 0)
+  on.exit(tinytheme())
+  tinyplot(
+    Sepal.Length ~ Petal.Length | Species, data = iris, cex = iris$Petal.Width,
+    legend = "bottom!", main = "Themed: adj.legend = 0"
+  )
+}
+expect_snapshot_plot(f, label = "legend_adj_legend_theme")

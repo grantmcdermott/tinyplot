@@ -1250,7 +1250,7 @@ setup_legend = function(
   dynmar_title_mar = NULL
 ) {
   if (is.null(lmar)) {
-    lmar = tpar("lmar")
+    lmar = get_tpar("lmar")
   } else {
     if (!is.numeric(lmar) || length(lmar) != 2) {
       stop("lmar must be a numeric of length 2.")
@@ -1294,7 +1294,7 @@ setup_legend = function(
   )
 
   # Extract and strip ljust before any legend() calls
-  ljust_mode = legend_env$args[["ljust"]] %||% tpar("ljust") %||% "left"
+  ljust_mode = legend_env$args[["ljust"]] %||% get_tpar("ljust") %||% "left"
   ljust_mode = match.arg(ljust_mode, c("left", "center", "l", "c"))
   if (ljust_mode == "l") ljust_mode = "left"
   if (ljust_mode == "c") ljust_mode = "center"

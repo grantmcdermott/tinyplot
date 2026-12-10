@@ -345,3 +345,11 @@ f = function() {
       legend = list(labeller = c("4" = "four", "6" = "six", "8" = "eight")))
 }
 expect_snapshot_plot(f, label = "legend_labeller_first_dict")
+# under a dynamic theme, align to the plot that tinyplot()'s margins leave,
+# not the region the theme's margins gave at the legend's plot.new()
+f = function() tinyplot(
+  Sepal.Length ~ Petal.Length | Species, data = iris,
+  legend = list("bottom!", align = "left"), main = "Aligned under a dynamic theme",
+  theme = "clean"
+)
+expect_snapshot_plot(f, label = "legend_align_dynmar")

@@ -88,3 +88,12 @@ f = function() tinyplot(
   main = "Dual legends on top"
 )
 expect_snapshot_plot(f, label = "bubble_dual_top")
+
+# a corner keyword stacks the dual legends in that corner (no warning)
+f = function() tinyplot(
+  Sepal.Length ~ Petal.Length | Species,
+  data = iris,
+  cex = iris$Petal.Width,
+  legend = "bottomright!"
+)
+expect_snapshot_plot(f, label = "bubble_dual_bottomright")

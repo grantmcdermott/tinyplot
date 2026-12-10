@@ -12,7 +12,9 @@ list of arguments that can be passed on to \link{draw_legend}. Legends are
 placed in the order that they are provided.}
 
 \item{position}{String indicating the base keyword position for the
-multi-legend: one of \code{"right!"}, \code{"left!"}, \code{"bottom!"} or \code{"top!"}.}
+multi-legend: one of \code{"right!"}, \code{"left!"}, \code{"bottom!"} or \code{"top!"}. A
+corner such as \code{"bottomright!"} means \code{"right!"} with the legends aligned
+to the bottom.}
 }
 \value{
 No return value, called for side effect of drawing multiple legends.

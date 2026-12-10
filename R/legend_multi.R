@@ -102,7 +102,9 @@ prepare_legend_multi = function(settings) {
 #'   list of arguments that can be passed on to [draw_legend]. Legends are
 #'   placed in the order that they are provided.
 #' @param position String indicating the base keyword position for the
-#'   multi-legend: one of `"right!"`, `"left!"`, `"bottom!"` or `"top!"`.
+#'   multi-legend: one of `"right!"`, `"left!"`, `"bottom!"` or `"top!"`. A
+#'   corner such as `"bottomright!"` means `"right!"` with the legends aligned
+#'   to the bottom.
 #'
 #' @returns No return value, called for side effect of drawing multiple legends.
 #'
@@ -148,6 +150,17 @@ draw_multi_legend = function(
   # Validate inputs
   if (!is.list(legend_list) || length(legend_list) < 1) {
     stop("`legend_list` must be a list of one or more legends.")
+  }
+
+  # A corner keyword ("bottomright!" etc.) is its side, with the stack
+  # aligned to that corner unless a legend says otherwise.
+  corner = regmatches(position, regexec("^(top|bottom)(left|right)!$", position))[[1]]
+  if (length(corner)) {
+    position = paste0(corner[3], "!")
+    for (ll in seq_along(legend_list)) {
+      legend_list[[ll]][["legend_args"]][["align"]] =
+        legend_list[[ll]][["legend_args"]][["align"]] %||% corner[2]
+    }
   }
 
   if (!grepl("^(right|left|bottom|top)!$", position)) {

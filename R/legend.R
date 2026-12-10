@@ -506,10 +506,29 @@ stack_legends = function(envs) {
   h = vapply(ext, `[`, numeric(1), 2)
   align = e1$align
 
+  # Where the plot will be along the band, in npc of the current region: from
+  # `lo` to `hi`. Usually the whole region. But under a dynamic theme, the
+  # legend is placed against the theme's margins (its hook reset them at
+  # plot.new()), and tinyplot() reinstates its own afterwards, which moves the
+  # plot. Aligning to the current region would then miss the plot.
+  lo = 0
+  hi = 1
+  if (!is.null(e1$mar_plot)) {
+    d = e1$mar_plot - par("mar")
+    if (e1$outer_side) {
+      lo = lines_to_npc_y(d[3])
+      hi = 1 - lines_to_npc_y(d[1])
+    } else {
+      lo = lines_to_npc_x(d[2])
+      hi = 1 - lines_to_npc_x(d[4])
+    }
+  }
+  room = hi - lo
+
   if (e1$outer_side) {
     gap = lines_to_npc_y(legend_gap)
     span = sum(h) + gap * (n - 1)
-    top0 = switch(align, top = 0, bottom = 1 - span, (1 - span) / 2)
+    top0 = lo + switch(align, top = 0, bottom = room - span, (room - span) / 2)
     along = top0 + c(0, cumsum(h + gap))[seq_len(n)]
     # Across the band: left-justified legends share their left edge,
     # centred ones their centre. (A "left!" band is anchored on its right.)
@@ -523,7 +542,7 @@ stack_legends = function(envs) {
   } else {
     gap = lines_to_npc_x(legend_gap)
     if (isTRUE(e1$rows)) {
-      along = switch(align, left = rep(0, n), right = 1 - w, (1 - w) / 2)
+      along = lo + switch(align, left = rep(0, n), right = room - w, (room - w) / 2)
       gapy = lines_to_npc_y(legend_gap)
       # Rows run away from the plot, with the first legend nearest to it for
       # "bottom!" and furthest from it for "top!", so they read top to bottom.
@@ -535,7 +554,7 @@ stack_legends = function(envs) {
       }
     } else {
       span = sum(w) + gap * (n - 1)
-      left0 = switch(align, left = 0, right = 1 - span, (1 - span) / 2)
+      left0 = lo + switch(align, left = 0, right = room - span, (room - span) / 2)
       along = left0 + c(0, cumsum(w + gap))[seq_len(n)]
       across = rep(0, n)
     }
@@ -1036,6 +1055,9 @@ build_legend_env = function(
 
   # Initialize margins
   legend_env$omar = par("mar")
+  # Under a dynamic theme, the margins tinyplot() set for the plot, which the
+  # theme's hook resets at the legend's plot.new(); see stack_legends().
+  if (legend_env$dynmar) legend_env$mar_plot = par("mar")
   legend_env$lmar = lmar
 
   # Initialize dimensions and layout

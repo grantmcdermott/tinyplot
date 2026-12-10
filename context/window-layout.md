@@ -112,6 +112,17 @@ one-legend case and `draw_multi_legend()` the general one.
   panels' outer edges. It is stripped from the args in `build_legend_args()`
   (`legend()` has no such argument) and ignored for inner legends. For end
   legends it also sets the default `title.adj` (0 or 1) in `setup_legend()`.
+  A corner keyword for several legends (`"bottomright!"`) is its side
+  (`"right!"`) with that corner as the default `align`.
+- **Dynamic themes move the plot after the legend.** The theme's hook resets
+  `mar` to the theme's own at the legend's `plot.new()`, and tinyplot()
+  reinstates its computed margins afterwards, so the plot ends up in a
+  different region from the one the legend was placed against.
+  `stack_legends()` corrects for this (`legend_env$mar_plot`, the margins
+  tinyplot() set before the legend), so aligned and stacked legends line up
+  with the final plot. A lone centred legend takes the old path and is still
+  off-centre by half the difference (already the case on main; see "Not done
+  yet").
 - **No internal `plot.new()`.** After the band is applied, `tinylegends()`
   refreshes the coordinate mapping with `par(usr = par("usr"))` and moves the
   clipping region with `clip()`, which is all the old internal `plot.new()`
@@ -307,6 +318,13 @@ restored `mfg`, which forced one last re-clip.
   title can be set (`legend = list(title = )`); a bubble legend's is always
   the deparsed `cex` argument, set in `prepare_legend_multi()`. To follow
   this PR (possibly with the formula-aesthetics API).
+- Under dynamic themes, a lone centred `"bottom!"`/`"top!"` legend is
+  centred on the theme's plot region, not the final one (e.g. ~40 px left of
+  centre under `tinytheme("clean")`), and side legends likewise vertically.
+  Placing every legend against the final region (start
+  `legend_outer_margins()` from `legend_env$omar` rather than the hook's
+  `par("mar")`) fixes it, but also moves the plot itself through the dynmar
+  code and changes ~60 themed snapshots, so it needs its own PR.
 - Gradient swatches at the bottom/top are drawn with `ybottom > ytop`, which
   svglite renders one swatch-height too high (overlapping the axis title in
   the SVG snapshots only; PNG and PDF are fine).

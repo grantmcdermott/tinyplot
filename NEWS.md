@@ -20,7 +20,8 @@ where the formatting is also better._
   they don't fit. Previously, these positions fell back to `"right!"` with a
   warning. On the side, the pair is now centred as a block, rather than
   meeting at the plot's midpoint, and left-justified legends share a left
-  edge under `"left!"` too. (#472 @grantmcdermott)
+  edge under `"left!"` too. Corner keywords such as `"bottomright!"` stack
+  the pair in that corner. (#472 @grantmcdermott)
 
 ### Bug fixes
 

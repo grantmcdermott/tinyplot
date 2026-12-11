@@ -360,6 +360,8 @@ draw_facet_window = function(
 
   ## Loop over the individual facet windows and draw the plot region
   ## components (axes, titles, box, grid, etc.)
+  .fxlabs = xlabs
+  .fylabs = ylabs
   for (ii in ifacet) {
     # A grid cell that no observation uses keeps its slot, so the surrounding
     # panels stay aligned, but drops its frame and grid lines to read as a gap
@@ -815,6 +817,8 @@ draw_facet_window = function(
         if (draw_x) {
           if (!is.null(xaxb)) {
             xg = xaxb
+          } else if (length(.fxlabs)) {
+            xg = .fxlabs
           } else {
             xg = if (!inherits(x, c("POSIXt", "Date"))) axTicks(side = 1) else axTicksDateTime(side = 1, x = x)
           }
@@ -829,6 +833,8 @@ draw_facet_window = function(
         if (draw_y) {
           if (!is.null(yaxb)) {
             yg = yaxb
+          } else if (length(.fylabs)) {
+            yg = .fylabs
           } else {
             yg = if (!inherits(y, c("POSIXt", "Date"))) axTicks(side = 2) else axTicksDateTime(side = 2, x = x)
           }

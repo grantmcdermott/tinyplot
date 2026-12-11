@@ -711,6 +711,27 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "facet_free_lim_one_sided")
 
+# Partial limits should resolve against each panel after their axes are flipped.
+flipped_free_facet = function(ylim) {
+  d = data.frame(
+    category = factor(letters[1:5]),
+    estimate = c(-1, 1, 2, 3, 5),
+    panel = c("A", "A", "B", "B", "B")
+  )
+  function() {
+    tinyplot(
+      estimate ~ category, facet = ~panel, data = d,
+      type = "pointrange", ymin = estimate - 0.5, ymax = estimate + 0.5,
+      facet.args = list(free = TRUE), flip = TRUE, ylim = ylim
+    )
+  }
+}
+
+expect_snapshot_plot(flipped_free_facet(0), label = "facet_free_flip_lim_scalar")
+expect_snapshot_plot(
+  flipped_free_facet(c(NA, 8)), label = "facet_free_flip_lim_one_sided"
+)
+
 # `axes = "outer"` must also close up the whitespace that the dropped interior
 # axes would have occupied, i.e. match the spacing of a frameless plot rather
 # than leaving a gap behind (#637, #673). Testing with "float", which should

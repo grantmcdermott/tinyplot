@@ -27,7 +27,7 @@
 </defs>
 <g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
 <text x='283.18' y='499.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='50.67px' lengthAdjust='spacingAndGlyphs'>treatment</text>
-<text transform='translate(12.96,232.56) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='84.03px' lengthAdjust='spacingAndGlyphs'>I(decrease/100)</text>
+<text transform='translate(12.96,232.56) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='84.03px' lengthAdjust='spacingAndGlyphs'>I(decrease/100)</text>
 <line x1='111.28' y1='456.48' x2='455.09' y2='456.48' style='stroke-width: 0.75;' />
 <line x1='111.28' y1='456.48' x2='111.28' y2='460.80' style='stroke-width: 0.75;' />
 <line x1='160.40' y1='456.48' x2='160.40' y2='460.80' style='stroke-width: 0.75;' />
@@ -68,9 +68,13 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpNzEuMDF8NDk1LjM2fDguNjR8NDU2LjQ4)'>
+<line x1='111.28' y1='456.48' x2='111.28' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='160.40' y1='456.48' x2='160.40' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='209.51' y1='456.48' x2='209.51' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='258.63' y1='456.48' x2='258.63' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='307.74' y1='456.48' x2='307.74' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='356.86' y1='456.48' x2='356.86' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
+<line x1='405.97' y1='456.48' x2='405.97' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='455.09' y1='456.48' x2='455.09' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='71.01' y1='446.37' x2='495.36' y2='446.37' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='71.01' y1='381.58' x2='495.36' y2='381.58' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />

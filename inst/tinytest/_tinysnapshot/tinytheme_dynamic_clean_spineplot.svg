@@ -29,7 +29,7 @@
 <text x='91.68' y='36.29' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='92.05px' lengthAdjust='spacingAndGlyphs'>Spineplot version</text>
 <text x='91.68' y='20.45' style='font-size: 14.40px; font-weight: bold; font-family: "Liberation Sans";' textLength='351.91px' lengthAdjust='spacingAndGlyphs'>Dynamic plot adjustment and whitespace reduction</text>
 <text x='293.52' y='499.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='67.36px' lengthAdjust='spacingAndGlyphs'>Petal.Length</text>
-<text transform='translate(12.96,252.14) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='42.69px' lengthAdjust='spacingAndGlyphs'>Species</text>
+<text transform='translate(12.96,252.14) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='42.69px' lengthAdjust='spacingAndGlyphs'>Species</text>
 </g>
 <defs>
   <clipPath id='cpOTEuNjh8NDczLjc2fDQ3LjgxfDQ1Ni40OA=='>
@@ -43,12 +43,6 @@
 <line x1='320.93' y1='456.48' x2='320.93' y2='47.81' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='397.34' y1='456.48' x2='397.34' y2='47.81' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='473.76' y1='456.48' x2='473.76' y2='47.81' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='91.68' y1='456.48' x2='473.76' y2='456.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='91.68' y1='374.75' x2='473.76' y2='374.75' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='91.68' y1='293.01' x2='473.76' y2='293.01' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='91.68' y1='211.28' x2='473.76' y2='211.28' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='91.68' y1='129.54' x2='473.76' y2='129.54' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='91.68' y1='47.81' x2='473.76' y2='47.81' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <rect x='91.68' y='456.48' width='94.25' height='0.00' style='stroke-width: 0.75; fill: #4D79A7;' />
 <rect x='91.68' y='456.48' width='94.25' height='0.00' style='stroke-width: 0.75; fill: #A5B7D1;' />
 <rect x='91.68' y='47.81' width='94.25' height='408.67' style='stroke-width: 0.75; fill: #E3E9F2;' />

@@ -27,7 +27,7 @@
 </defs>
 <g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
 <text x='274.51' y='499.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='52.67px' lengthAdjust='spacingAndGlyphs'>factor(cyl)</text>
-<text transform='translate(12.96,207.04) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>mpg</text>
+<text transform='translate(12.96,207.04) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>mpg</text>
 </g>
 <defs>
   <clipPath id='cpNTMuNjZ8MjUyLjAwfDI0LjQ4fDQwNS40NQ=='>
@@ -41,9 +41,9 @@
 <line x1='91.62' y1='405.45' x2='91.62' y2='409.77' style='stroke-width: 0.75;' />
 <line x1='152.83' y1='405.45' x2='152.83' y2='409.77' style='stroke-width: 0.75;' />
 <line x1='214.05' y1='405.45' x2='214.05' y2='409.77' style='stroke-width: 0.75;' />
-<text transform='translate(94.54,418.45) rotate(-45)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='75.36px' lengthAdjust='spacingAndGlyphs'>Four cylinders</text>
-<text transform='translate(155.75,418.45) rotate(-45)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='67.36px' lengthAdjust='spacingAndGlyphs'>Six cylinders</text>
-<text transform='translate(216.97,418.45) rotate(-45)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='78.03px' lengthAdjust='spacingAndGlyphs'>Eight cylinders</text>
+<text transform='translate(94.54,418.45) rotate(-45.00)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='75.36px' lengthAdjust='spacingAndGlyphs'>Four cylinders</text>
+<text transform='translate(155.75,418.45) rotate(-45.00)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='67.36px' lengthAdjust='spacingAndGlyphs'>Six cylinders</text>
+<text transform='translate(216.97,418.45) rotate(-45.00)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='78.03px' lengthAdjust='spacingAndGlyphs'>Eight cylinders</text>
 <line x1='53.66' y1='397.34' x2='53.66' y2='97.13' style='stroke-width: 0.75;' />
 <line x1='53.66' y1='397.34' x2='49.34' y2='397.34' style='stroke-width: 0.75;' />
 <line x1='53.66' y1='322.29' x2='49.34' y2='322.29' style='stroke-width: 0.75;' />
@@ -60,13 +60,9 @@
 <polygon points='53.66,405.45 252.00,405.45 252.00,24.48 53.66,24.48 ' style='stroke-width: 0.75;' />
 </g>
 <g clip-path='url(#cpNTMuNjZ8MjUyLjAwfDI0LjQ4fDQwNS40NQ==)'>
-<line x1='61.01' y1='405.45' x2='61.01' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='91.62' y1='405.45' x2='91.62' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='122.22' y1='405.45' x2='122.22' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='152.83' y1='405.45' x2='152.83' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='183.44' y1='405.45' x2='183.44' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='214.05' y1='405.45' x2='214.05' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='244.65' y1='405.45' x2='244.65' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='53.66' y1='397.34' x2='252.00' y2='397.34' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='53.66' y1='322.29' x2='252.00' y2='322.29' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='53.66' y1='247.24' x2='252.00' y2='247.24' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
@@ -85,9 +81,9 @@
 <line x1='327.78' y1='405.45' x2='327.78' y2='409.77' style='stroke-width: 0.75;' />
 <line x1='388.99' y1='405.45' x2='388.99' y2='409.77' style='stroke-width: 0.75;' />
 <line x1='450.21' y1='405.45' x2='450.21' y2='409.77' style='stroke-width: 0.75;' />
-<text transform='translate(330.70,418.45) rotate(-45)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='75.36px' lengthAdjust='spacingAndGlyphs'>Four cylinders</text>
-<text transform='translate(391.91,418.45) rotate(-45)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='67.36px' lengthAdjust='spacingAndGlyphs'>Six cylinders</text>
-<text transform='translate(453.13,418.45) rotate(-45)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='78.03px' lengthAdjust='spacingAndGlyphs'>Eight cylinders</text>
+<text transform='translate(330.70,418.45) rotate(-45.00)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='75.36px' lengthAdjust='spacingAndGlyphs'>Four cylinders</text>
+<text transform='translate(391.91,418.45) rotate(-45.00)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='67.36px' lengthAdjust='spacingAndGlyphs'>Six cylinders</text>
+<text transform='translate(453.13,418.45) rotate(-45.00)' text-anchor='end' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='78.03px' lengthAdjust='spacingAndGlyphs'>Eight cylinders</text>
 <line x1='289.82' y1='397.34' x2='289.82' y2='97.13' style='stroke-width: 0.75;' />
 <line x1='289.82' y1='397.34' x2='285.50' y2='397.34' style='stroke-width: 0.75;' />
 <line x1='289.82' y1='322.29' x2='285.50' y2='322.29' style='stroke-width: 0.75;' />
@@ -104,13 +100,9 @@
 <polygon points='289.82,405.45 488.16,405.45 488.16,24.48 289.82,24.48 ' style='stroke-width: 0.75;' />
 </g>
 <g clip-path='url(#cpMjg5LjgyfDQ4OC4xNnwyNC40OHw0MDUuNDU=)'>
-<line x1='297.17' y1='405.45' x2='297.17' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='327.78' y1='405.45' x2='327.78' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='358.38' y1='405.45' x2='358.38' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='388.99' y1='405.45' x2='388.99' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='419.60' y1='405.45' x2='419.60' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='450.21' y1='405.45' x2='450.21' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='480.81' y1='405.45' x2='480.81' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='289.82' y1='397.34' x2='488.16' y2='397.34' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='289.82' y1='322.29' x2='488.16' y2='322.29' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='289.82' y1='247.24' x2='488.16' y2='247.24' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
@@ -162,13 +154,6 @@
 <line x1='437.96' y1='322.29' x2='462.45' y2='322.29' style='stroke-width: 0.75; stroke: #4E79A7;' />
 <line x1='437.96' y1='310.28' x2='462.45' y2='310.28' style='stroke-width: 0.75; stroke: #4E79A7;' />
 <polygon points='425.72,322.29 474.69,322.29 474.69,310.28 425.72,310.28 ' style='stroke-width: 0.75; stroke: #4E79A7;' />
-</g>
-<defs>
-  <clipPath id='cpOTAuNzJ8NDczLjc2fDU5LjA0fDM5OC44OA=='>
-    <rect x='90.72' y='59.04' width='383.04' height='339.84' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpOTAuNzJ8NDczLjc2fDU5LjA0fDM5OC44OA==)'>
 </g>
 </g>
 </svg>

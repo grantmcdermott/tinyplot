@@ -31,17 +31,8 @@
 <text x='477.81' y='235.80' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>supp</text>
 <text x='480.95' y='259.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='15.33px' lengthAdjust='spacingAndGlyphs'>OJ</text>
 <text x='480.95' y='277.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>VC</text>
-</g>
-<defs>
-  <clipPath id='cpMC4wMHw0NDQuOTV8MC4wMHw1MDQuMDA='>
-    <rect x='0.00' y='0.00' width='444.95' height='504.00' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMC4wMHw0NDQuOTV8MC4wMHw1MDQuMDA=)'>
 <text x='249.31' y='499.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='26.02px' lengthAdjust='spacingAndGlyphs'>dose</text>
-<text transform='translate(12.96,232.56) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.02px' lengthAdjust='spacingAndGlyphs'>len</text>
-</g>
-<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
+<text transform='translate(12.96,232.56) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.02px' lengthAdjust='spacingAndGlyphs'>len</text>
 <text x='128.54' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.5</text>
 <text x='249.31' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>1</text>
 <text x='370.08' y='478.08' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>2</text>
@@ -59,13 +50,9 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpNTMuNjZ8NDQ0Ljk1fDguNjR8NDU2LjQ4)'>
-<line x1='68.16' y1='456.48' x2='68.16' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='128.54' y1='456.48' x2='128.54' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='188.92' y1='456.48' x2='188.92' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='249.31' y1='456.48' x2='249.31' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='309.69' y1='456.48' x2='309.69' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='370.08' y1='456.48' x2='370.08' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='430.46' y1='456.48' x2='430.46' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='53.66' y1='428.72' x2='444.95' y2='428.72' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='53.66' y1='358.91' x2='444.95' y2='358.91' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='53.66' y1='289.11' x2='444.95' y2='289.11' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />

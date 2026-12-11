@@ -252,9 +252,9 @@ f = function() {
             pch = c(0, 2), type = "p")
   op = par(mfrow = c(1, 2))
   on.exit(par(op))
-  draw_multi_legend(list(l1, l2, l3), position = "right!")
+  tinyplot:::draw_multi_legend(list(l1, l2, l3), position = "right!")
   box("plot")
-  draw_multi_legend(list(l1, l2, l3), position = "bottom!")
+  tinyplot:::draw_multi_legend(list(l1, l2, l3), position = "bottom!")
   box("plot")
 }
 expect_snapshot_plot(f, label = "legend_multi_three")

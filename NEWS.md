@@ -16,14 +16,14 @@ where the formatting is also better._
   `"right"`; `"right!"` and `"left!"` legends take `"top"`, `"center"` or
   `"bottom"`. Themes (or `tpar()`) can set the default via the new numeric
   `adj.legend` parameter, from `0` (left/top) to `1` (right/bottom), e.g.
-  `tinytheme("web", adj.legend = 0)`. (#663 @grantmcdermott)
+  `tinytheme("web", adj.legend = 0)`. (#663, #765 @grantmcdermott)
 - Dual legends (e.g., a `by` grouping plus bubble sizes) now work with
   `"bottom!"` and `"top!"`, where they sit side by side, or one row each if
   they don't fit. Previously, these positions fell back to `"right!"` with a
   warning. On the side, the pair is now centred as a block, rather than
   meeting at the plot's midpoint, and left-justified legends share a left
   edge under `"left!"` too. Corner keywords such as `"bottomright!"` stack
-  the pair in that corner. (#472 @grantmcdermott)
+  the pair in that corner. (#472, #765 @grantmcdermott)
 
 ### Bug fixes
 
@@ -84,7 +84,7 @@ where the formatting is also better._
 
 - We have overhauled `tinyplot`'s window arrangement logic. This enables
   better integration with custom `layout()` and `par(mfrow = ...)`
-  arrangements. (#761, #764 @grantmcdermott)
+  arrangements. (#761, #764, #765 @grantmcdermott)
   - Outer legends reserve their space in the inner margins (`par("mar")`)
     instead of the outer margins (`par("oma")`), which belong to the
     arrangement.
@@ -96,7 +96,7 @@ where the formatting is also better._
   - All of a plot's legends are measured, given one shared band of margin
     space, and placed in a single pass. This lifts the old two-legend limit
     of the internal multi-legend code, ahead of any user-facing way to ask
-    for more legends. (#472)
+    for more legends. (#472, #765)
   - The rules, and the base R behaviour behind them, are documented for
     contributors in `context/window-layout.md` (new) and `context/dynmar.md`.
 

@@ -32,6 +32,7 @@ flip_datapoints = function(settings) {
       swap_elements(settings, "xlab", "ylab")
       swap_elements(settings, "xlabs", "ylabs")
       swap_elements(settings, "xlim", "ylim")
+      swap_elements(settings, "xlim_partial", "ylim_partial")
       swap_elements(settings, "xpad", "ypad")
       swap_elements(settings, "xpad_user", "ypad_user")
       swap_elements(settings, "null_xlim", "null_ylim")

@@ -20,21 +20,13 @@ where the formatting is also better._
   plt(mpg ~ wt | disp, data = mtcars, facet = ~vs)
   layout(1) # reset
   ``` 
-  - Faceted plots inside a user's `mfrow` grid shrink their text along with
-    the grid's own, and no longer discard a user's `par(cex = ...)` or
-    `par(mex = ...)`. One behaviour change: drawing with `xpd = TRUE` (e.g.
-    `type_text(xpd = TRUE)`) in a faceted plot is now clipped to the whole
-    faceted plot rather than to each panel's own cell, so it can extend into
-    neighbouring panels.
+
 - Outer legends can be aligned within their margin via the new `align` legend
   argument. For example, `legend = list("bottom!", align = "left")` lines a
   bottom legend up with the left edge of the plot (or of the facet panels),
-  and justifies its title to match.
-  `"bottom!"` and `"top!"` legends take `"left"`, `"center"` (default) or
-  `"right"`; `"right!"` and `"left!"` legends take `"top"`, `"center"` or
-  `"bottom"`. Themes (or `tpar()`) can set the default via the new numeric
-  `adj.legend` parameter, from `0` (left/top) to `1` (right/bottom), e.g.
-  `tinytheme("web", adj.legend = 0)`. (#663, #765 @grantmcdermott)
+  and justifies its title to match. Themes can set a default via the new
+  `adj.legend` parameter, e.g. `tinytheme("web", adj.legend = 0)`.
+  (#663, #765 @grantmcdermott)
 - Dual legends (e.g., a `by` grouping plus bubble sizes) now work with
   `"bottom!"` and `"top!"`, where they sit side by side, or one row each if
   they don't fit. Previously, these positions fell back to `"right!"` with a
@@ -69,8 +61,8 @@ where the formatting is also better._
   (`tinyplot_add()`, `points()`, etc.) still line up with it. Previously the
   resized plot ended in the region of the original window size. Also,
   `restore.par = TRUE` now restores the plot region under an ephemeral theme,
-  instead of leaving the themed plot's region in place. (#761
-  @grantmcdermott)
+  instead of leaving the themed plot's region in place.
+  (#761 @grantmcdermott)
 
 ### Documentation
 

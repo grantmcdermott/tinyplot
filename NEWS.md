@@ -8,6 +8,24 @@ where the formatting is also better._
 
 ### New features
 
+- `tinyplot` now works inside custom window arrangements, i.e. `layout()`,
+  `par(mfrow = ...)` and `split.screen()` grids, with outer legends and facets
+  alike. Each plot stays in its own cell, and the arrangement is left intact
+  for the plots that follow. (#329, #761, #764 @grantmcdermott)
+  - Outer legends (`"right!"`, `"bottom!"`, etc.) used to send each plot to
+    the last cell of the arrangement, because their space was reserved in the
+    outer margins (`par("oma")`), and setting those makes base R eject any
+    multi-figure arrangement. The legend's space now lives in the plot's own
+    inner margins instead.
+  - Faceted plots used to build their panels with `par(mfrow = ...)`, which
+    sent them to a page of their own and replaced the user's `layout()` or
+    `mfrow` grid on exit. The panels are now laid out inside the current
+    figure region. Inside a user's `mfrow` grid, the facets' smaller text
+    compounds with the grid's own, and facets no longer discard a user's
+    `par(cex = ...)` or `par(mex = ...)`. Geometry is otherwise unchanged,
+    with one exception: drawing with `xpd = TRUE` (e.g.
+    `type_text(xpd = TRUE)`) is now clipped to the whole faceted plot rather
+    than to each panel's own cell, so it can extend into neighbouring panels.
 - Outer legends can be aligned within their margin via the new `align` legend
   argument. For example, `legend = list("bottom!", align = "left")` lines a
   bottom legend up with the left edge of the plot (or of the facet panels),
@@ -27,30 +45,13 @@ where the formatting is also better._
 
 ### Bug fixes
 
-- Plots now respect the user's window arrangement, so they work inside
-  `layout()`, `par(mfrow = ...)` and `split.screen()` grids, with outer legends
-  and facets alike. (#329, #761, #764 @grantmcdermott)
-  - Outer legends (`"right!"`, `"bottom!"`, etc.) used to send each plot to
-    the last cell of the arrangement, because their space was reserved in the
-    outer margins (`par("oma")`), and setting those makes base R eject any
-    multi-figure arrangement. The legend's space now lives in the plot's own
-    inner margins instead.
-  - Faceted plots used to build their panels with `par(mfrow = ...)`, which
-    sent them to a page of their own and replaced the user's `layout()` or
-    `mfrow` grid on exit. The panels are now laid out inside the current
-    figure region. Inside a user's `mfrow` grid, the facets' smaller text
-    compounds with the grid's own, and facets no longer discard a user's
-    `par(cex = ...)` or `par(mex = ...)`. Geometry is otherwise unchanged,
-    with one exception: drawing with `xpd = TRUE` (e.g.
-    `type_text(xpd = TRUE)`) is now clipped to the whole faceted plot rather
-    than to each panel's own cell, so it can extend into neighbouring panels.
-  - `restore.par = TRUE` no longer resets a user's `layout()`, and a plot's
-    legend margins no longer leak into the next plot.
-  - Printing a recorded faceted plot (`record = TRUE`) no longer leaves the
-    facets' grid on the device, which put the next plot into the first
-    panel's slot.
-- Related outer legend fixes that fall out of the above (#761
-  @grantmcdermott):
+- `restore.par = TRUE` no longer resets a user's `layout()`, and a plot's
+  legend margins no longer leak into the next plot. (#761 @grantmcdermott)
+- Printing a recorded faceted plot (`record = TRUE`) no longer leaves the
+  facets' grid on the device, which put the next plot into the first panel's
+  slot. (#764 @grantmcdermott)
+- Outer legend fixes that fall out of the new window arrangement logic (see
+  "New features" above; #761 @grantmcdermott):
   - Long titles are no longer clipped at the edge of a `"right!"` legend's
     space.
   - The gap between the plot and an outer legend is now exactly `lmar[1]`

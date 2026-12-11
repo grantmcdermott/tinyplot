@@ -8,24 +8,24 @@ where the formatting is also better._
 
 ### New features
 
-- `tinyplot` now works inside custom window arrangements, i.e. `layout()`,
-  `par(mfrow = ...)` and `split.screen()` grids, with outer legends and facets
-  alike. Each plot stays in its own cell, and the arrangement is left intact
-  for the plots that follow. (#329, #761, #764 @grantmcdermott)
-  - Outer legends (`"right!"`, `"bottom!"`, etc.) used to send each plot to
-    the last cell of the arrangement, because their space was reserved in the
-    outer margins (`par("oma")`), and setting those makes base R eject any
-    multi-figure arrangement. The legend's space now lives in the plot's own
-    inner margins instead.
-  - Faceted plots used to build their panels with `par(mfrow = ...)`, which
-    sent them to a page of their own and replaced the user's `layout()` or
-    `mfrow` grid on exit. The panels are now laid out inside the current
-    figure region. Inside a user's `mfrow` grid, the facets' smaller text
-    compounds with the grid's own, and facets no longer discard a user's
-    `par(cex = ...)` or `par(mex = ...)`. Geometry is otherwise unchanged,
-    with one exception: drawing with `xpd = TRUE` (e.g.
-    `type_text(xpd = TRUE)`) is now clipped to the whole faceted plot rather
-    than to each panel's own cell, so it can extend into neighbouring panels.
+- `tinyplot` now works inside custom multi-plot and window arrangements, e.g.
+  `layout()`, `par(mfrow = ...)` or `split.screen()` grids. This includes
+  faceted and themed (sub)plots. (#761, #764 @grantmcdermott)
+
+  ```r
+  layout(matrix(c(1, 2, 3, 4, 4, 4), nrow = 2, byrow = TRUE))
+  plt(disp ~ mpg, data = mtcars)
+  plt(disp ~ gear, data = mtcars, type = "box")
+  plt(hp ~ disp, data = mtcars, type  = "loess")
+  plt(mpg ~ wt | disp, data = mtcars, facet = ~vs)
+  layout(1) # reset
+  ``` 
+  - Faceted plots inside a user's `mfrow` grid shrink their text along with
+    the grid's own, and no longer discard a user's `par(cex = ...)` or
+    `par(mex = ...)`. One behaviour change: drawing with `xpd = TRUE` (e.g.
+    `type_text(xpd = TRUE)`) in a faceted plot is now clipped to the whole
+    faceted plot rather than to each panel's own cell, so it can extend into
+    neighbouring panels.
 - Outer legends can be aligned within their margin via the new `align` legend
   argument. For example, `legend = list("bottom!", align = "left")` lines a
   bottom legend up with the left edge of the plot (or of the facet panels),

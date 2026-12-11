@@ -51,6 +51,9 @@ where the formatting is also better._
   `restore.par = TRUE` now restores the plot region under an ephemeral theme,
   instead of leaving the themed plot's region in place. (#761
   @grantmcdermott)
+- Partial axis limits are now correctly applied when the axes are flipped.
+  (#762 @M-Colley)
+
 
 ### Documentation
 

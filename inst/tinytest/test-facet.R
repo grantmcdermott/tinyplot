@@ -1081,6 +1081,19 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "facet_by_missing_groups")
 
+# Faceting works when tinyplot is called through its namespace.
+f = function() {
+  graphics_pos = match("package:graphics", search())
+  if (!is.na(graphics_pos)) {
+    detach("package:graphics")
+    on.exit(library(graphics, pos = graphics_pos), add = TRUE)
+  }
+  grDevices::pdf(NULL)
+  on.exit(suppressWarnings(grDevices::dev.off()), add = TRUE)
+  tinyplot::tinyplot(mpg ~ wt, data = datasets::mtcars, facet = ~am)
+}
+expect_silent(f())
+
 
 #
 # restore original par settings

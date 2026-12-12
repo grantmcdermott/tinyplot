@@ -56,6 +56,8 @@ where the formatting is also better._
   `par(mfrow = ...)`) over to the new file device, which wrote the plot into
   a fraction of the canvas. The `file` docs now explain how to save several
   plots or layers to one file instead. (#426 @grantmcdermott)
+- Faceted plots now also draw when the `graphics` package is loaded but
+  unattached. (@M-Colley)
 - Under an ephemeral theme (`tinyplot(..., theme = )`), a plot now keeps its
   plot region when the window is resized, so later additions
   (`tinyplot_add()`, `points()`, etc.) still line up with it. Previously the

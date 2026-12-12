@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-501d564ee97216260266f4aef04c0cf3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-378e4cabf086d9b8d019629fac1e0394.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -344,6 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>file</code> no longer carries the current device’s window arrangement (e.g. <code>par(mfrow = ...)</code>) over to the new file device, which wrote the plot into a fraction of the canvas. The <code>file</code> docs now explain how to save several plots or layers to one file instead. (<a href="https://github.com/grantmcdermott/tinyplot/issues/426">#426</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 <li>Under an ephemeral theme (<code>tinyplot(..., theme = )</code>), a plot now keeps its plot region when the window is resized, so later additions (<code>tinyplot_add()</code>, <code>points()</code>, etc.) still line up with it. Previously the resized plot ended in the region of the original window size. Also, <code>restore.par = TRUE</code> now restores the plot region under an ephemeral theme, instead of leaving the themed plot’s region in place. (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 <li>Partial axis limits are now correctly applied when the axes are flipped. (<a href="https://github.com/grantmcdermott/tinyplot/issues/762">#762</a> <a href="https://github.com/M-Colley"><span class="citation" data-cites="M-Colley">@M-Colley</span></a>)</li>
+<li>Grid lines on categorical axes now use the category positions within each panel. (<a href="https://github.com/grantmcdermott/tinyplot/issues/763">#763</a> <a href="https://github.com/M-Colley"><span class="citation" data-cites="M-Colley">@M-Colley</span></a>)</li>
 </ul>
 </section>
 <section id="documentation" class="level3">

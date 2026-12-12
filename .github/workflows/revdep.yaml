@@ -101,7 +101,9 @@ jobs:
             package, which = c("Depends", "Imports", "LinkingTo", "Suggests")
           )[[1]]
           deps <- setdiff(deps, rownames(installed.packages(priority = "base")))
-          install.packages(unique(c(package, deps)))
+          # Vignette builders that packages often leave out of Suggests (e.g.
+          # zoo), without which R CMD check can't re-build their vignettes
+          install.packages(unique(c(package, deps, "knitr", "rmarkdown")))
           remotes::install_cran("rcmdcheck")
         shell: Rscript {0}
 
@@ -169,6 +171,12 @@ jobs:
           if (stuck(old) || stuck(new)) {
             cat(c(old$errors, new$errors), sep = "\n")
             stop("Check stopped at the package dependency step; nothing was tested.")
+          }
+          # An error already present before our change also passes Compare,
+          # but whatever it stopped (examples, tests, vignettes) went untested
+          for (e in old$errors) {
+            cat(sprintf("::warning title=%s: pre-existing check error::%s\n",
+              package, sub("\n.*", "", e)))
           }
           compare <- rcmdcheck::compare_checks(old, new)
           compare

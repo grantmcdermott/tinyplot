@@ -822,7 +822,7 @@ draw_facet_window = function(
         if (draw_x) {
           if (!is.null(xaxb)) {
             xg = xaxb
-          } else if (length(.glabs_h)) {
+          } else if (is.numeric(.glabs_h)) {
             xg = .glabs_h
           } else {
             xg = if (!inherits(x, c("POSIXt", "Date"))) axTicks(side = 1) else axTicksDateTime(side = 1, x = x)
@@ -838,7 +838,7 @@ draw_facet_window = function(
         if (draw_y) {
           if (!is.null(yaxb)) {
             yg = yaxb
-          } else if (length(.glabs_v)) {
+          } else if (is.numeric(.glabs_v)) {
             yg = .glabs_v
           } else {
             yg = if (!inherits(y, c("POSIXt", "Date"))) axTicks(side = 2) else axTicksDateTime(side = 2, x = x)

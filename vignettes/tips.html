@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-378e4cabf086d9b8d019629fac1e0394.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-501d564ee97216260266f4aef04c0cf3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -228,6 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#legend-transparency" id="toc-legend-transparency" class="nav-link" data-scroll-target="#legend-transparency">Legend transparency</a></li>
   <li><a href="#multicolumn-legends" id="toc-multicolumn-legends" class="nav-link" data-scroll-target="#multicolumn-legends">Multicolumn legends</a></li>
+  <li><a href="#aligning-outer-legends" id="toc-aligning-outer-legends" class="nav-link" data-scroll-target="#aligning-outer-legends">Aligning outer legends</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -411,6 +412,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>(Admittedly, the end result is a bit compressed here because of the default aspect ratio that we use for figures on our website. But for regular interactive plots, or plots saved to disk, the aesthetic effect should be quite pleasing.)</p>
+</section>
+<section id="aligning-outer-legends" class="level3">
+<h3 class="anchored" data-anchor-id="aligning-outer-legends">Aligning outer legends</h3>
+<p>Outer legends are centred along their margin by default. Use <code>align</code> to move them to one side instead: <code>"left"</code> or <code>"right"</code> for <code>"bottom!"</code> and <code>"top!"</code> legends, and <code>"top"</code> or <code>"bottom"</code> for <code>"right!"</code> and <code>"left!"</code> legends. For example, to line up a bottom legend with the left edge of the facet panels:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(Sepal.Length <span class="sc">~</span> Petal.Length <span class="sc">|</span> Species, <span class="at">data =</span> iris, <span class="at">facet =</span> <span class="sc">~</span>Species,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend =</span> <span class="fu">list</span>(<span class="st">"bottom!"</span>, <span class="at">align =</span> <span class="st">"left"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tips_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>To make this the default for all plots (or for a theme), set the numeric <code>adj.legend</code> parameter via <code>tpar()</code> or <code>tinytheme()</code>. Here <code>0</code> means the start of the margin (the left edge, or the top for side legends), <code>0.5</code> the centre, and <code>1</code> the end. Plots with more than one legend, like this bubble plot, are aligned as a block:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinytheme</span>(<span class="st">"web"</span>, <span class="at">adj.legend =</span> <span class="dv">0</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(Sepal.Length <span class="sc">~</span> Petal.Length <span class="sc">|</span> Species, <span class="at">data =</span> iris,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cex =</span> iris<span class="sc">$</span>Petal.Width, <span class="at">legend =</span> <span class="st">"bottom!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tips_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinytheme</span>() <span class="co"># reset</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 
 
 </section>

@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-378e4cabf086d9b8d019629fac1e0394.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-501d564ee97216260266f4aef04c0cf3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -651,6 +651,9 @@ Logical. If <code>TRUE</code>, base graphical parameters persist across plots vi
 <ul>
 <li>
 <p><code>adj.cap</code>: Numeric value between 0 and 1 controlling the alignment of the plot caption. Defaults to <code>0.5</code> (centered) for the default theme, and <code>1</code> (right-aligned) for all other themes.</p>
+</li>
+<li>
+<p><code>adj.legend</code>: Numeric value between 0 and 1 controlling where an outer legend (e.g.&nbsp;<code>“right!”</code> or <code>“bottom!”</code>) sits along its margin: <code>0</code> at the start (the plot’s left edge for <code>“bottom!”</code>/<code>“top!”</code>, its top for <code>“right!”</code>/<code>“left!”</code>), <code>0.5</code> centred, <code>1</code> at the end. Also justifies the title of a <code>“bottom!”</code>/<code>“top!”</code> legend to match. Defaults to <code>NULL</code> (centred). Overridden by a keyword <code>align</code> in the legend arguments, e.g.&nbsp;<code>legend = list(“bottom!”, align = “left”)</code>; see tinyplot.</p>
 </li>
 <li>
 <p><code>adj.xlab</code>: Numeric value between 0 and 1 controlling the alignment of the x-axis label.</p>

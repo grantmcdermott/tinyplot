@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-378e4cabf086d9b8d019629fac1e0394.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-501d564ee97216260266f4aef04c0cf3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1046,7 +1046,7 @@ a data.frame (or list) from which the variables in formula should be taken. A ma
 <p>Logical value, where TRUE corresponds to the default case above (same effect as specifying NULL) and FALSE turns the legend off (same effect as specifying "none").</p>
 </li>
 <li>
-<p>A list or, equivalently, a dedicated <code>legend()</code> function with supported legend arguments, e.g.&nbsp;"bty", "horiz", and so forth. To suppress the legend title, set <code>title = NULL</code> or <code>title = FALSE</code>, e.g. <code>legend = list(title = FALSE)</code>.</p>
+<p>A list or, equivalently, a dedicated <code>legend()</code> function with supported legend arguments, e.g.&nbsp;"bty", "horiz", and so forth. To suppress the legend title, set <code>title = NULL</code> or <code>title = FALSE</code>, e.g. <code>legend = list(title = FALSE)</code>. For the outer positions <code>“bottom!”</code> and <code>“top!”</code>, the tinyplot-specific <code>align</code> argument places the whole legend along the plot (or facet panels): <code>“left”</code>, <code>“center”</code> (default) or <code>“right”</code>, e.g.&nbsp;<code>legend = list(“bottom!”, align = “left”)</code>, which also left-justifies the legend title (override with <code>title.adj</code>). Likewise for <code>“right!”</code> and <code>“left!”</code>, with <code>“top”</code>, <code>“center”</code> or <code>“bottom”</code>. A theme (or <code>tpar()</code>) can set the default via the numeric <code>adj.legend</code> parameter (<code>0</code> = left/top, <code>0.5</code> = centre, <code>1</code> = right/bottom). When a plot has more than one legend (e.g., a <code>by</code> grouping plus bubble sizes), they share the outer margin and <code>align</code> places them as a block.</p>
 </li>
 </ul>
 </td>

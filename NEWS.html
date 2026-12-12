@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-378e4cabf086d9b8d019629fac1e0394.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-501d564ee97216260266f4aef04c0cf3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -223,6 +223,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#development-version" id="toc-development-version" class="nav-link" data-scroll-target="#development-version">Development version</a>
   <ul class="collapse">
+  <li><a href="#new-features" id="toc-new-features" class="nav-link" data-scroll-target="#new-features">New features</a></li>
   <li><a href="#bug-fixes" id="toc-bug-fixes" class="nav-link" data-scroll-target="#bug-fixes">Bug fixes</a></li>
   <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">Documentation</a></li>
   <li><a href="#internals" id="toc-internals" class="nav-link" data-scroll-target="#internals">Internals</a></li>
@@ -235,20 +236,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#v0.8.0" id="toc-v0.8.0" class="nav-link" data-scroll-target="#v0.8.0">v0.8.0</a>
   <ul class="collapse">
   <li><a href="#breaking-changes" id="toc-breaking-changes" class="nav-link" data-scroll-target="#breaking-changes">Breaking changes</a></li>
-  <li><a href="#new-features" id="toc-new-features" class="nav-link" data-scroll-target="#new-features">New features</a></li>
+  <li><a href="#new-features-1" id="toc-new-features-1" class="nav-link" data-scroll-target="#new-features-1">New features</a></li>
   <li><a href="#bug-fixes-2" id="toc-bug-fixes-2" class="nav-link" data-scroll-target="#bug-fixes-2">Bug fixes</a></li>
   <li><a href="#internals-2" id="toc-internals-2" class="nav-link" data-scroll-target="#internals-2">Internals</a></li>
   </ul></li>
   <li><a href="#v0.7.0" id="toc-v0.7.0" class="nav-link" data-scroll-target="#v0.7.0">v0.7.0</a>
   <ul class="collapse">
   <li><a href="#aesthetic-changes" id="toc-aesthetic-changes" class="nav-link" data-scroll-target="#aesthetic-changes">Aesthetic changes</a></li>
-  <li><a href="#new-features-1" id="toc-new-features-1" class="nav-link" data-scroll-target="#new-features-1">New features</a></li>
+  <li><a href="#new-features-2" id="toc-new-features-2" class="nav-link" data-scroll-target="#new-features-2">New features</a></li>
   <li><a href="#bug-fixes-3" id="toc-bug-fixes-3" class="nav-link" data-scroll-target="#bug-fixes-3">Bug fixes</a></li>
   </ul></li>
   <li><a href="#v0.6.1" id="toc-v0.6.1" class="nav-link" data-scroll-target="#v0.6.1">v0.6.1</a>
   <ul class="collapse">
   <li><a href="#aesthetic-changes-1" id="toc-aesthetic-changes-1" class="nav-link" data-scroll-target="#aesthetic-changes-1">Aesthetic changes</a></li>
-  <li><a href="#new-features-2" id="toc-new-features-2" class="nav-link" data-scroll-target="#new-features-2">New features</a></li>
+  <li><a href="#new-features-3" id="toc-new-features-3" class="nav-link" data-scroll-target="#new-features-3">New features</a></li>
   <li><a href="#bug-fixes-4" id="toc-bug-fixes-4" class="nav-link" data-scroll-target="#bug-fixes-4">Bug fixes</a></li>
   <li><a href="#documentation-1" id="toc-documentation-1" class="nav-link" data-scroll-target="#documentation-1">Documentation</a></li>
   <li><a href="#internals-3" id="toc-internals-3" class="nav-link" data-scroll-target="#internals-3">Internals</a></li>
@@ -256,20 +257,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#v0.6.0" id="toc-v0.6.0" class="nav-link" data-scroll-target="#v0.6.0">v0.6.0</a>
   <ul class="collapse">
   <li><a href="#breaking-changes-1" id="toc-breaking-changes-1" class="nav-link" data-scroll-target="#breaking-changes-1">Breaking changes</a></li>
-  <li><a href="#new-features-3" id="toc-new-features-3" class="nav-link" data-scroll-target="#new-features-3">New features</a></li>
+  <li><a href="#new-features-4" id="toc-new-features-4" class="nav-link" data-scroll-target="#new-features-4">New features</a></li>
   <li><a href="#bug-fixes-5" id="toc-bug-fixes-5" class="nav-link" data-scroll-target="#bug-fixes-5">Bug fixes</a></li>
   <li><a href="#documentation-2" id="toc-documentation-2" class="nav-link" data-scroll-target="#documentation-2">Documentation</a></li>
   </ul></li>
   <li><a href="#v0.5.0" id="toc-v0.5.0" class="nav-link" data-scroll-target="#v0.5.0">v0.5.0</a>
   <ul class="collapse">
-  <li><a href="#new-features-4" id="toc-new-features-4" class="nav-link" data-scroll-target="#new-features-4">New features</a></li>
+  <li><a href="#new-features-5" id="toc-new-features-5" class="nav-link" data-scroll-target="#new-features-5">New features</a></li>
   <li><a href="#bug-fixes-6" id="toc-bug-fixes-6" class="nav-link" data-scroll-target="#bug-fixes-6">Bug fixes</a></li>
   <li><a href="#documentation-3" id="toc-documentation-3" class="nav-link" data-scroll-target="#documentation-3">Documentation</a></li>
   <li><a href="#internals-4" id="toc-internals-4" class="nav-link" data-scroll-target="#internals-4">Internals</a></li>
   </ul></li>
   <li><a href="#v0.4.2" id="toc-v0.4.2" class="nav-link" data-scroll-target="#v0.4.2">v0.4.2</a>
   <ul class="collapse">
-  <li><a href="#new-features-5" id="toc-new-features-5" class="nav-link" data-scroll-target="#new-features-5">New features</a></li>
+  <li><a href="#new-features-6" id="toc-new-features-6" class="nav-link" data-scroll-target="#new-features-6">New features</a></li>
   <li><a href="#bug-fixes-7" id="toc-bug-fixes-7" class="nav-link" data-scroll-target="#bug-fixes-7">Bug fixes</a></li>
   </ul></li>
   <li><a href="#v0.4.1" id="toc-v0.4.1" class="nav-link" data-scroll-target="#v0.4.1">v0.4.1</a>
@@ -279,14 +280,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#v0.4.0" id="toc-v0.4.0" class="nav-link" data-scroll-target="#v0.4.0">v0.4.0</a>
   <ul class="collapse">
-  <li><a href="#new-features-6" id="toc-new-features-6" class="nav-link" data-scroll-target="#new-features-6">New features:</a></li>
+  <li><a href="#new-features-7" id="toc-new-features-7" class="nav-link" data-scroll-target="#new-features-7">New features:</a></li>
   <li><a href="#bug-fixes-9" id="toc-bug-fixes-9" class="nav-link" data-scroll-target="#bug-fixes-9">Bug fixes:</a></li>
   <li><a href="#website" id="toc-website" class="nav-link" data-scroll-target="#website">Website:</a></li>
   <li><a href="#internals-5" id="toc-internals-5" class="nav-link" data-scroll-target="#internals-5">Internals:</a></li>
   </ul></li>
   <li><a href="#v0.3.0" id="toc-v0.3.0" class="nav-link" data-scroll-target="#v0.3.0">v0.3.0</a>
   <ul class="collapse">
-  <li><a href="#new-features-7" id="toc-new-features-7" class="nav-link" data-scroll-target="#new-features-7">New features</a></li>
+  <li><a href="#new-features-8" id="toc-new-features-8" class="nav-link" data-scroll-target="#new-features-8">New features</a></li>
   <li><a href="#breaking-changes-2" id="toc-breaking-changes-2" class="nav-link" data-scroll-target="#breaking-changes-2">Breaking changes</a></li>
   <li><a href="#bug-fixes-10" id="toc-bug-fixes-10" class="nav-link" data-scroll-target="#bug-fixes-10">Bug fixes</a></li>
   <li><a href="#misc-1" id="toc-misc-1" class="nav-link" data-scroll-target="#misc-1">Misc</a></li>
@@ -314,17 +315,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><em>If you are viewing this file on CRAN, please check the <a href="https://grantmcdermott.com/tinyplot/NEWS.html">latest NEWS</a> on our website where the formatting is also better.</em></p>
 <section id="development-version" class="level2">
 <h2 class="anchored" data-anchor-id="development-version">Development version</h2>
+<section id="new-features" class="level3">
+<h3 class="anchored" data-anchor-id="new-features">New features</h3>
+<ul>
+<li><p><code>tinyplot</code> now works inside custom multi-plot and window arrangements, e.g. <code>layout()</code>, <code>par(mfrow = ...)</code> or <code>split.screen()</code> grids. This includes faceted and themed (sub)plots. (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/764">#764</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>), <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(disp <span class="sc">~</span> mpg, <span class="at">data =</span> mtcars)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(disp <span class="sc">~</span> gear, <span class="at">data =</span> mtcars, <span class="at">type =</span> <span class="st">"box"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(hp <span class="sc">~</span> disp, <span class="at">data =</span> mtcars, <span class="at">type  =</span> <span class="st">"loess"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(mpg <span class="sc">~</span> wt <span class="sc">|</span> disp, <span class="at">data =</span> mtcars, <span class="at">facet =</span> <span class="sc">~</span>vs)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span>(<span class="dv">1</span>) <span class="co"># reset</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Outer legends can be aligned within their margin via the new <code>align</code> legend argument. For example, <code>legend = list("bottom!", align = "left")</code> lines a bottom legend up with the left edge of the plot (or of the facet panels), and justifies its title to match. Themes can set a default via the new <code>adj.legend</code> parameter, e.g.&nbsp;<code>tinytheme("web", adj.legend = 0)</code>. (<a href="https://github.com/grantmcdermott/tinyplot/issues/663">#663</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/765">#765</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
+<li><p>Dual legends (e.g., a <code>by</code> grouping plus bubble sizes) now work with <code>"bottom!"</code> and <code>"top!"</code>, where they sit side by side, or one row each if they don’t fit. Previously, these positions fell back to <code>"right!"</code> with a warning. On the side, the pair is now centred as a block, rather than meeting at the plot’s midpoint, and left-justified legends share a left edge under <code>"left!"</code> too. Corner keywords such as <code>"bottomright!"</code> stack the pair in that corner. (<a href="https://github.com/grantmcdermott/tinyplot/issues/472">#472</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/765">#765</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
+</ul>
+</section>
 <section id="bug-fixes" class="level3">
 <h3 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h3>
 <ul>
-<li>Plots now respect the user’s window arrangement, so they work inside <code>layout()</code>, <code>par(mfrow = ...)</code> and <code>split.screen()</code> grids, with outer legends and facets alike. (<a href="https://github.com/grantmcdermott/tinyplot/issues/329">#329</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/764">#764</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)
-<ul>
-<li>Outer legends (<code>"right!"</code>, <code>"bottom!"</code>, etc.) used to send each plot to the last cell of the arrangement, because their space was reserved in the outer margins (<code>par("oma")</code>), and setting those makes base R eject any multi-figure arrangement. The legend’s space now lives in the plot’s own inner margins instead.</li>
-<li>Faceted plots used to build their panels with <code>par(mfrow = ...)</code>, which sent them to a page of their own and replaced the user’s <code>layout()</code> or <code>mfrow</code> grid on exit. The panels are now laid out inside the current figure region. Inside a user’s <code>mfrow</code> grid, the facets’ smaller text compounds with the grid’s own, and facets no longer discard a user’s <code>par(cex = ...)</code> or <code>par(mex = ...)</code>. Geometry is otherwise unchanged, with one exception: drawing with <code>xpd = TRUE</code> (e.g. <code>type_text(xpd = TRUE)</code>) is now clipped to the whole faceted plot rather than to each panel’s own cell, so it can extend into neighbouring panels.</li>
-<li><code>restore.par = TRUE</code> no longer resets a user’s <code>layout()</code>, and a plot’s legend margins no longer leak into the next plot.</li>
-<li>Printing a recorded faceted plot (<code>record = TRUE</code>) no longer leaves the facets’ grid on the device, which put the next plot into the first panel’s slot.</li>
-</ul></li>
-<li>Related outer legend fixes that fall out of the above (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>):
+<li><code>restore.par = TRUE</code> no longer resets a user’s <code>layout()</code>, and a plot’s legend margins no longer leak into the next plot. (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
+<li>Printing a recorded faceted plot (<code>record = TRUE</code>) no longer leaves the facets’ grid on the device, which put the next plot into the first panel’s slot. (<a href="https://github.com/grantmcdermott/tinyplot/issues/764">#764</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
+<li>Outer legend fixes that fall out of the new window arrangement logic (see “New features” above; <a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>):
 <ul>
 <li>Long titles are no longer clipped at the edge of a <code>"right!"</code> legend’s space.</li>
 <li>The gap between the plot and an outer legend is now exactly <code>lmar[1]</code> under themes like <code>"basic"</code>, instead of 0.1 lines wider.</li>
@@ -345,11 +355,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="internals" class="level3">
 <h3 class="anchored" data-anchor-id="internals">Internals</h3>
 <ul>
-<li>We have overhauled <code>tinyplot</code>’s window arrangement logic. This enables better integration with custom <code>layout()</code> and <code>par(mfrow = ...)</code> arrangements. (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/764">#764</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)
+<li>We have overhauled <code>tinyplot</code>’s window arrangement logic. This enables better integration with custom <code>layout()</code> and <code>par(mfrow = ...)</code> arrangements. (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/764">#764</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/765">#765</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)
 <ul>
 <li>Outer legends reserve their space in the inner margins (<code>par("mar")</code>) instead of the outer margins (<code>par("oma")</code>), which belong to the arrangement.</li>
 <li>Margins adjusted for a plot (e.g., to fit a legend) are handed back when the next plot starts, replacing the old heuristics that guessed which margins to reset.</li>
 <li>Facet panels are laid out with <code>par(plt = ...)</code> inside the current figure region, instead of with <code>par(mfrow = ...)</code> and <code>par(oma = ...)</code>.</li>
+<li>All of a plot’s legends are measured, given one shared band of margin space, and placed in a single pass. This lifts the old two-legend limit of the internal multi-legend code, ahead of any user-facing way to ask for more legends. (<a href="https://github.com/grantmcdermott/tinyplot/issues/472">#472</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/765">#765</a>)</li>
 <li>The rules, and the base R behaviour behind them, are documented for contributors in <code>context/window-layout.md</code> (new) and <code>context/dynmar.md</code>.</li>
 </ul></li>
 </ul>
@@ -380,8 +391,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>type_lines()</code> and its shortcut equivalents like <code>"l"</code> and <code>"b"</code> now order categorical <code>x</code> data by (coerced) factor levels, rather than simple order of appearance. This resolves a longstanding tension between line types and other types like <code>type_points()</code>, which have always ordered the <code>x</code> axis by implied factor levels. It also improves layering consistency via <code>plt_add()</code> and co. so that plots are identical, regardless of whether lines are layered on top of points, or vice versa. Note that you can still select into the old behaviour by passing the (new) <code>xord = "asis"</code> argument as an explicit override; see “Other new features” below. (<a href="https://github.com/grantmcdermott/tinyplot/issues/683">#683</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 </ul>
 </section>
-<section id="new-features" class="level3">
-<h3 class="anchored" data-anchor-id="new-features">New features</h3>
+<section id="new-features-1" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-1">New features</h3>
 <section id="new-plot-types" class="level4">
 <h4 class="anchored" data-anchor-id="new-plot-types">New plot types</h4>
 <ul>
@@ -611,8 +622,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </section>
 </section>
-<section id="new-features-1" class="level3">
-<h3 class="anchored" data-anchor-id="new-features-1">New features</h3>
+<section id="new-features-2" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-2">New features</h3>
 <section id="new-plot-types-1" class="level4">
 <h4 class="anchored" data-anchor-id="new-plot-types-1">New plot types</h4>
 <ul>
@@ -624,13 +635,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h4 class="anchored" data-anchor-id="new-tinyplot.-methods-1">New <code>tinyplot.*</code> methods</h4>
 <ul>
 <li><p><code>tinyplot.data.frame()</code>: Supports direct plotting of data frames, alongside the new top-level function <code>tinypairs()</code>. Can be called with or without a formula. One benefit of the former is that it facilitates piping, e.g.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>iris <span class="sc">|&gt;</span> <span class="fu">plt</span>(Sepal.Length <span class="sc">~</span> Petal.Width <span class="sc">|</span> Species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>iris <span class="sc">|&gt;</span> <span class="fu">plt</span>(Sepal.Length <span class="sc">~</span> Petal.Width <span class="sc">|</span> Species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If no formula is provided, then the behaviour depends on the number of variables (columns) in the data frame. For example, a dataset with 3 or more variables will yield a <code>pairs()</code>-style grid of all variable combinations. Thanks to <a href="https://github.com/mthulin"><span class="citation" data-cites="mthulin">@mthulin</span></a> for the suggestion and original implementation idea. (<a href="https://github.com/grantmcdermott/tinyplot/issues/613">#613</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/640">#640</a> <a href="https://github.com/zeileis"><span class="citation" data-cites="zeileis">@zeileis</span></a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
 <li><p><code>tinyplot.matrix()</code>: for <code>matrix</code> objects, e.g.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(VADeaths, <span class="at">type =</span> <span class="st">"b"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(VADeaths, <span class="at">type =</span> <span class="st">"b"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The output largely mimics the base <code>matplot</code>/<code>matlines</code> equivalents, but with additional <strong>tinyplot</strong> functionality related to automatic legends, options for faceting, etc. (<a href="https://github.com/grantmcdermott/tinyplot/issues/649">#649</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
 <li><p><code>tinyplot.ts()</code>: for <code>ts</code> time series, e.g.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(EuStockMarkets)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(EuStockMarkets)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Produces a line plot by default, although users can override by passing an explicit <code>type</code> argument. Similarly, multivariate series are faceted by default, but users can also override to obtain, say, a single frame with direct labels. (<a href="https://github.com/grantmcdermott/tinyplot/issues/558">#558</a> <a href="https://github.com/zeileis"><span class="citation" data-cites="zeileis">@zeileis</span></a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
 </ul>
 </section>
@@ -641,12 +652,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><p><code>cap = &lt;string&gt;</code> for adding a caption to your plots. Captions are drawn at the bottom of the plot and are best paired with dynamic themes (since separation from <code>sub</code> is guaranteed). Appearance is customizable via <code>tpar()</code> parameters: <code>adj.cap</code>, <code>cex.cap</code>, <code>col.cap</code>, <code>font.cap</code>, and <code>line.cap</code>. (<a href="https://github.com/grantmcdermott/tinyplot/issues/592">#592</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
 <li><p><code>weights = &lt;varname&gt;</code> for adding weights to statistical transformations. Supported types are models (<code>type_lm()</code>, <code>type_glm()</code>, <code>type_loess()</code>) and distributions (<code>type_density()</code>, <code>type_histogram()</code>, <code>type_spineplot()</code>). A warning is emitted if <code>weights</code> is passed to an unsupported type and the argument is also ignored. The top-level <code>weights</code> argument supports non-standard evaluation (NSE) in the formula method, so that bare column names can be passed for convenience. Users can also pass a weights argument directly at the type-specific function level, but this must be a vector of correct length (no NSE). For example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(y <span class="sc">~</span> x, <span class="at">data =</span> dat, <span class="at">type =</span> <span class="st">"lm"</span>, <span class="at">weights =</span> w)        <span class="co"># top-level, NSE</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(y <span class="sc">~</span> x, <span class="at">data =</span> dat, <span class="at">type =</span> <span class="fu">type_lm</span>(<span class="at">weights =</span> dat<span class="sc">$</span>w)) <span class="co"># type-level, vector</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(y <span class="sc">~</span> x, <span class="at">data =</span> dat, <span class="at">type =</span> <span class="st">"lm"</span>, <span class="at">weights =</span> w)        <span class="co"># top-level, NSE</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(y <span class="sc">~</span> x, <span class="at">data =</span> dat, <span class="at">type =</span> <span class="fu">type_lm</span>(<span class="at">weights =</span> dat<span class="sc">$</span>w)) <span class="co"># type-level, vector</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In addition to NSE convenience, the top-level variant is preferred since it is correctly matched to the model frame construction with the formula method (e.g., so missing values are handled automatically). Thanks to <a href="https://github.com/eleuven"><span class="citation" data-cites="eleuven">@eleuven</span></a> for the original suggestion, as well as various discussion participants for helping to frame the scope. (<a href="https://github.com/grantmcdermott/tinyplot/issues/639">#639</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
 <li><p><code>labels = &lt;varname&gt;</code> for passing labels to <code>type = "text"</code>. Like the new <code>weights</code> argument (above), the main benefit is the convenience of NSE, as well as the automatic handling of missing values and subsets as part of the model frame construction. For example, compare:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(y <span class="sc">~</span> x, <span class="at">data =</span> dat, <span class="at">type =</span> <span class="st">"text"</span>, <span class="at">labels =</span> labs, <span class="at">subset =</span> x <span class="sc">&lt;</span> <span class="dv">10</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(y <span class="sc">~</span> x, <span class="at">data =</span> <span class="fu">subset</span>(dat, x <span class="sc">&lt;</span> <span class="dv">10</span>), <span class="at">type =</span> <span class="fu">type_text</span>(<span class="at">labels =</span> <span class="fu">subset</span>(dat, x <span class="sc">&lt;</span> <span class="dv">10</span>)<span class="sc">$</span>labs))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(y <span class="sc">~</span> x, <span class="at">data =</span> dat, <span class="at">type =</span> <span class="st">"text"</span>, <span class="at">labels =</span> labs, <span class="at">subset =</span> x <span class="sc">&lt;</span> <span class="dv">10</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(y <span class="sc">~</span> x, <span class="at">data =</span> <span class="fu">subset</span>(dat, x <span class="sc">&lt;</span> <span class="dv">10</span>), <span class="at">type =</span> <span class="fu">type_text</span>(<span class="at">labels =</span> <span class="fu">subset</span>(dat, x <span class="sc">&lt;</span> <span class="dv">10</span>)<span class="sc">$</span>labs))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <code>labels</code> arg is silently ignored for non-text types. (<a href="https://github.com/grantmcdermott/tinyplot/issues/639">#639</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
 <li><p>The <code>grid</code> argument (and <code>tpar("grid")</code>) now accepts character strings to control axis-specific grids at different resolutions. Uppercase letters (<code>"X"</code>, <code>"Y"</code>, <code>"XY"</code>) draw grid lines at the standard tick positions, while lowercase letters (<code>"x"</code>, <code>"y"</code>, <code>"xy"</code>) draw a finer grid with additional lines at the midpoints between ticks. Thanks to <a href="https://github.com/zeileis"><span class="citation" data-cites="zeileis">@zeileis</span></a> for the suggestion. (<a href="https://github.com/grantmcdermott/tinyplot/issues/578">#578</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
 <li><p>Facet formulas now support <code>1</code> as a convenience syntax for single row or column arrangements. (<a href="https://github.com/grantmcdermott/tinyplot/issues/562">#562</a> <a href="https://github.com/zeileis"><span class="citation" data-cites="zeileis">@zeileis</span></a>)</p>
@@ -705,8 +716,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>The legend plot characters for the <code>"pointrange"</code> and <code>"errorbar"</code> types now include a line, to better resemble the actual plot elements (<a href="https://github.com/grantmcdermott/tinyplot/issues/533">#533</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 </ul>
 </section>
-<section id="new-features-2" class="level3">
-<h3 class="anchored" data-anchor-id="new-features-2">New features</h3>
+<section id="new-features-3" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-3">New features</h3>
 <ul>
 <li>Support for univariate formulas, e.g., <code>y ~ 1</code>, <code>~ x</code>, and <code>~ 0</code>. These are translated to <code>x = NULL</code> or <code>y = NULL</code> in the default method call, with automatic type inference: <code>y ~ 1</code> (numeric) produces a histogram, <code>y ~ 1</code> (factor) produces a barplot, <code>~ x</code> (factor) produces a barplot, and <code>~ x</code> (numeric) produces a scatterplot against the index. The <code>~ 0</code> form is useful for types that don’t require x/y, such as <code>segments</code> and <code>rect</code>. Thanks to <a href="https://github.com/katrinabrock"><span class="citation" data-cites="katrinabrock">@katrinabrock</span></a> for the suggestion. (<a href="https://github.com/grantmcdermott/tinyplot/issues/534">#534</a> <a href="https://github.com/zeileis"><span class="citation" data-cites="zeileis">@zeileis</span></a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 </ul>
@@ -757,8 +768,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>The ancillary <code>fixed.pos</code> argument for dodged plots has been renamed to <code>fixed.dodge</code> to avoid ambiguity, especially when passed down from a top-level <code>tinyplot(...)</code> call. (<a href="https://github.com/grantmcdermott/tinyplot/issues/528">#528</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 </ul>
 </section>
-<section id="new-features-3" class="level3">
-<h3 class="anchored" data-anchor-id="new-features-3">New features</h3>
+<section id="new-features-4" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-4">New features</h3>
 <ul>
 <li><code>type_text()</code> gains a <code>family</code> argument for controlling the font family, separate to the main plot text elements. (<a href="https://github.com/grantmcdermott/tinyplot/issues/494">#494</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 <li>Expanded <code>dodge</code> argument capabilities and consistency for dealing with overlapping groups:
@@ -793,8 +804,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="v0.5.0" class="level2">
 <h2 class="anchored" data-anchor-id="v0.5.0">v0.5.0</h2>
-<section id="new-features-4" class="level3">
-<h3 class="anchored" data-anchor-id="new-features-4">New features</h3>
+<section id="new-features-5" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-5">New features</h3>
 <ul>
 <li>Added support for “bubble” scatter plots, allowing for point size scaling via an appropriate <code>cex</code> argument (e.g., a continuous variable from your dataset). Simultaneously enables dual-legend support for combined size + color mappings. The updated <code>?type_points</code> documentation contains several examples. (<a href="https://github.com/grantmcdermott/tinyplot/issues/433">#433</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 <li>Improved horizontal legend spacing, as well as multicolumn legend support. A new example in the “Tips &amp; tricks” vignette demonstrates the latter. (<a href="https://github.com/grantmcdermott/tinyplot/issues/446">#446</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
@@ -837,8 +848,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="v0.4.2" class="level2">
 <h2 class="anchored" data-anchor-id="v0.4.2">v0.4.2</h2>
-<section id="new-features-5" class="level3">
-<h3 class="anchored" data-anchor-id="new-features-5">New features</h3>
+<section id="new-features-6" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-6">New features</h3>
 <ul>
 <li><code>type_text()</code> gains <code>xpd</code> and <code>srt</code> arguments for controlling text clipping and rotation, respectively. (<a href="https://github.com/grantmcdermott/tinyplot/issues/428">#428</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 <li>Add <code>xlevels</code> (in addition to <code>ylevels</code>) in <code>type_spineplot()</code> for spine plots with categorical <code>x</code> variable. (<a href="https://github.com/grantmcdermott/tinyplot/issues/431">#431</a> <a href="https://github.com/zeileis"><span class="citation" data-cites="zeileis">@zeileis</span></a>)</li>
@@ -872,8 +883,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="v0.4.0" class="level2">
 <h2 class="anchored" data-anchor-id="v0.4.0">v0.4.0</h2>
-<section id="new-features-6" class="level3">
-<h3 class="anchored" data-anchor-id="new-features-6">New features:</h3>
+<section id="new-features-7" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-7">New features:</h3>
 <section id="new-plot-types-2" class="level4">
 <h4 class="anchored" data-anchor-id="new-plot-types-2">New plot types</h4>
 <ul>
@@ -891,11 +902,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>xaxb</code>/<code>yaxb</code> control the manual break points of the axis tick marks. (<a href="https://github.com/grantmcdermott/tinyplot/issues/400">#400</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</li>
 <li><code>xaxl</code>/<code>yaxl</code> apply a formatting function to change the appearance of the axis tick labels. (<a href="https://github.com/grantmcdermott/tinyplot/issues/363">#363</a>, <a href="https://github.com/grantmcdermott/tinyplot/issues/391">#391</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>) These <code>x/yaxb</code> and <code>x/yaxl</code> arguments can be used in complementary fashion; see the new (lower-level) <code>tinylabel</code> function documentation. For example:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>((<span class="dv">0</span><span class="sc">:</span><span class="dv">10</span>)<span class="sc">/</span><span class="dv">10</span>, <span class="at">yaxb =</span> <span class="fu">c</span>(.<span class="dv">17</span>, .<span class="dv">33</span>, .<span class="dv">5</span>, .<span class="dv">67</span>, .<span class="dv">83</span>), <span class="at">yaxl =</span> <span class="st">"%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>((<span class="dv">0</span><span class="sc">:</span><span class="dv">10</span>)<span class="sc">/</span><span class="dv">10</span>, <span class="at">yaxb =</span> <span class="fu">c</span>(.<span class="dv">17</span>, .<span class="dv">33</span>, .<span class="dv">5</span>, .<span class="dv">67</span>, .<span class="dv">83</span>), <span class="at">yaxl =</span> <span class="st">"%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>The <code>x/ymin</code> and <code>x/ymax</code> arguments can now be specified directly via the <code>tinyplot.formula()</code> method thanks to better NSE processing. For example, instead of having to write</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(dat, <span class="fu">tinyplot</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">by =</span> by <span class="at">ymin =</span> lwr, <span class="at">ymax =</span> upr))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(dat, <span class="fu">tinyplot</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">by =</span> by <span class="at">ymin =</span> lwr, <span class="at">ymax =</span> upr))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>users can now do</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(y <span class="sc">~</span> x <span class="sc">|</span> by, dat, <span class="at">ymin =</span> lwr, <span class="at">ymax =</span> upr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(y <span class="sc">~</span> x <span class="sc">|</span> by, dat, <span class="at">ymin =</span> lwr, <span class="at">ymax =</span> upr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Underneath the hood, this works by processing these NSE arguments as part of formula <code>model.frame()</code> and reference against the provided dataset. We plan to extend the same logic to other top-level formula arguments such as <code>weights</code> and <code>subset</code> in a future version of tinyplot.</p></li>
 </ul>
 </section>
@@ -938,8 +949,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="v0.3.0" class="level2">
 <h2 class="anchored" data-anchor-id="v0.3.0">v0.3.0</h2>
-<section id="new-features-7" class="level3">
-<h3 class="anchored" data-anchor-id="new-features-7">New features</h3>
+<section id="new-features-8" class="level3">
+<h3 class="anchored" data-anchor-id="new-features-8">New features</h3>
 <p><strong>tinyplot</strong> v0.3.0 is a big release with many new features, both internal and user-facing. Related updates are grouped below for easier navigation.</p>
 <section id="revamped-type-logic-and-functional-equivalents" class="level4">
 <h4 class="anchored" data-anchor-id="revamped-type-logic-and-functional-equivalents">Revamped <code>type</code> logic and functional equivalents</h4>
@@ -947,15 +958,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><p>In addition to the standard character labels (<code>"p"</code>, <code>"density"</code>, etc.), the <code>type</code> argument now supports <em>functional</em> equivalents (<code>type_points()</code>, <code>type_density()</code>, etc.). These new functional types all take the form <code>type_*()</code>.</p></li>
 <li><p>The character and functional types are interchangeable. For example,</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Nile, <span class="at">type =</span> <span class="st">"hist"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Nile, <span class="at">type =</span> <span class="st">"hist"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>and</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Nile, <span class="at">type =</span> <span class="fu">type_hist</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Nile, <span class="at">type =</span> <span class="fu">type_hist</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>produce exactly the same result.</p></li>
 <li><p>The main advantage of the functional <code>type_*()</code> variants is that they offer much more flexibility and control beyond the default case(s). Users can pass appropriate arguments to existing types for customization and can even define their own <code>type_&lt;typename&gt;()</code> functions. More information is available in the dedicated help page for each type (e.g., <code>?type_hist</code>, <code>?type_lm</code>, etc.)</p></li>
 <li><p>On the development side, overhauling the <code>type</code> system has also allowed us to introduce a number of new plot types and features (see list below). We have also simplified our internal codebase, since explicit argument passing requires less guesswork on our end. Speaking of which, we now recommended that users explicitly pass ancillary type-specific arguments as part of the relevant <code>type_*()</code> call. For example,</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Nile, <span class="at">type =</span> <span class="fu">type_hist</span>(<span class="at">breaks =</span> <span class="dv">30</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Nile, <span class="at">type =</span> <span class="fu">type_hist</span>(<span class="at">breaks =</span> <span class="dv">30</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>is preferable to</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Nile, <span class="at">type =</span> <span class="st">"hist"</span>, <span class="at">breaks =</span> <span class="dv">30</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Nile, <span class="at">type =</span> <span class="st">"hist"</span>, <span class="at">breaks =</span> <span class="dv">30</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>While the latter option will still work, we cannot guarantee that argument passing will work in every situation. (Reason: Passing ancillary type-specific arguments at the top level of the plot call only works if these do not conflict with the main arguments of the <code>tinyplot()</code> function itself; see <a href="https://github.com/grantmcdermott/tinyplot/issues/267">#267</a>.)</p></li>
 <li><p>Some minor breaking changes were unavoidable; see further below.</p></li>
 <li><p>For more details on the new <code>type</code> system, please see the dedicated <a href="https://grantmcdermott.com/tinyplot/vignettes/types.html">Plot types vignette</a> on the website.</p></li>
@@ -1160,14 +1171,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>par2()</code> is replaced by <code>tpar()</code>.</li>
 </ul>
 <p>So, where you used to write…</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plot2)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot2</span>(Sepal.Length <span class="sc">~</span> Petal.Length <span class="sc">|</span> Species, iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plot2)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot2</span>(Sepal.Length <span class="sc">~</span> Petal.Length <span class="sc">|</span> Species, iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>… you should now write:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinyplot)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Sepal.Length <span class="sc">~</span> Petal.Length <span class="sc">|</span> Species, iris)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or, use the equivalent shorthand `plt` alias</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(Sepal.Length <span class="sc">~</span> Petal.Length <span class="sc">|</span> Species, iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinyplot)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tinyplot</span>(Sepal.Length <span class="sc">~</span> Petal.Length <span class="sc">|</span> Species, iris)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or, use the equivalent shorthand `plt` alias</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plt</span>(Sepal.Length <span class="sc">~</span> Petal.Length <span class="sc">|</span> Species, iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The package URLs have been updated accordingly:</p>
 <ul>
 <li>GitHub: https://github.com/grantmcdermott/tinyplot</li>

@@ -236,7 +236,16 @@
 #'    - A list or, equivalently, a dedicated `legend()` function with supported
 #'    legend arguments, e.g. "bty", "horiz", and so forth. To suppress the
 #'    legend title, set `title = NULL` or `title = FALSE`, e.g.
-#'    `legend = list(title = FALSE)`.
+#'    `legend = list(title = FALSE)`. For the outer positions `"bottom!"` and
+#'    `"top!"`, the tinyplot-specific `align` argument places the whole legend
+#'    along the plot (or facet panels): `"left"`, `"center"` (default) or
+#'    `"right"`, e.g. `legend = list("bottom!", align = "left")`, which also
+#'    left-justifies the legend title (override with `title.adj`). Likewise for
+#'    `"right!"` and `"left!"`, with `"top"`, `"center"` or `"bottom"`.
+#'    A theme (or `tpar()`) can set the default via the numeric `adj.legend`
+#'    parameter (`0` = left/top, `0.5` = centre, `1` = right/bottom).
+#'    When a plot has more than one legend (e.g., a `by` grouping plus bubble
+#'    sizes), they share the outer margin and `align` places them as a block.
 #' @param main a main title for the plot, see also `title`.
 #' @param sub a subtitle for the plot.
 #' @param cap a caption for the plot, drawn at the bottom. Useful for
@@ -1627,6 +1636,10 @@ tinyplot.default = function(
       ## multi-legend case...
       prepare_legend_multi(settings)
       env2env(settings, environment(), c("legend_args", "lgby", "lgbub"))
+      # The band's caption and title space go with its first legend.
+      lgby[["has_cap"]] = has_cap
+      lgby[["cap_text"]] = cap
+      lgby[["dynmar_title_mar"]] = if (!is.null(dynmar_computed) && .outer_sides[3] && text_line_count(main) >= 1L) dynmar_computed[3]
       # draw multi-legend
       draw_multi_legend(list(lgby, lgbub), position = legend_args[["x"]])
 
@@ -1709,11 +1722,25 @@ tinyplot.default = function(
     }
 
     ann = as.logical(ann)
-    if (ann) draw_title(
-      main, sub, cap, xlab, ylab, legend, legend_args, opar,
-      xlab_line_offset = if (!is.null(dynmar_computed)) .side1_raw else 0,
-      ylab_line_offset = if (!is.null(dynmar_computed)) .side2_raw - max(0, .ymgp_shift) - .ylab_cex_shift else 0
-    )
+    if (ann) {
+      title_args = list(
+        main = main, sub = sub, cap = cap, xlab = xlab, ylab = ylab,
+        legend = legend, legend_args = legend_args, opar = opar,
+        xlab_line_offset = if (!is.null(dynmar_computed)) .side1_raw else 0,
+        ylab_line_offset = if (!is.null(dynmar_computed)) .side2_raw - max(0, .ymgp_shift) - .ylab_cex_shift else 0
+      )
+      # A "top!" legend's band (which main sits above) is re-measured on a
+      # resize, so the title must be redrawn from it then.
+      if (has_legend && identical(legend_args[["x"]], "top!")) {
+        recordGraphics(
+          do.call(draw_title, title_args, quote = TRUE),
+          list = list(title_args = title_args),
+          env = getNamespace("tinyplot")
+        )
+      } else {
+        do.call(draw_title, title_args, quote = TRUE)
+      }
+    }
   }
 
 

@@ -69,6 +69,10 @@ lines_to_user_x = function(val) {
   grconvertX(val, from = "lines", to = "user") - grconvertX(0, from = "lines", to = "user")
 }
 
+lines_to_npc_y = function(val) {
+  grconvertY(val, from = "lines", to = "npc") - grconvertY(0, from = "lines", to = "npc")
+}
+
 lines_to_user_y = function(val) {
   grconvertY(val, from = "lines", to = "user") - grconvertY(0, from = "lines", to = "user")
 }
@@ -101,6 +105,8 @@ apply_legend_soma = function(legend_env, soma) {
   # Kept on the env (not just a global) so that code replayed after the legend
   # on a resize reads the soma re-measured for the new size; see legend_mar().
   legend_env$mar_added = added
+  # The "top!" band as first drawn, which dynmar_computed[3] has baked in.
+  legend_env$top_added0 = legend_env$top_added0 %||% added[3]
   par(mar = legend_env$omar)
   if (added[3] > 0) set_environment_variable(.top_legend_soma = soma)
   invisible(added)
@@ -111,10 +117,15 @@ apply_legend_soma = function(legend_env, soma) {
 # were computed without it (e.g. dynmar_computed). Call this inside
 # recordGraphics(), with the legend env bound there too: the legend's soma is
 # re-measured on every replay, and is not exactly size-invariant. "top!" has
-# its own path (dynmar_title_mar), so side 3 is left alone.
+# its own path (dynmar_title_mar), and `mar` already holds its band as first
+# drawn, so side 3 only gets the change since then (a stack of "top!" legends
+# can switch between one row and several on a resize).
 legend_mar = function(mar, legend_env = NULL) {
   added = if (is.environment(legend_env)) legend_env$mar_added
-  if (!is.null(added)) mar[-3] = mar[-3] + added[-3]
+  if (!is.null(added)) {
+    mar[-3] = mar[-3] + added[-3]
+    mar[3] = mar[3] + added[3] - legend_env$top_added0
+  }
   mar
 }
 
@@ -268,78 +279,98 @@ compute_ljust_text_width = function(legend_env) {
 }
 
 
-# Internal workhorse function for legend rendering
-# This function is called inside recordGraphics() so that all coordinate-dependent
-# calculations are re-executed when the plot window is resized
-tinylegend = function(legend_env) {
-  # Reset to base values (before soma/inset were applied)
-  # This is necessary because legend_env is passed by reference and modifications
-  # persist across recordGraphics() replays
-  legend_env$omar = legend_env$omar_base
-  legend_env$args[["inset"]] = legend_env$inset_base
+# Internal workhorse for legend rendering: draws all of a plot's legends.
+# Called inside recordGraphics() (see render_legends()), so every
+# coordinate-dependent step is re-run when the plot window is resized. Doing
+# all the legends in one pass is what lets them stack: each one is placed
+# against the plot region that the others' shared space leaves, which a
+# legend drawn in its own recordGraphics() call could not see. (#472)
+tinylegends = function(envs) {
+  e1 = envs[[1]]
 
-  # Clear stale text.width before measuring (measurement doesn't need it)
-  if (isTRUE(legend_env$ljust)) {
-    legend_env$args[["text.width"]] = NULL
+  for (legend_env in envs) {
+    # Reset to base values (before soma/inset were applied). The envs are
+    # passed by reference, so modifications persist across replays.
+    legend_env$omar = legend_env$omar_base
+    legend_env$args[["inset"]] = legend_env$inset_base
+
+    # Clear stale text.width before measuring (measurement doesn't need it)
+    if (isTRUE(legend_env$ljust)) {
+      legend_env$args[["text.width"]] = NULL
+    }
+
+    # Re-measure legend dimensions, but only when the device has actually
+    # changed. setup_legend() already measured on this device, so on the
+    # initial draw the result is still current and a measuring pass costs
+    # about as much as drawing the legend itself. A resize, or a replay onto a
+    # different device, fails the key comparison and forces the re-measure.
+    if (is.null(legend_env$dims) || !identical(legend_env$dims_dev, legend_dev_key())) {
+      legend_env$dims = measure_fake_legend(legend_env)
+    }
   }
 
-  # Re-measure legend dimensions, but only when the device has actually
-  # changed. draw_legend() already measured on this device during setup, so on
-  # the initial draw the result is still current and a measuring pass costs
-  # about as much as drawing the legend itself. A resize, or a replay onto a
-  # different device, fails the key comparison and forces the re-measure.
-  if (is.null(legend_env$dims) || !identical(legend_env$dims_dev, legend_dev_key())) {
-    legend_env$dims = measure_fake_legend(legend_env)
+  # Reserve one band in the margin for all the legends, and share it.
+  apply_legend_soma(e1, legend_band_soma(envs))
+  for (legend_env in envs) {
+    legend_env$omar = e1$omar
+    legend_env$mar_added = e1$mar_added
+    # Calculate inset for legend positioning
+    legend_env$inset = measure_legend_inset(legend_env)
   }
 
-  # Calculate and apply soma (the legend's space in the plot margin)
-  # When soma_target is set (multi-legend), use it directly so all legends
-  # share the same margin and their left edges align.
-  soma = legend_env$soma_target %||% legend_soma(legend_env)
-  apply_legend_soma(legend_env, soma)
+  # Refresh R's coordinate mapping for the plot region the band leaves, so
+  # that the insets below are measured against it. par(mar) moves the region
+  # but leaves the mapping (and the clipping region) stale; re-setting usr
+  # refreshes the mapping, and clip() moves the clipping region, as a
+  # plot.new() would. Not plot.new() itself: this runs on every replay, where
+  # it would fire the before.plot.new hooks (and so the margin hand-back meant
+  # for the user's next plot) part-way through redrawing this one.
+  usr = par("usr")
+  par(usr = usr)
+  clip(usr[1], usr[2], usr[3], usr[4])
 
-  # Calculate inset for legend positioning
-  legend_env$inset = measure_legend_inset(legend_env)
+  for (legend_env in envs) {
+    # Recompute text.width in the final coordinate context
+    if (isTRUE(legend_env$ljust)) {
+      compute_ljust_text_width(legend_env)
+    }
 
-  # Refresh plot area for exact inset spacing
-  # (Uses hook to preserve existing plot with par(new = TRUE))
-  # The margin hand-back hook is left out: it belongs to the user's next plot,
-  # not to this internal redraw. This code also runs on every display-list
-  # replay (e.g. a window resize), where the hook would otherwise use up the
-  # pending reset before the plot has finished replaying. See
-  # reset_pending_mar().
-  oldhook = getHook("before.plot.new")
-  setHook(
-    "before.plot.new",
-    c(
-      Filter(Negate(is_mar_reset_hook), oldhook),
-      list(
-        function() par(new = TRUE),
-        function() par(mar = legend_env$omar)
-      )
-    ),
-    action = "replace"
-  )
-  # Put the hook list back even if plot.new() fails (e.g. "figure margins too
-  # large"), or the hand-back hook would stay out and ours would stay in.
-  tryCatch(
-    plot.new(),
-    finally = setHook("before.plot.new", oldhook, action = "replace")
-  )
-
-  # Recompute text.width in the final coordinate context
-  if (isTRUE(legend_env$ljust)) {
-    compute_ljust_text_width(legend_env)
+    # Set the inset in legend args
+    legend_env$args[["inset"]] = if (legend_env$user_inset) {
+      legend_env$args[["inset"]] + legend_env$inset
+    } else {
+      legend_env$inset
+    }
+    legend_env$gradient_shift = c(0, 0)
   }
 
-  # Set the inset in legend args
-  legend_env$args[["inset"]] = if (legend_env$user_inset) {
-    legend_env$args[["inset"]] + legend_env$inset
-  } else {
-    legend_env$inset
-  }
+  # More than one legend, or one that is not centred, gets explicit offsets.
+  if (length(envs) > 1 || e1$adj != 0.5) stack_legends(envs)
 
-  # Draw the legend
+  for (legend_env in envs) draw_one_legend(legend_env)
+
+  # Caption beneath a "bottom!" legend: last line of the figure region,
+  # justified across the figure's width (not the plot's).
+  if (e1$outer_bottom && e1$has_cap) {
+    adj_cap = get_tpar(c("adj.cap", "adj")) %||% par("adj")
+    mtext(
+      e1$cap_text,
+      side = 1,
+      line = e1$omar[1] - 1,
+      at = grconvertX(adj_cap, from = "nfc", to = "user"),
+      adj = adj_cap,
+      xpd = NA,
+      cex = get_tpar("cex.cap", 1),
+      col = get_tpar("col.cap", "black"),
+      font = get_tpar("font.cap", 1),
+      las = 1
+    )
+  }
+}
+
+
+# Draw one legend whose position (keyword and inset) is already settled.
+draw_one_legend = function(legend_env) {
   if (legend_env$gradient) {
     # Ensure col is set correctly for gradients
     if (!more_than_n_unique(legend_env$args[["col"]], 1)) {
@@ -357,28 +388,11 @@ tinylegend = function(legend_env) {
       outer_right = legend_env$outer_right,
       outer_bottom = legend_env$outer_bottom,
       user_inset = legend_env$user_inset,
-      mar_base = legend_env$omar_base
+      mar_base = legend_env$omar_base,
+      shift = legend_env$gradient_shift
     )
   } else {
     do.call("legend", legend_env$args)
-  }
-
-  # Caption beneath a "bottom!" legend: last line of the figure region,
-  # justified across the figure's width (not the plot's).
-  if (legend_env$outer_bottom && legend_env$has_cap) {
-    adj_cap = get_tpar(c("adj.cap", "adj")) %||% par("adj")
-    mtext(
-      legend_env$cap_text,
-      side = 1,
-      line = legend_env$omar[1] - 1,
-      at = grconvertX(adj_cap, from = "nfc", to = "user"),
-      adj = adj_cap,
-      xpd = NA,
-      cex = get_tpar("cex.cap", 1),
-      col = get_tpar("col.cap", "black"),
-      font = get_tpar("font.cap", 1),
-      las = 1
-    )
   }
 }
 
@@ -423,10 +437,172 @@ measure_fake_legend = function(legend_env) {
   }
 
   # Record which device this measurement was taken on, so callers can tell
-  # whether a cached result is still valid (see tinylegend()).
+  # whether a cached result is still valid (see tinylegends()).
   legend_env$dims_dev = legend_dev_key()
 
-  do.call("legend", fklgnd.args)
+  dims = do.call("legend", fklgnd.args)
+  # The same size in inches, which (unlike user units) doesn't depend on the
+  # plot region, so stack_legends() can reuse it after the band moves the
+  # region instead of measuring again. legend() sizes the box from text and
+  # character widths only.
+  legend_env$dims_in = c(
+    grconvertX(dims$rect$w, to = "inches") - grconvertX(0, to = "inches"),
+    grconvertY(dims$rect$h, to = "inches") - grconvertY(0, to = "inches")
+  )
+  dims
+}
+
+
+## Stacking several legends -----
+#
+# All of a plot's outer legends share one band in the margin on their side
+# (one `mar` entry, applied once). Side legends ("right!", "left!") stack top
+# to bottom in the band; end legends ("bottom!", "top!") sit side by side, or,
+# if that is wider than the plot, one row each. `align` (a legend arg, #663)
+# places the whole block within the plot's extent along the band.
+
+# Space between stacked legends, in lines.
+legend_gap = 0.5
+
+# Margin (in lines) the band needs for all of `envs`. Called before the band
+# is applied, with each legend measured against the current plot region.
+legend_band_soma = function(envs) {
+  e1 = envs[[1]]
+  e1$rows = FALSE
+  if (length(envs) == 1L) return(e1$soma_target %||% legend_soma(e1))
+  somas = vapply(envs, legend_soma, numeric(1))
+  if (!e1$outer_end) return(max(somas))
+  # End legends: side by side if they fit in the plot's width, else one row
+  # each, so that the heights add up (sharing one lmar).
+  w_in = vapply(envs, function(e) legend_extent(e)[1], numeric(1))
+  gap_in = grconvertX(legend_gap, "lines", "inches") - grconvertX(0, "lines", "inches")
+  d = plot_mar_shift(e1)
+  room_in = par("pin")[1] -
+    (grconvertX(d[2] + d[4], "lines", "inches") - grconvertX(0, "lines", "inches"))
+  e1$rows = sum(w_in) + gap_in * (length(envs) - 1) > room_in
+  if (!e1$rows) return(max(somas))
+  sum(somas - sum(e1$lmar)) + legend_gap * (length(envs) - 1) + sum(e1$lmar)
+}
+
+
+# Width and height (inches) that a legend takes up. A gradient legend at the
+# end is laid out by hand (title, then swatch; see draw_gradient_swatch()), so
+# its width is that rather than its stand-in key's.
+legend_extent = function(legend_env) {
+  ext = legend_env$dims_in
+  if (legend_env$gradient && legend_env$outer_end) {
+    labs = legend_env$args[["legend"]]
+    ext[1] = strwidth(paste0(legend_env$args[["title"]], " "), units = "inches") +
+      grconvertX(5 + 1, "lines", "inches") - grconvertX(0, "lines", "inches") +
+      strwidth(tail(labs, 1), units = "inches") / 2
+  }
+  ext
+}
+
+
+# How far (in lines, per side) the plot's own margins will exceed the current
+# ones: nonzero only under a dynamic theme (see stack_legends()).
+plot_mar_shift = function(legend_env) {
+  if (is.null(legend_env$mar_plot)) return(numeric(4))
+  legend_env$mar_plot - par("mar")
+}
+
+
+# Turn each legend's inset (as measure_legend_inset() set it, for a lone
+# centred legend) into its place in the stack, and its keyword into the
+# matching corner. Runs after the band is applied, in the final plot region.
+stack_legends = function(envs) {
+  e1 = envs[[1]]
+  n = length(envs)
+  usr = par("usr")
+  dx = usr[2] - usr[1]
+  dy = usr[4] - usr[3]
+  # Extents in npc of the final plot region.
+  pin = par("pin")
+  ext = lapply(envs, function(e) legend_extent(e) / pin)
+  w = vapply(ext, `[`, numeric(1), 1)
+  h = vapply(ext, `[`, numeric(1), 2)
+  adj = e1$adj
+
+  # Where the plot will be along the band, in npc of the current region: from
+  # `lo` to `hi`. Usually the whole region. But under a dynamic theme, the
+  # legend is placed against the theme's margins (its hook reset them at
+  # plot.new()), and tinyplot() reinstates its own afterwards, which moves the
+  # plot. Aligning to the current region would then miss the plot.
+  d = plot_mar_shift(e1)
+  if (e1$outer_side) {
+    lo = lines_to_npc_y(d[3])
+    hi = 1 - lines_to_npc_y(d[1])
+  } else {
+    lo = lines_to_npc_x(d[2])
+    hi = 1 - lines_to_npc_x(d[4])
+  }
+  room = hi - lo
+
+  if (e1$outer_side) {
+    gap = lines_to_npc_y(legend_gap)
+    span = sum(h) + gap * (n - 1)
+    top0 = lo + adj * (room - span)
+    along = top0 + c(0, cumsum(h + gap))[seq_len(n)]
+    # Across the band: left-justified legends share their left edge,
+    # centred ones their centre. (A "left!" band is anchored on its right.)
+    across = if (e1$ljust_mode == "center") {
+      (max(w) - w) / 2
+    } else if (e1$outer_right) {
+      rep(0, n)
+    } else {
+      max(w) - w
+    }
+  } else {
+    gap = lines_to_npc_x(legend_gap)
+    if (isTRUE(e1$rows)) {
+      along = lo + adj * (room - w)
+      gapy = lines_to_npc_y(legend_gap)
+      # Rows run away from the plot, with the first legend nearest to it for
+      # "bottom!" and furthest from it for "top!", so they read top to bottom.
+      step = h + gapy
+      across = if (e1$outer_bottom) {
+        c(0, cumsum(step))[seq_len(n)]
+      } else {
+        rev(c(0, cumsum(rev(step)))[seq_len(n)])
+      }
+    } else {
+      span = sum(w) + gap * (n - 1)
+      left0 = lo + adj * (room - span)
+      along = left0 + c(0, cumsum(w + gap))[seq_len(n)]
+      across = rep(0, n)
+    }
+  }
+
+  for (i in seq_len(n)) {
+    e = envs[[i]]
+    inset = e$args[["inset"]]
+    if (e$outer_side) {
+      # Default: vertically centred, i.e. top at (1 - h) / 2 below the plot top.
+      if (e$gradient) {
+        # The shift is from the centred swatch, so drop any corner anchor
+        # ("topright!" with `align`).
+        e$args[["x"]] = sub("^(top|bottom)", "", e$args[["x"]])
+        sgn = if (e$outer_right) 1 else -1
+        e$gradient_shift = c(sgn * across[i] * dx, ((1 - h[i]) / 2 - along[i]) * dy)
+      } else {
+        e$args[["x"]] = if (e$outer_right) "topleft" else "topright"
+        e$args[["inset"]] = c(inset[1] + across[i], inset[2] + along[i])
+      }
+    } else {
+      if (e$gradient) {
+        # Default: swatch centred, with its title hanging off to the left.
+        ttl_w = strwidth(paste0(e$args[["title"]], " "))
+        left_def = (dx - lines_to_user_x(5 + 1)) / 2 - ttl_w
+        sgn = if (e$outer_bottom) -1 else 1
+        e$gradient_shift = c(usr[1] + along[i] * dx - left_def, sgn * across[i] * dy)
+      } else {
+        e$args[["x"]] = if (e$outer_bottom) "topleft" else "bottomleft"
+        e$args[["inset"]] = c(inset[1] + along[i], inset[2] + across[i])
+      }
+    }
+  }
+  invisible(NULL)
 }
 
 
@@ -623,6 +799,11 @@ build_legend_args = function(
   # the is.null guard); when called standalone via the public draw_legend
   # entry point, this normalizes the input.
   legend_args = sanitize_legend(legend, legend_args)
+
+  # Block alignment of an outer legend in its margin (#663). Not a legend()
+  # argument, so take it out before any legend() call; see stack_legends().
+  legend_env$align = legend_args[["align"]]
+  legend_args[["align"]] = NULL
 
   # Set defaults
   if (!exists("title", where = legend_args)) legend_args[["title"]] = by_dep
@@ -891,6 +1072,9 @@ build_legend_env = function(
 
   # Initialize margins
   legend_env$omar = par("mar")
+  # Under a dynamic theme, the margins tinyplot() set for the plot, which the
+  # theme's hook resets at the legend's plot.new(); see stack_legends().
+  if (legend_env$dynmar) legend_env$mar_plot = par("mar")
   legend_env$lmar = lmar
 
   # Initialize dimensions and layout
@@ -964,7 +1148,7 @@ build_legend_env = function(
 #' @returns No return value, called for side effect of producing a(n empty) plot
 #'   with a legend in the margin.
 #'
-#' @importFrom graphics grconvertX grconvertY rasterImage strheight strwidth xinch
+#' @importFrom graphics clip grconvertX grconvertY rasterImage strheight strwidth xinch
 #' @importFrom grDevices as.raster dev.size recordGraphics
 #' @importFrom utils modifyList
 #'
@@ -1054,8 +1238,58 @@ draw_legend = function(
   # working; always passed by name internally.
   type_hints = NULL
 ) {
+  assert_logical(draw)
+
+  # Margins left over from a previous plot are handed back by
+  # reset_pending_mar() at the start of tinyplot(); see restore_plot_region().
+  set_environment_variable(.top_legend_soma = NULL, .last_legend_env = NULL)
+
+  legend_env = setup_legend(
+    legend = legend, legend_args = legend_args, by_dep = by_dep,
+    lgnd_labs = lgnd_labs, labeller = labeller, type = type,
+    type_hints = type_hints, pch = pch, lty = lty, lwd = lwd, col = col,
+    bg = bg, cex = cex, gradient = gradient, lmar = lmar, has_sub = has_sub,
+    has_cap = has_cap, cap_text = cap_text, new_plot = new_plot,
+    dynmar_title_mar = dynmar_title_mar
+  )
+
+  if (!draw) {
+    return(legend_env$dims)
+  }
+
+  legend_env$soma_target = soma_target
+  render_legends(list(legend_env))
+}
+
+
+# Build a legend's env and prepare the plot for it: adjust the margins, start
+# the plot (if `new_plot`), measure the legend, and settle its justification.
+# Nothing is drawn, and the legend's space is not reserved yet: that is
+# tinylegends()' job, for all of a plot's legends at once.
+setup_legend = function(
+  legend = NULL,
+  legend_args = NULL,
+  by_dep = NULL,
+  lgnd_labs = NULL,
+  labeller = NULL,
+  type = NULL,
+  type_hints = NULL,
+  pch = NULL,
+  lty = NULL,
+  lwd = NULL,
+  col = NULL,
+  bg = NULL,
+  cex = NULL,
+  gradient = FALSE,
+  lmar = NULL,
+  has_sub = FALSE,
+  has_cap = FALSE,
+  cap_text = NULL,
+  new_plot = TRUE,
+  dynmar_title_mar = NULL
+) {
   if (is.null(lmar)) {
-    lmar = tpar("lmar")
+    lmar = get_tpar("lmar")
   } else {
     if (!is.numeric(lmar) || length(lmar) != 2) {
       stop("lmar must be a numeric of length 2.")
@@ -1066,11 +1300,6 @@ draw_legend = function(
   assert_logical(has_sub)
   assert_logical(has_cap)
   assert_logical(new_plot)
-  assert_logical(draw)
-
-  # Margins left over from a previous plot are handed back by
-  # reset_pending_mar() at the start of tinyplot(); see restore_plot_region().
-  set_environment_variable(.top_legend_soma = NULL, .last_legend_env = NULL)
 
   # Build legend environment
   legend_env = build_legend_env(
@@ -1104,11 +1333,34 @@ draw_legend = function(
   )
 
   # Extract and strip ljust before any legend() calls
-  ljust_mode = legend_env$args[["ljust"]] %||% tpar("ljust") %||% "left"
+  ljust_mode = legend_env$args[["ljust"]] %||% get_tpar("ljust") %||% "left"
   ljust_mode = match.arg(ljust_mode, c("left", "center", "l", "c"))
   if (ljust_mode == "l") ljust_mode = "left"
   if (ljust_mode == "c") ljust_mode = "center"
   legend_env$args[["ljust"]] = NULL
+  legend_env$ljust_mode = ljust_mode
+
+  # Where an outer legend sits along its margin, as a fraction from the start
+  # of the band (0: left/top) to its end (1: right/bottom). A keyword `align`
+  # in the legend args wins; else the theme's `adj.legend`; else centred. An
+  # inner legend already has its own keyword, so both are ignored there.
+  align = legend_env$align
+  if (identical(align, "centre")) align = "center"
+  keys = if (legend_env$outer_side) {
+    c(top = 0, center = 0.5, bottom = 1)
+  } else if (legend_env$outer_end) {
+    c(left = 0, center = 0.5, right = 1)
+  }
+  if (!is.null(align) && !is.null(keys)) {
+    assert_choice(align, names(keys), name = "align")
+  }
+  legend_env$adj = if (is.null(keys)) {
+    0.5
+  } else if (!is.null(align)) {
+    keys[[align]]
+  } else {
+    get_tpar("adj.legend") %||% 0.5
+  }
 
   # Initial setup: adjust margins, call plot.new, and measure (but don't apply soma yet)
   legend_outer_margins(legend_env, apply = FALSE)
@@ -1147,26 +1399,30 @@ draw_legend = function(
     }
   }
 
-  if (!draw) {
-    return(legend_env$dims)
+  # An end legend aligned to one side takes its title there too, unless the
+  # user set title.adj. (A gradient's title is drawn beside its swatch.)
+  if (legend_env$outer_end && !legend_env$gradient && legend_env$adj != 0.5) {
+    legend_env$args[["title.adj"]] = legend_env$args[["title.adj"]] %||% legend_env$adj
   }
 
-  legend_env$soma_target = soma_target
-
-  # Store base values AFTER legend_outer_margins setup (before soma/inset are applied)
-  # These are needed so tinylegend() can reset to them on each recordGraphics replay
+  # Base values, before the soma and inset are applied, so that
+  # tinylegends() can reset to them on each recordGraphics() replay.
   legend_env$omar_base = legend_env$omar
   legend_env$inset_base = legend_env$args[["inset"]]
 
-  # For tinyplot(), which has to replay the legend's space into the margins it
-  # sets later; see legend_mar().
-  set_environment_variable(.last_legend_env = legend_env)
+  legend_env
+}
 
-  # Wrap margin application, inset calculation, and drawing in recordGraphics()
-  # so everything recalculates correctly when the plot window is resized
+
+# Draw a plot's legends (from setup_legend()) in one recordGraphics() call, so
+# that everything recalculates together when the window is resized.
+render_legends = function(envs) {
+  # For tinyplot(), which has to replay the legends' space into the margins it
+  # sets later; see legend_mar(). All the legends share the first one's.
+  set_environment_variable(.last_legend_env = envs[[1]])
   recordGraphics(
-    tinylegend(legend_env),
-    list = list(legend_env = legend_env),
+    tinylegends(envs),
+    list = list(envs = envs),
     env = getNamespace("tinyplot")
   )
 }

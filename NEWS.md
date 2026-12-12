@@ -6,32 +6,44 @@ where the formatting is also better._
 
 ## Development version
 
+### New features
+
+- `tinyplot` now works inside custom multi-plot and window arrangements, e.g.
+  `layout()`, `par(mfrow = ...)` or `split.screen()` grids. This includes
+  faceted and themed (sub)plots. (#761, #764 @grantmcdermott)
+
+  ```r
+  layout(matrix(c(1, 2, 3, 4, 4, 4), nrow = 2, byrow = TRUE))
+  plt(disp ~ mpg, data = mtcars)
+  plt(disp ~ gear, data = mtcars, type = "box")
+  plt(hp ~ disp, data = mtcars, type  = "loess")
+  plt(mpg ~ wt | disp, data = mtcars, facet = ~vs)
+  layout(1) # reset
+  ``` 
+
+- Outer legends can be aligned within their margin via the new `align` legend
+  argument. For example, `legend = list("bottom!", align = "left")` lines a
+  bottom legend up with the left edge of the plot (or of the facet panels),
+  and justifies its title to match. Themes can set a default via the new
+  `adj.legend` parameter, e.g. `tinytheme("web", adj.legend = 0)`.
+  (#663, #765 @grantmcdermott)
+- Dual legends (e.g., a `by` grouping plus bubble sizes) now work with
+  `"bottom!"` and `"top!"`, where they sit side by side, or one row each if
+  they don't fit. Previously, these positions fell back to `"right!"` with a
+  warning. On the side, the pair is now centred as a block, rather than
+  meeting at the plot's midpoint, and left-justified legends share a left
+  edge under `"left!"` too. Corner keywords such as `"bottomright!"` stack
+  the pair in that corner. (#472, #765 @grantmcdermott)
+
 ### Bug fixes
 
-- Plots now respect the user's window arrangement, so they work inside
-  `layout()`, `par(mfrow = ...)` and `split.screen()` grids, with outer legends
-  and facets alike. (#329, #761, #764 @grantmcdermott)
-  - Outer legends (`"right!"`, `"bottom!"`, etc.) used to send each plot to
-    the last cell of the arrangement, because their space was reserved in the
-    outer margins (`par("oma")`), and setting those makes base R eject any
-    multi-figure arrangement. The legend's space now lives in the plot's own
-    inner margins instead.
-  - Faceted plots used to build their panels with `par(mfrow = ...)`, which
-    sent them to a page of their own and replaced the user's `layout()` or
-    `mfrow` grid on exit. The panels are now laid out inside the current
-    figure region. Inside a user's `mfrow` grid, the facets' smaller text
-    compounds with the grid's own, and facets no longer discard a user's
-    `par(cex = ...)` or `par(mex = ...)`. Geometry is otherwise unchanged,
-    with one exception: drawing with `xpd = TRUE` (e.g.
-    `type_text(xpd = TRUE)`) is now clipped to the whole faceted plot rather
-    than to each panel's own cell, so it can extend into neighbouring panels.
-  - `restore.par = TRUE` no longer resets a user's `layout()`, and a plot's
-    legend margins no longer leak into the next plot.
-  - Printing a recorded faceted plot (`record = TRUE`) no longer leaves the
-    facets' grid on the device, which put the next plot into the first
-    panel's slot.
-- Related outer legend fixes that fall out of the above (#761
-  @grantmcdermott):
+- `restore.par = TRUE` no longer resets a user's `layout()`, and a plot's
+  legend margins no longer leak into the next plot. (#761 @grantmcdermott)
+- Printing a recorded faceted plot (`record = TRUE`) no longer leaves the
+  facets' grid on the device, which put the next plot into the first panel's
+  slot. (#764 @grantmcdermott)
+- Outer legend fixes that fall out of the new window arrangement logic (see
+  "New features" above; #761 @grantmcdermott):
   - Long titles are no longer clipped at the edge of a `"right!"` legend's
     space.
   - The gap between the plot and an outer legend is now exactly `lmar[1]`
@@ -49,11 +61,10 @@ where the formatting is also better._
   (`tinyplot_add()`, `points()`, etc.) still line up with it. Previously the
   resized plot ended in the region of the original window size. Also,
   `restore.par = TRUE` now restores the plot region under an ephemeral theme,
-  instead of leaving the themed plot's region in place. (#761
-  @grantmcdermott)
+  instead of leaving the themed plot's region in place.
+  (#761 @grantmcdermott)
 - Partial axis limits are now correctly applied when the axes are flipped.
   (#762 @M-Colley)
-
 
 ### Documentation
 
@@ -68,7 +79,7 @@ where the formatting is also better._
 
 - We have overhauled `tinyplot`'s window arrangement logic. This enables
   better integration with custom `layout()` and `par(mfrow = ...)`
-  arrangements. (#761, #764 @grantmcdermott)
+  arrangements. (#761, #764, #765 @grantmcdermott)
   - Outer legends reserve their space in the inner margins (`par("mar")`)
     instead of the outer margins (`par("oma")`), which belong to the
     arrangement.
@@ -77,6 +88,10 @@ where the formatting is also better._
     margins to reset.
   - Facet panels are laid out with `par(plt = ...)` inside the current figure
     region, instead of with `par(mfrow = ...)` and `par(oma = ...)`.
+  - All of a plot's legends are measured, given one shared band of margin
+    space, and placed in a single pass. This lifts the old two-legend limit
+    of the internal multi-legend code, ahead of any user-facing way to ask
+    for more legends. (#472, #765)
   - The rules, and the base R behaviour behind them, are documented for
     contributors in `context/window-layout.md` (new) and `context/dynmar.md`.
 

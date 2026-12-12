@@ -26,35 +26,26 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
-<circle cx='424.60' cy='197.88' r='2.70' style='stroke-width: 0.75;' />
-<circle cx='424.60' cy='212.28' r='2.70' style='stroke-width: 0.75; stroke: #DF536B;' />
-<circle cx='424.60' cy='226.68' r='2.70' style='stroke-width: 0.75; stroke: #61D04F;' />
-<text x='419.20' y='183.48' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='42.69px' lengthAdjust='spacingAndGlyphs'>Species</text>
-<text x='435.40' y='202.01' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='35.34px' lengthAdjust='spacingAndGlyphs'>setosa</text>
-<text x='435.40' y='216.41' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='51.36px' lengthAdjust='spacingAndGlyphs'>versicolor</text>
-<text x='435.40' y='230.81' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='44.03px' lengthAdjust='spacingAndGlyphs'>virginica</text>
-<circle cx='424.60' cy='277.32' r='3.76' style='stroke-width: 0.75;' />
-<circle cx='424.60' cy='291.72' r='4.77' style='stroke-width: 0.75;' />
-<circle cx='424.60' cy='306.12' r='5.53' style='stroke-width: 0.75;' />
-<circle cx='424.60' cy='320.52' r='6.18' style='stroke-width: 0.75;' />
-<circle cx='424.60' cy='334.92' r='6.75' style='stroke-width: 0.75;' />
-<text x='458.18' y='262.92' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='83.36px' lengthAdjust='spacingAndGlyphs'>iris$Petal.Width</text>
-<text x='435.40' y='281.44' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.5</text>
-<text x='435.40' y='295.84' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>1.0</text>
-<text x='435.40' y='310.24' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>1.5</text>
-<text x='435.40' y='324.64' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>2.0</text>
-<text x='435.40' y='339.04' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>2.5</text>
-</g>
-<defs>
-  <clipPath id='cpMC4wMHwzOTkuNDB8MC4wMHw1MDQuMDA='>
-    <rect x='0.00' y='0.00' width='399.40' height='504.00' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMC4wMHwzOTkuNDB8MC4wMHw1MDQuMDA=)'>
+<circle cx='424.60' cy='183.60' r='2.70' style='stroke-width: 0.75;' />
+<circle cx='424.60' cy='198.00' r='2.70' style='stroke-width: 0.75; stroke: #DF536B;' />
+<circle cx='424.60' cy='212.40' r='2.70' style='stroke-width: 0.75; stroke: #61D04F;' />
+<text x='419.20' y='169.20' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='42.69px' lengthAdjust='spacingAndGlyphs'>Species</text>
+<text x='435.40' y='187.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='35.34px' lengthAdjust='spacingAndGlyphs'>setosa</text>
+<text x='435.40' y='202.13' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='51.36px' lengthAdjust='spacingAndGlyphs'>versicolor</text>
+<text x='435.40' y='216.53' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='44.03px' lengthAdjust='spacingAndGlyphs'>virginica</text>
+<circle cx='424.60' cy='262.80' r='3.76' style='stroke-width: 0.75;' />
+<circle cx='424.60' cy='277.20' r='4.77' style='stroke-width: 0.75;' />
+<circle cx='424.60' cy='291.60' r='5.53' style='stroke-width: 0.75;' />
+<circle cx='424.60' cy='306.00' r='6.18' style='stroke-width: 0.75;' />
+<circle cx='424.60' cy='320.40' r='6.75' style='stroke-width: 0.75;' />
+<text x='458.18' y='248.40' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='83.36px' lengthAdjust='spacingAndGlyphs'>iris$Petal.Width</text>
+<text x='435.40' y='266.93' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.5</text>
+<text x='435.40' y='281.33' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+<text x='435.40' y='295.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>1.5</text>
+<text x='435.40' y='310.13' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>2.0</text>
+<text x='435.40' y='324.53' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>2.5</text>
 <text x='229.22' y='485.28' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='67.36px' lengthAdjust='spacingAndGlyphs'>Petal.Length</text>
 <text transform='translate(12.96,244.80) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='70.70px' lengthAdjust='spacingAndGlyphs'>Sepal.Length</text>
-</g>
-<g clip-path='url(#cpMC4wMHw1MDQuMDB8MC4wMHw1MDQuMDA=)'>
 <line x1='71.65' y1='430.56' x2='392.14' y2='430.56' style='stroke-width: 0.75;' />
 <line x1='71.65' y1='430.56' x2='71.65' y2='437.76' style='stroke-width: 0.75;' />
 <line x1='125.06' y1='430.56' x2='125.06' y2='437.76' style='stroke-width: 0.75;' />

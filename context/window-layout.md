@@ -4,7 +4,7 @@ How tinyplot shares the device with a user's `par(mfrow = ...)` or `layout()`
 arrangement, and which graphical parameters it must never write. Read before
 changing outer legends, facet arrangement, `restore.par`, or `setup_device()`.
 
-Last checked against the code: 2026-12-05 (branch fix/layout-safe-facets).
+Last checked against the code: 2026-12-09 (branch feat/multi-legend-engine).
 
 ---
 
@@ -59,9 +59,16 @@ Consequences to keep in mind:
   replay re-measures the soma on a resize, and it is not exactly size-invariant
   (it drifts by ~0.01 lines under `tinytheme("clean")`), so a value baked into a
   plain `par(mar = ...)` call goes stale. Bind the legend env into the
-  `recordGraphics()` list (`.last_legend_env` hands it from `draw_legend()` to
-  `tinyplot.default()`). "top!" has its own path (`.top_legend_soma`,
-  `dynmar_title_mar`); see `dynmar.md`.
+  `recordGraphics()` list (`.last_legend_env` hands it from `render_legends()`
+  to `tinyplot.default()`; with several legends, the first one's env, which
+  owns the shared band). "top!" has its own path (`.top_legend_soma`,
+  `dynmar_title_mar`); see `dynmar.md`. Its band is already in
+  `dynmar_computed[3]` as first drawn (`top_added0`), so `legend_mar()` adds
+  only the change since then. That change can be a whole row: a stack of
+  "top!" legends goes from side by side to one row each when the plot gets
+  too narrow. With a "top!" legend, the title, which sits above the band, is
+  drawn in `recordGraphics()` for the same reason (other plots keep the plain
+  call, which replays in C).
 - **Axis-label space next to a "left!"/"bottom!" legend** is the *base* margin
   (`legend_env$omar_base`), not `par("mar")`, which now includes the soma.
   See `measure_legend_inset()` and `draw_gradient_swatch(mar_base = )`.
@@ -80,6 +87,58 @@ Consequences to keep in mind:
   gets the width wrong (e.g. 9.018 vs 9.084 lines). A second legend in a
   multi-legend (`new_plot = FALSE`) hits this; `legend_outer_margins()` calls
   `par(usr = par("usr"))`, which (unlike `plot.window()`) is safe on log axes.
+
+### Several legends: one band, one pass (#472)
+
+All of a plot's legends are drawn by one `tinylegends(envs)` call inside one
+`recordGraphics()` (`render_legends()`). `setup_legend()` builds and measures
+each legend first (only the first starts the plot); `draw_legend()` is the
+one-legend case and `draw_multi_legend()` the general one.
+
+- **One band.** `legend_band_soma()` sizes a single margin band for all of
+  them, and `apply_legend_soma()` applies it once, on the first env, whose
+  `mar_added` the others share. Side legends ("right!", "left!") stack top to
+  bottom, so the band is the widest one's soma. End legends ("bottom!",
+  "top!") sit side by side if they fit in the plot's width (band = tallest),
+  else one row each (band = summed heights, one `lmar`, gaps of `legend_gap`
+  lines). Separate `recordGraphics()` calls per legend can't do this: each
+  replays against the region the previous one left, and npc offsets measured
+  for one are stale by the next. That is why the old code only managed two
+  legends, by anchoring them on opposite edges.
+- **Placement stays keyword + inset.** A lone, centred legend takes exactly
+  the old path, so single-legend output is byte-identical. Otherwise
+  `stack_legends()` turns each legend's keyword into the matching corner
+  (e.g. "topleft" for a "right!" stack) and adds the stack offset (npc of the
+  final plot region, measured there) to its inset. Gradient legends are drawn
+  by hand, so they get a `shift` (user units) instead; their keyword must stay
+  as it is, since `draw_gradient_swatch()` reads it.
+- **`align`** (#663) places the whole block along the band: `"left"`,
+  `"center"`, `"right"` for end legends, `"top"`, `"center"`, `"bottom"` for
+  side ones, relative to the plot region at legend time, i.e. the facet
+  panels' outer edges. It is stripped from the args in `build_legend_args()`
+  (`legend()` has no such argument) and ignored for inner legends. Without
+  it, the theme's `tpar(adj.legend)` (0 to 1) applies; `setup_legend()`
+  turns either into one fraction, `legend_env$adj`, which `stack_legends()`
+  uses for every position (0 = left/top, 1 = right/bottom). For end
+  legends it also sets the default `title.adj` (0 or 1) in `setup_legend()`.
+  A corner keyword for several legends (`"bottomright!"`) is its side
+  (`"right!"`) with that corner as the default `align`.
+- **Dynamic themes move the plot after the legend.** The theme's hook resets
+  `mar` to the theme's own at the legend's `plot.new()`, and tinyplot()
+  reinstates its computed margins afterwards, so the plot ends up in a
+  different region from the one the legend was placed against.
+  `stack_legends()` corrects for this (`legend_env$mar_plot`, the margins
+  tinyplot() set before the legend), so aligned and stacked legends line up
+  with the final plot. A lone centred legend takes the old path and is still
+  off-centre by half the difference (already the case on main; see "Not done
+  yet").
+- **No internal `plot.new()`.** After the band is applied, `tinylegends()`
+  refreshes the coordinate mapping with `par(usr = par("usr"))` and moves the
+  clipping region with `clip()`, which is all the old internal `plot.new()`
+  did for us. Being inside `recordGraphics()`, it runs on every replay, where
+  a `plot.new()` would fire the `before.plot.new` hooks (the margin
+  hand-back included) mid-redraw. At that point `usr` is the linear one
+  `setup_legend()`'s `plot.new()` left, so `clip()` needs no log handling.
 
 ---
 
@@ -121,17 +180,17 @@ The *next* plot must start from the caller's margins again:
 ### Replays (window resize, `replayPlot()`, recorded plots)
 
 Base `plot.new()` entries in the display list replay at C level and never
-run R hooks, but `tinylegend()` sits inside `recordGraphics()` and calls
-`plot.new()` itself, on every replay, at any size. Two rules follow:
+run R hooks. Code inside `recordGraphics()` runs in R on every replay, at any
+size, so two rules follow:
 
-- **Internal `plot.new()` calls leave the hand-back hook out.**
-  `tinylegend()` filters it from the hook list (`is_mar_reset_hook()`) for its
-  redraw, and puts the list back even if `plot.new()` fails
-  (`tryCatch(..., finally = )`). Otherwise a replay uses up the reset
-  part-way through, and the next plot inherits the legend's margins. A
-  `dev.size()` check cannot replace this: same-size replays (`replayPlot()`,
-  printing a recorded plot) hit it too. (Positron's Ark device does not
-  replay in R on a pane resize at all.)
+- **No `plot.new()` inside `recordGraphics()`.** It would fire the hand-back
+  hook part-way through a replay, using up the reset, so the next plot would
+  inherit the legend's margins. A `dev.size()` check cannot guard it:
+  same-size replays (`replayPlot()`, printing a recorded plot) hit it too.
+  `tinylegends()` used to call `plot.new()` and filter our hook out of the
+  hook list (`is_mar_reset_hook()`) around it; it now refreshes the
+  coordinates without one (see "Several legends" above). (Positron's Ark
+  device does not replay in R on a pane resize at all.)
 - **The sentinels are refreshed at the end of every replay.** A resize
   re-measures the legend (its space shifted by ~0.02 lines on Quartz) and
   changes `plt`, so sentinels from the original draw no longer match.
@@ -249,28 +308,35 @@ restored `mfg`, which forced one last re-clip.
 
 ---
 
-## Not done yet (see the plan for #329/#472)
+## Not done yet
 
-- One `recordGraphics()` pass for all legends, placing each at explicit
-  coordinates in a shared band, so that more than two legends can stack (#472).
-  While rewriting the legend code, try to simplify the margin hand-back
-  (untested ideas, revisit in that PR):
-  - **Drop `tinylegend()`'s internal `plot.new()`.** It only refreshes the
-    plot region after `par(mar = )`. If `par(usr = par("usr"))` can do that
-    instead, as in `legend_outer_margins()`, the hook juggling around it
-    (filtering out the hand-back hook, the `tryCatch(finally = )`) goes, and
-    so does the rule that internal `plot.new()` calls must leave the
-    hand-back hook out. Check what `plot.new()` also resets (clipping, `usr`,
-    `par(new)`) before relying on it.
+- A user-facing way to ask for more than two legends (e.g. legends for
+  `pch` or `lty` alongside `col`; #31, #210, #455). The engine takes any
+  number; only bubble plots use more than one today.
+- Margin hand-back ideas still open:
   - **Make the reserved legend space size-invariant.** The post-replay
     refresh (`record_mar_refresh()`) exists because a resize re-measures the
     legend and its space drifts by ~0.02 lines, which would otherwise look
-    like a user's change to `mar`. If the new engine reserves the same number
-    of lines at any size, that refresh may be unnecessary outside ephemeral
+    like a user's change to `mar`. If the band reserved the same number of
+    lines at any size, that refresh may be unnecessary outside ephemeral
     themes (`reinstate_plot_region()` refreshes for those anyway).
-  - **Centralise the legend's share of `mar`.** One shared band could own
-    `mar_added`, so that fewer places need to know to add it back with
-    `legend_mar()`.
+  - **Fewer places that know about the legend's share of `mar`.** The band
+    now has one owner (the first legend's `mar_added`), but `legend_mar()`
+    still has to be called wherever `mar` is rewritten later.
+- Custom titles for each of several legends. Today only the `by` legend's
+  title can be set (`legend = list(title = )`); a bubble legend's is always
+  the deparsed `cex` argument, set in `prepare_legend_multi()`. To follow
+  this PR (possibly with the formula-aesthetics API).
+- Under dynamic themes, a lone centred `"bottom!"`/`"top!"` legend is
+  centred on the theme's plot region, not the final one (e.g. ~40 px left of
+  centre under `tinytheme("clean")`), and side legends likewise vertically.
+  Placing every legend against the final region (start
+  `legend_outer_margins()` from `legend_env$omar` rather than the hook's
+  `par("mar")`) fixes it, but also moves the plot itself through the dynmar
+  code and changes ~60 themed snapshots, so it needs its own PR.
+- Gradient swatches at the bottom/top are drawn with `ybottom > ytop`, which
+  svglite renders one swatch-height too high (overlapping the axis title in
+  the SVG snapshots only; PNG and PDF are fine).
 - Pairs plots (`tinyplot.data.frame()`) still use `par(mfrow = c(n, n))`, so a
   pairs plot can't sit inside a user's layout.
 - Later, not tied to a PR: when `restore.par` is finally removed, its branches

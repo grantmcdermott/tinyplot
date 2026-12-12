@@ -429,7 +429,10 @@ draw_facet_window = function(
 
 
     # A re-levelled panel (facet.args$drop.levels) has its own category
-    # positions; otherwise every panel shares the global set.
+    # positions and labels; otherwise every panel shares the global set. Used
+    # by both the axes and the grid below. Like `.fusr`, the per-panel maps
+    # travel via .tinyplot_env rather than as another pair of arguments; see
+    # facet_relevel().
     .fxlabs = facet_labs[["x"]][[ii]] %||% xlabs
     .fylabs = facet_labs[["y"]][[ii]] %||% ylabs
 
@@ -491,9 +494,6 @@ draw_facet_window = function(
         # individual facet.
         xfree = if (!is.null(facet)) xfree_split[[ii]] else xcat
         yfree = if (!is.null(facet)) yfree_split[[ii]] else ycat
-        # Like `.fusr` below, the per-panel maps (`.fxlabs`, `.fylabs`) travel via
-        # .tinyplot_env rather than as another pair of arguments; see
-        # facet_relevel().
         # `.pad`: room for the geometry drawn around an end category, as
         # lim_args() adds to the fixed limits. A categorical axis is a set rather
         # than a range, so the panel also keeps all of *its* ticks (every

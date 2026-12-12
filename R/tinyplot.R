@@ -1722,22 +1722,25 @@ tinyplot.default = function(
     }
 
     ann = as.logical(ann)
-    # In recordGraphics(): a "top!" legend's band (which main sits above) is
-    # re-measured on a resize.
-    if (ann) recordGraphics(
-      draw_title(
-        main, sub, cap, xlab, ylab, legend, legend_args, opar,
-        xlab_line_offset = xlab_line_offset,
-        ylab_line_offset = ylab_line_offset
-      ),
-      list = list(
+    if (ann) {
+      title_args = list(
         main = main, sub = sub, cap = cap, xlab = xlab, ylab = ylab,
         legend = legend, legend_args = legend_args, opar = opar,
         xlab_line_offset = if (!is.null(dynmar_computed)) .side1_raw else 0,
         ylab_line_offset = if (!is.null(dynmar_computed)) .side2_raw - max(0, .ymgp_shift) - .ylab_cex_shift else 0
-      ),
-      env = getNamespace("tinyplot")
-    )
+      )
+      # A "top!" legend's band (which main sits above) is re-measured on a
+      # resize, so the title must be redrawn from it then.
+      if (has_legend && identical(legend_args[["x"]], "top!")) {
+        recordGraphics(
+          do.call(draw_title, title_args, quote = TRUE),
+          list = list(title_args = title_args),
+          env = getNamespace("tinyplot")
+        )
+      } else {
+        do.call(draw_title, title_args, quote = TRUE)
+      }
+    }
   }
 
 

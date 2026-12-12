@@ -66,8 +66,9 @@ Consequences to keep in mind:
   `dynmar_computed[3]` as first drawn (`top_added0`), so `legend_mar()` adds
   only the change since then. That change can be a whole row: a stack of
   "top!" legends goes from side by side to one row each when the plot gets
-  too narrow. The title, which sits above the band, is drawn in
-  `recordGraphics()` for the same reason.
+  too narrow. With a "top!" legend, the title, which sits above the band, is
+  drawn in `recordGraphics()` for the same reason (other plots keep the plain
+  call, which replays in C).
 - **Axis-label space next to a "left!"/"bottom!" legend** is the *base* margin
   (`legend_env$omar_base`), not `par("mar")`, which now includes the soma.
   See `measure_legend_inset()` and `draw_gradient_swatch(mar_base = )`.

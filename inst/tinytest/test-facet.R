@@ -991,6 +991,30 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "facet_drop_levels")
 
+category_grid_data = data.frame(
+  category = factor(c("a", "b", "b", "c", "d")),
+  value = 2:6,
+  panel = c("A", "A", "B", "B", "B")
+)
+f = function() {
+  tinyplot(
+    value ~ category, data = subset(category_grid_data, panel == "A"),
+    type = "pointrange", ymin = value - 0.5, ymax = value + 0.5,
+    grid = TRUE
+  )
+}
+expect_snapshot_plot(f, label = "categorical_grid")
+
+f = function() {
+  tinyplot(
+    value ~ category, data = category_grid_data, facet = ~panel,
+    type = "pointrange", ymin = value - 0.5, ymax = value + 0.5,
+    facet.args = list(free = TRUE, drop.levels = TRUE),
+    grid = "Y", flip = TRUE, xlim = "rev"
+  )
+}
+expect_snapshot_plot(f, label = "facet_categorical_grid_flip_drop_levels")
+
 # Same for a type whose geometry is drawn around the category rather than on it:
 # the boxes are re-spaced with it, and the end ones stay inside the panel.
 f = function() {

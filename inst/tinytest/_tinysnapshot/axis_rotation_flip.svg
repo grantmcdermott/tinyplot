@@ -59,13 +59,9 @@
 <line x1='263.03' y1='456.48' x2='263.03' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='341.31' y1='456.48' x2='341.31' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='419.59' y1='456.48' x2='419.59' y2='8.64' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='98.02' y1='439.89' x2='495.36' y2='439.89' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='98.02' y1='370.78' x2='495.36' y2='370.78' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='98.02' y1='301.67' x2='495.36' y2='301.67' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='98.02' y1='232.56' x2='495.36' y2='232.56' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='98.02' y1='163.45' x2='495.36' y2='163.45' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='98.02' y1='94.34' x2='495.36' y2='94.34' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='98.02' y1='25.23' x2='495.36' y2='25.23' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <polygon points='306.87,426.07 306.87,315.49 425.85,315.49 425.85,426.07 ' style='stroke-width: 0.75; stroke: none; fill: #E3E9F2;' />
 <line x1='356.97' y1='426.07' x2='356.97' y2='315.49' style='stroke-width: 2.25; stroke: #4E79A7; stroke-linecap: butt;' />
 <line x1='284.95' y1='370.78' x2='306.87' y2='370.78' style='stroke-width: 0.75; stroke: #4E79A7; stroke-dasharray: 4.00,4.00;' />

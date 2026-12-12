@@ -36,7 +36,7 @@
 <text x='469.61' y='277.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='17.34px' lengthAdjust='spacingAndGlyphs'>3rd</text>
 <text x='469.61' y='295.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='28.02px' lengthAdjust='spacingAndGlyphs'>Crew</text>
 <text x='238.83' y='499.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Sex</text>
-<text transform='translate(12.96,232.56) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='46.69px' lengthAdjust='spacingAndGlyphs'>Survived</text>
+<text transform='translate(12.96,232.56) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='46.69px' lengthAdjust='spacingAndGlyphs'>Survived</text>
 </g>
 <defs>
   <clipPath id='cpNTkuOTB8MTk0LjQ4fDI0LjQ4fDQ1Ni40OA=='>
@@ -56,12 +56,6 @@
 <line x1='139.07' y1='456.48' x2='139.07' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='165.46' y1='456.48' x2='165.46' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='191.85' y1='456.48' x2='191.85' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='59.90' y1='456.48' x2='194.48' y2='456.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='59.90' y1='370.08' x2='194.48' y2='370.08' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='59.90' y1='283.68' x2='194.48' y2='283.68' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='59.90' y1='197.28' x2='194.48' y2='197.28' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='59.90' y1='110.88' x2='194.48' y2='110.88' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='59.90' y1='24.48' x2='194.48' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 </g>
 <defs>
   <clipPath id='cpMjUyLjk0fDM4Ny41M3wyNC40OHw0NTYuNDg='>
@@ -81,12 +75,6 @@
 <line x1='332.11' y1='456.48' x2='332.11' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='358.50' y1='456.48' x2='358.50' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 <line x1='384.89' y1='456.48' x2='384.89' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='252.94' y1='456.48' x2='387.53' y2='456.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='252.94' y1='370.08' x2='387.53' y2='370.08' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='252.94' y1='283.68' x2='387.53' y2='283.68' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='252.94' y1='197.28' x2='387.53' y2='197.28' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='252.94' y1='110.88' x2='387.53' y2='110.88' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
-<line x1='252.94' y1='24.48' x2='387.53' y2='24.48' style='stroke-width: 0.75; stroke: #D3D3D3; stroke-dasharray: 1.00,3.00;' />
 </g>
 <g clip-path='url(#cpNTkuOTB8MTk0LjQ4fDI0LjQ4fDQ1Ni40OA==)'>
 <rect x='59.90' y='24.48' width='109.96' height='432.00' style='stroke-width: 0.75; fill: #4D79A7;' />
@@ -227,13 +215,6 @@
 <text x='397.61' y='201.41' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.6</text>
 <text x='397.61' y='115.01' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.8</text>
 <text x='397.61' y='28.61' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>1.0</text>
-</g>
-<defs>
-  <clipPath id='cpODMuNTJ8MzgwLjMzfDU5LjA0fDQwNi4wOA=='>
-    <rect x='83.52' y='59.04' width='296.81' height='347.04' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpODMuNTJ8MzgwLjMzfDU5LjA0fDQwNi4wOA==)'>
 </g>
 </g>
 </svg>

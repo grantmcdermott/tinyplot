@@ -428,6 +428,11 @@ draw_facet_window = function(
     }
 
 
+    # A re-levelled panel (facet.args$drop.levels) has its own category
+    # positions; otherwise every panel shares the global set.
+    .fxlabs = facet_labs[["x"]][[ii]] %||% xlabs
+    .fylabs = facet_labs[["y"]][[ii]] %||% ylabs
+
     # axes, frame.plot and grid
     if (isTRUE(axes) || isTRUE(facet.args[["free"]])) {
       # Note `cex.axis` rather than `cex`: base `axis()` sizes its tick labels
@@ -486,12 +491,9 @@ draw_facet_window = function(
         # individual facet.
         xfree = if (!is.null(facet)) xfree_split[[ii]] else xcat
         yfree = if (!is.null(facet)) yfree_split[[ii]] else ycat
-        # A re-levelled panel (facet.args$drop.levels) has its own category
-        # positions and labels; otherwise every panel shares the global set. Like
-        # `.fusr` below, the maps travel via .tinyplot_env rather than as another
-        # pair of arguments; see facet_relevel().
-        .fxlabs = facet_labs[["x"]][[ii]] %||% xlabs
-        .fylabs = facet_labs[["y"]][[ii]] %||% ylabs
+        # Like `.fusr` below, the per-panel maps (`.fxlabs`, `.fylabs`) travel via
+        # .tinyplot_env rather than as another pair of arguments; see
+        # facet_relevel().
         # `.pad`: room for the geometry drawn around an end category, as
         # lim_args() adds to the fixed limits. A categorical axis is a set rather
         # than a range, so the panel also keeps all of *its* ticks (every
@@ -810,11 +812,18 @@ draw_facet_window = function(
         draw_x = draw_y = FALSE
       }
 
+      # Categorical positions of the horizontal and vertical axes. A flipped
+      # boxplot draws the x variable on the vertical axis (see `.xside`).
+      .glabs_h = if (.xside == 1L) .fxlabs else .fylabs
+      .glabs_v = if (.yside == 2L) .fylabs else .fxlabs
+
       if (draw_x || draw_y) {
 
         if (draw_x) {
           if (!is.null(xaxb)) {
             xg = xaxb
+          } else if (length(.glabs_h)) {
+            xg = .glabs_h
           } else {
             xg = if (!inherits(x, c("POSIXt", "Date"))) axTicks(side = 1) else axTicksDateTime(side = 1, x = x)
           }
@@ -829,6 +838,8 @@ draw_facet_window = function(
         if (draw_y) {
           if (!is.null(yaxb)) {
             yg = yaxb
+          } else if (length(.glabs_v)) {
+            yg = .glabs_v
           } else {
             yg = if (!inherits(y, c("POSIXt", "Date"))) axTicks(side = 2) else axTicksDateTime(side = 2, x = x)
           }

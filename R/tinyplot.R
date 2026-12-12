@@ -1722,10 +1722,21 @@ tinyplot.default = function(
     }
 
     ann = as.logical(ann)
-    if (ann) draw_title(
-      main, sub, cap, xlab, ylab, legend, legend_args, opar,
-      xlab_line_offset = if (!is.null(dynmar_computed)) .side1_raw else 0,
-      ylab_line_offset = if (!is.null(dynmar_computed)) .side2_raw - max(0, .ymgp_shift) - .ylab_cex_shift else 0
+    # In recordGraphics(): a "top!" legend's band (which main sits above) is
+    # re-measured on a resize.
+    if (ann) recordGraphics(
+      draw_title(
+        main, sub, cap, xlab, ylab, legend, legend_args, opar,
+        xlab_line_offset = xlab_line_offset,
+        ylab_line_offset = ylab_line_offset
+      ),
+      list = list(
+        main = main, sub = sub, cap = cap, xlab = xlab, ylab = ylab,
+        legend = legend, legend_args = legend_args, opar = opar,
+        xlab_line_offset = if (!is.null(dynmar_computed)) .side1_raw else 0,
+        ylab_line_offset = if (!is.null(dynmar_computed)) .side2_raw - max(0, .ymgp_shift) - .ylab_cex_shift else 0
+      ),
+      env = getNamespace("tinyplot")
     )
   }
 

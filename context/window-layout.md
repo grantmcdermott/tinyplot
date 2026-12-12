@@ -62,7 +62,12 @@ Consequences to keep in mind:
   `recordGraphics()` list (`.last_legend_env` hands it from `render_legends()`
   to `tinyplot.default()`; with several legends, the first one's env, which
   owns the shared band). "top!" has its own path (`.top_legend_soma`,
-  `dynmar_title_mar`); see `dynmar.md`.
+  `dynmar_title_mar`); see `dynmar.md`. Its band is already in
+  `dynmar_computed[3]` as first drawn (`top_added0`), so `legend_mar()` adds
+  only the change since then. That change can be a whole row: a stack of
+  "top!" legends goes from side by side to one row each when the plot gets
+  too narrow. The title, which sits above the band, is drawn in
+  `recordGraphics()` for the same reason.
 - **Axis-label space next to a "left!"/"bottom!" legend** is the *base* margin
   (`legend_env$omar_base`), not `par("mar")`, which now includes the soma.
   See `measure_legend_inset()` and `draw_gradient_swatch(mar_base = )`.

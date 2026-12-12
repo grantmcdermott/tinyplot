@@ -364,3 +364,19 @@ f = function() {
   )
 }
 expect_snapshot_plot(f, label = "legend_adj_legend_theme")
+
+# under a dynamic theme, end legends that fit the theme's plot region but not
+# the (narrower) plot that tinyplot()'s margins leave go one row each
+f = function() tinyplot(
+  Sepal.Length ~ Petal.Length | Species, data = iris, cex = iris$Petal.Width,
+  legend = "bottom!", theme = "clean"
+)
+expect_snapshot_plot(f, label = "legend_rows_dynmar", width = 7, height = 5)
+
+# an aligned corner gradient is shifted from the centred swatch, not from its
+# corner (which would move it twice)
+f = function() tinyplot(
+  Sepal.Length ~ Petal.Length | Sepal.Width, data = iris,
+  legend = list("topright!", align = "top")
+)
+expect_snapshot_plot(f, label = "legend_align_gradient_corner")

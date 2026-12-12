@@ -105,6 +105,8 @@ apply_legend_soma = function(legend_env, soma) {
   # Kept on the env (not just a global) so that code replayed after the legend
   # on a resize reads the soma re-measured for the new size; see legend_mar().
   legend_env$mar_added = added
+  # The "top!" band as first drawn, which dynmar_computed[3] has baked in.
+  legend_env$top_added0 = legend_env$top_added0 %||% added[3]
   par(mar = legend_env$omar)
   if (added[3] > 0) set_environment_variable(.top_legend_soma = soma)
   invisible(added)
@@ -115,10 +117,15 @@ apply_legend_soma = function(legend_env, soma) {
 # were computed without it (e.g. dynmar_computed). Call this inside
 # recordGraphics(), with the legend env bound there too: the legend's soma is
 # re-measured on every replay, and is not exactly size-invariant. "top!" has
-# its own path (dynmar_title_mar), so side 3 is left alone.
+# its own path (dynmar_title_mar), and `mar` already holds its band as first
+# drawn, so side 3 only gets the change since then (a stack of "top!" legends
+# can switch between one row and several on a resize).
 legend_mar = function(mar, legend_env = NULL) {
   added = if (is.environment(legend_env)) legend_env$mar_added
-  if (!is.null(added)) mar[-3] = mar[-3] + added[-3]
+  if (!is.null(added)) {
+    mar[-3] = mar[-3] + added[-3]
+    mar[3] = mar[3] + added[3] - legend_env$top_added0
+  }
   mar
 }
 
@@ -469,7 +476,10 @@ legend_band_soma = function(envs) {
   # each, so that the heights add up (sharing one lmar).
   w_in = vapply(envs, function(e) legend_extent(e)[1], numeric(1))
   gap_in = grconvertX(legend_gap, "lines", "inches") - grconvertX(0, "lines", "inches")
-  e1$rows = sum(w_in) + gap_in * (length(envs) - 1) > par("pin")[1]
+  d = plot_mar_shift(e1)
+  room_in = par("pin")[1] -
+    (grconvertX(d[2] + d[4], "lines", "inches") - grconvertX(0, "lines", "inches"))
+  e1$rows = sum(w_in) + gap_in * (length(envs) - 1) > room_in
   if (!e1$rows) return(max(somas))
   sum(somas - sum(e1$lmar)) + legend_gap * (length(envs) - 1) + sum(e1$lmar)
 }
@@ -487,6 +497,14 @@ legend_extent = function(legend_env) {
       strwidth(tail(labs, 1), units = "inches") / 2
   }
   ext
+}
+
+
+# How far (in lines, per side) the plot's own margins will exceed the current
+# ones: nonzero only under a dynamic theme (see stack_legends()).
+plot_mar_shift = function(legend_env) {
+  if (is.null(legend_env$mar_plot)) return(numeric(4))
+  legend_env$mar_plot - par("mar")
 }
 
 
@@ -511,17 +529,13 @@ stack_legends = function(envs) {
   # legend is placed against the theme's margins (its hook reset them at
   # plot.new()), and tinyplot() reinstates its own afterwards, which moves the
   # plot. Aligning to the current region would then miss the plot.
-  lo = 0
-  hi = 1
-  if (!is.null(e1$mar_plot)) {
-    d = e1$mar_plot - par("mar")
-    if (e1$outer_side) {
-      lo = lines_to_npc_y(d[3])
-      hi = 1 - lines_to_npc_y(d[1])
-    } else {
-      lo = lines_to_npc_x(d[2])
-      hi = 1 - lines_to_npc_x(d[4])
-    }
+  d = plot_mar_shift(e1)
+  if (e1$outer_side) {
+    lo = lines_to_npc_y(d[3])
+    hi = 1 - lines_to_npc_y(d[1])
+  } else {
+    lo = lines_to_npc_x(d[2])
+    hi = 1 - lines_to_npc_x(d[4])
   }
   room = hi - lo
 
@@ -566,6 +580,9 @@ stack_legends = function(envs) {
     if (e$outer_side) {
       # Default: vertically centred, i.e. top at (1 - h) / 2 below the plot top.
       if (e$gradient) {
+        # The shift is from the centred swatch, so drop any corner anchor
+        # ("topright!" with `align`).
+        e$args[["x"]] = sub("^(top|bottom)", "", e$args[["x"]])
         sgn = if (e$outer_right) 1 else -1
         e$gradient_shift = c(sgn * across[i] * dx, ((1 - h[i]) / 2 - along[i]) * dy)
       } else {

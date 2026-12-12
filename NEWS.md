@@ -65,6 +65,8 @@ where the formatting is also better._
   (#761 @grantmcdermott)
 - Partial axis limits are now correctly applied when the axes are flipped.
   (#762 @M-Colley)
+- Grid lines on categorical axes now use the category positions within each
+  panel. (#763 @M-Colley)
 
 ### Documentation
 

@@ -1060,7 +1060,7 @@ facet_focus = function(k, free = FALSE) {
   if (isFALSE(p[["xpd"]])) {
     if (p[["xlog"]]) usr[1:2] = 10^usr[1:2]
     if (p[["ylog"]]) usr[3:4] = 10^usr[3:4]
-    graphics::clip(usr[1], usr[2], usr[3], usr[4])
+    clip(usr[1], usr[2], usr[3], usr[4])
   }
   invisible(NULL)
 }

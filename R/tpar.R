@@ -50,6 +50,7 @@
 #' @section Additional Graphical Parameters:
 #'
 #' * `adj.cap`: Numeric value between 0 and 1 controlling the alignment of the plot caption. Defaults to `0.5` (centered) for the default theme, and `1` (right-aligned) for all other themes.
+#' * `adj.legend`: Numeric value between 0 and 1 controlling where an outer legend (e.g. `"right!"` or `"bottom!"`) sits along its margin: `0` at the start (the plot's left edge for `"bottom!"`/`"top!"`, its top for `"right!"`/`"left!"`), `0.5` centred, `1` at the end. Also justifies the title of a `"bottom!"`/`"top!"` legend to match. Defaults to `NULL` (centred). Overridden by a keyword `align` in the legend arguments, e.g. `legend = list("bottom!", align = "left")`; see [tinyplot].
 #' * `adj.xlab`: Numeric value between 0 and 1 controlling the alignment of the x-axis label.
 #' * `adj.ylab`: Numeric value between 0 and 1 controlling the alignment of the y-axis label.
 #' * `cairo`: Logical indicating whether \code{\link[grDevices]{cairo_pdf}} should be used when writing plots to PDF. If `FALSE`, then \code{\link[grDevices]{pdf}} will be used instead, with implications for embedding (non-standard) fonts. Only used if `tinyplot(..., file = "<filename>.pdf")` is called. Defaults to the value of `capabilities("cairo")`.
@@ -265,6 +266,7 @@ get_tpar = function(opts, default = NULL, tpar_list = NULL) {
 
 known_tpar = c(
     "adj.cap",
+    "adj.legend",
     "adj.main",
     "adj.sub",
     "adj.xlab",
@@ -338,6 +340,7 @@ assign_tpar = function(opts) {
 
 assert_tpar = function(.tpar) {
   assert_numeric(.tpar[["adj.cap"]], len = 1, lower = 0, upper = 1, null.ok = TRUE, name = "adj.cap")
+  assert_numeric(.tpar[["adj.legend"]], len = 1, lower = 0, upper = 1, null.ok = TRUE, name = "adj.legend")
   assert_numeric(.tpar[["adj.main"]], len = 1, lower = 0, upper = 1, null.ok = TRUE, name = "adj.main")
   assert_numeric(.tpar[["adj.sub"]], len = 1, lower = 0, upper = 1, null.ok = TRUE, name = "adj.sub")
   assert_numeric(.tpar[["adj.xlab"]], len = 1, lower = 0, upper = 1, null.ok = TRUE, name = "adj.xlab")

@@ -155,3 +155,28 @@ plt(weight ~ Time | Chick, data = ChickWeight, type = "l",
 aspect ratio that we use for figures on our website. But for regular interactive 
 plots, or plots saved to disk, the aesthetic effect should be quite pleasing.)
 
+
+### Aligning outer legends
+
+Outer legends are centred along their margin by default. Use `align` to move
+them to one side instead: `"left"` or `"right"` for `"bottom!"` and `"top!"`
+legends, and `"top"` or `"bottom"` for `"right!"` and `"left!"` legends. For
+example, to line up a bottom legend with the left edge of the facet panels:
+
+```{r}
+plt(Sepal.Length ~ Petal.Length | Species, data = iris, facet = ~Species,
+    legend = list("bottom!", align = "left"))
+```
+
+To make this the default for all plots (or for a theme), set the numeric
+`adj.legend` parameter via `tpar()` or `tinytheme()`. Here `0` means the start
+of the margin (the left edge, or the top for side legends), `0.5` the centre,
+and `1` the end. Plots with more than one legend, like this bubble plot, are
+aligned as a block:
+
+```{r}
+tinytheme("web", adj.legend = 0)
+plt(Sepal.Length ~ Petal.Length | Species, data = iris,
+    cex = iris$Petal.Width, legend = "bottom!")
+tinytheme() # reset
+```

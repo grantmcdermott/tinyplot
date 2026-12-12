@@ -13,7 +13,8 @@ draw_gradient_swatch(
   outer_right,
   outer_bottom,
   user_inset = FALSE,
-  mar_base = par("mar")
+  mar_base = par("mar"),
+  shift = c(0, 0)
 )
 }
 \arguments{
@@ -35,6 +36,9 @@ draw_gradient_swatch(
 
 \item{mar_base}{Inner margins before the legend's own space was added; used
 for the axis-label gap between the plot and a "left!"/"bottom!" swatch.}
+
+\item{shift}{Offset \code{c(x, y)}, in user units, that moves the swatch from its
+default place to its place in a stack of legends.}
 }
 \value{
 NULL (draws gradient legend as side effect)

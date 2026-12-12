@@ -386,7 +386,16 @@ specifying "none").
 \item A list or, equivalently, a dedicated \code{legend()} function with supported
 legend arguments, e.g. "bty", "horiz", and so forth. To suppress the
 legend title, set \code{title = NULL} or \code{title = FALSE}, e.g.
-\code{legend = list(title = FALSE)}.
+\code{legend = list(title = FALSE)}. For the outer positions \code{"bottom!"} and
+\code{"top!"}, the tinyplot-specific \code{align} argument places the whole legend
+along the plot (or facet panels): \code{"left"}, \code{"center"} (default) or
+\code{"right"}, e.g. \code{legend = list("bottom!", align = "left")}, which also
+left-justifies the legend title (override with \code{title.adj}). Likewise for
+\code{"right!"} and \code{"left!"}, with \code{"top"}, \code{"center"} or \code{"bottom"}.
+A theme (or \code{tpar()}) can set the default via the numeric \code{adj.legend}
+parameter (\code{0} = left/top, \code{0.5} = centre, \code{1} = right/bottom).
+When a plot has more than one legend (e.g., a \code{by} grouping plus bubble
+sizes), they share the outer margin and \code{align} places them as a block.
 }}
 
 \item{main}{a main title for the plot, see also \code{title}.}

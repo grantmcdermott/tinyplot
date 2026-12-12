@@ -61,6 +61,7 @@ you should rather use \code{par()} instead.
 
 \itemize{
 \item \code{adj.cap}: Numeric value between 0 and 1 controlling the alignment of the plot caption. Defaults to \code{0.5} (centered) for the default theme, and \code{1} (right-aligned) for all other themes.
+\item \code{adj.legend}: Numeric value between 0 and 1 controlling where an outer legend (e.g. \code{"right!"} or \code{"bottom!"}) sits along its margin: \code{0} at the start (the plot's left edge for \code{"bottom!"}/\code{"top!"}, its top for \code{"right!"}/\code{"left!"}), \code{0.5} centred, \code{1} at the end. Also justifies the title of a \code{"bottom!"}/\code{"top!"} legend to match. Defaults to \code{NULL} (centred). Overridden by a keyword \code{align} in the legend arguments, e.g. \code{legend = list("bottom!", align = "left")}; see \link{tinyplot}.
 \item \code{adj.xlab}: Numeric value between 0 and 1 controlling the alignment of the x-axis label.
 \item \code{adj.ylab}: Numeric value between 0 and 1 controlling the alignment of the y-axis label.
 \item \code{cairo}: Logical indicating whether \code{\link[grDevices]{cairo_pdf}} should be used when writing plots to PDF. If \code{FALSE}, then \code{\link[grDevices]{pdf}} will be used instead, with implications for embedding (non-standard) fonts. Only used if \code{tinyplot(..., file = "<filename>.pdf")} is called. Defaults to the value of \code{capabilities("cairo")}.

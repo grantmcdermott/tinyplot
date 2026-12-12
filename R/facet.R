@@ -136,7 +136,7 @@ draw_facet_window = function(
   if (nfacets > 1) {
     # Set facet margins (i.e., gaps between facets)
     if (is.null(facet.args[["fmar"]])) {
-      fmar = tpar("fmar")
+      fmar = get_tpar("fmar")
     } else {
       if (length(facet.args[["fmar"]]) != 4) {
         warning(
@@ -146,7 +146,7 @@ draw_facet_window = function(
           "Resetting to fmar = c(1,1,1,1) default.",
           "\n"
         )
-        fmar = tpar("fmar")
+        fmar = get_tpar("fmar")
       } else {
         fmar = facet.args[["fmar"]]
       }

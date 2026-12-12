@@ -8,24 +8,23 @@ draw_multi_legend(legend_list, position = "right!")
 }
 \arguments{
 \item{legend_list}{A list of legend arguments, where each element is itself a
-list of arguments that can be passed on to \link{draw_legend}. Legends will be
-drawn vertically (top to bottom) in the order that they are provided. Note
-that we currently only support 2 legends, i.e. the top-level list has a
-maximum length of 2.}
+list of arguments that can be passed on to \link{draw_legend}. Legends are
+placed in the order that they are provided.}
 
 \item{position}{String indicating the base keyword position for the
-multi-legend. Currently only \code{"right!"} and \code{"left!"} are supported.}
+multi-legend: one of \code{"right!"}, \code{"left!"}, \code{"bottom!"} or \code{"top!"}. A
+corner such as \code{"bottomright!"} means \code{"right!"} with the legends aligned
+to the bottom.}
 }
 \value{
 No return value, called for side effect of drawing multiple legends.
 }
 \description{
-Handles multiple legends (e.g., color grouping + bubble size) by:
-\enumerate{
-\item Extracting dimensions from fake legends
-\item Calculating sub-positioning based on dimensions
-\item Drawing legends in ascending order of width (widest last)
-}
+Draws several legends (e.g., color grouping + bubble size)
+together in one outer margin. They share a single band of margin space,
+measured and placed in one pass, so that any number of them can stack:
+top to bottom for \code{"right!"} and \code{"left!"}, and side by side (or one row
+each, if they do not fit) for \code{"bottom!"} and \code{"top!"}.
 }
 \examples{
 \dontrun{

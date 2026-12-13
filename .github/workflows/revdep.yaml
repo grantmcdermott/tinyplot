@@ -94,7 +94,16 @@ jobs:
       - name: Install package
         run: |
           package <- "${{ matrix.package }}"
-          install.packages(package, dependencies = TRUE)
+          # List the revdep's Suggests explicitly: since r2u-setup moved to
+          # r-ci's bootstrap (Nov 2026), `dependencies = TRUE` no longer pulls
+          # them in, and R CMD check stops at "checking package dependencies"
+          deps <- tools::package_dependencies(
+            package, which = c("Depends", "Imports", "LinkingTo", "Suggests")
+          )[[1]]
+          deps <- setdiff(deps, rownames(installed.packages(priority = "base")))
+          # Vignette builders that packages often leave out of Suggests (e.g.
+          # zoo), without which R CMD check can't re-build their vignettes
+          install.packages(unique(c(package, deps, "knitr", "rmarkdown")))
           remotes::install_cran("rcmdcheck")
         shell: Rscript {0}
 
@@ -118,7 +127,10 @@ jobs:
           print(path)
           dir <- file.path("revdep", package)
           dir.create(dir, showWarnings = FALSE, recursive = TRUE)
-          check <- rcmdcheck::rcmdcheck(path, args = c("--no-manual", "--as-cran"), error_on = "never", check_dir = file.path(dir, "check"))
+          # No --as-cran: it hides every package a revdep does not declare
+          # (even installed ones), so e.g. zoo's vignettes could never build.
+          # We are looking for breakage, not policing CRAN policy.
+          check <- rcmdcheck::rcmdcheck(path, args = "--no-manual", error_on = "never", check_dir = file.path(dir, "check"))
           file.rename(file.path(dir, "check"), file.path(dir, "old"))
           saveRDS(check, file.path(dir, "old.rds"))
         shell: Rscript {0}
@@ -145,7 +157,7 @@ jobs:
           path <- dir(".github", pattern = paste0("^", package), full.names = TRUE)[[1]]
           print(path)
           dir <- file.path("revdep", package)
-          check <- rcmdcheck::rcmdcheck(path, args = c("--no-manual", "--as-cran"), error_on = "never", check_dir = file.path(dir, "check"))
+          check <- rcmdcheck::rcmdcheck(path, args = "--no-manual", error_on = "never", check_dir = file.path(dir, "check"))
           file.rename(file.path(dir, "check"), file.path(dir, "new"))
           saveRDS(check, file.path(dir, "new.rds"))
         shell: Rscript {0}
@@ -156,13 +168,28 @@ jobs:
           dir <- file.path("revdep", package)
           old <- readRDS(file.path(dir, "old.rds"))
           new <- readRDS(file.path(dir, "new.rds"))
+          # identical output proves nothing if neither check got past the
+          # dependency step, i.e., no examples, tests or vignettes ran
+          stuck <- function(x) any(grepl("checking package dependencies ... ERROR", x$errors, fixed = TRUE))
+          if (stuck(old) || stuck(new)) {
+            cat(c(old$errors, new$errors), sep = "\n")
+            stop("Check stopped at the package dependency step; nothing was tested.")
+          }
+          # An error already present before our change also passes Compare,
+          # but whatever it stopped (examples, tests, vignettes) went untested
+          for (e in old$errors) {
+            cat(sprintf("::warning title=%s: pre-existing check error::%s\n",
+              package, sub("\n.*", "", e)))
+          }
           compare <- rcmdcheck::compare_checks(old, new)
           compare
-          cmp <- compare$cmp
-          if (!identical(cmp[cmp$which == "old", "output"], cmp[cmp$which == "new", "output"])) {
+          # Fail only on problems the old check didn't have (new issues, or a
+          # newly failing install or timeout). A fix, e.g. a flaky test that
+          # failed only in the old check, passes.
+          if (compare$status %in% c("-", "i-", "t-")) {
             if (!requireNamespace("waldo", quietly = TRUE)) install.packages("waldo")
             print(waldo::compare(old, new))
-            stop("Check output differs.")
+            stop("New check problems.")
           }
         shell: Rscript {0}
 

@@ -67,6 +67,9 @@ where the formatting is also better._
   (#762 @M-Colley)
 - Grid lines on categorical axes now use the category positions within each
   panel. (#763 @M-Colley)
+- `type = "lm"` and `type = "glm"` no longer error when only some groups or
+  facets have enough observations to fit. No line is drawn for groups with fewer
+  than three. (#771 @greglum)
 
 ### Documentation
 

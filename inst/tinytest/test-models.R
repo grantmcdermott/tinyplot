@@ -66,6 +66,15 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "model_spline_facet")
 
+# groups that are too small to fit are skipped (cyl 8, am 1 has two rows). A
+# gaussian glm draws the same plot as lm, so both use one snapshot.
+for (type in c("lm", "glm")) {
+  f = function() {
+    plt(mpg ~ wt | factor(cyl), facet = ~am, data = mtcars, type = type)
+  }
+  expect_snapshot_plot(f, label = "model_small_group")
+}
+
 
 # weights (#332) -----------------------------------------------------------
 

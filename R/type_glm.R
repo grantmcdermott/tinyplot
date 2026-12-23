@@ -48,8 +48,12 @@ data_glm = function(family, se, level, type, weights = NULL, ...) {
                 return(x)
             }
             if (nrow(x) < 3) {
-                x$y = NA
-                return(x)
+                # too few points to fit: return an empty line, with the same
+                # columns as the fitted groups below
+                nd = x[c("x", "by", "facet")]
+                nd$y = NA_real_
+                if (se) nd$ymax = nd$ymin = NA_real_
+                return(nd)
             }
             # .w is NULL when no weights column is present, which glm() treats
             # the same as omitting the argument

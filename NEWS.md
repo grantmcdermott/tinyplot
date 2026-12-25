@@ -52,6 +52,8 @@ where the formatting is also better._
     lines of extra space above them.
   - The second legend of a dual legend (e.g. bubble plots) is now measured
     correctly.
+- `type_histogram(breaks = )` now accepts a function, as documented.
+  (#775 @M-Colley)
 - `file` no longer carries the current device's window arrangement (e.g.
   `par(mfrow = ...)`) over to the new file device, which wrote the plot into
   a fraction of the canvas. The `file` docs now explain how to save several

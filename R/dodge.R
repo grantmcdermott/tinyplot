@@ -107,9 +107,13 @@ dodge_positions = function(
       datapoints[[col]] = datapoints[[col]] + x_adj
     }
   } else {
-    xuniq = unique(datapoints$x)
-    for (i in seq_along(xuniq)) {
-      idx = which(datapoints$x == xuniq[i])
+    # Groups only share an x position with the other groups of their own facet.
+    # (Integer facet codes keep the combined x.facet labels unambiguous.)
+    facet = as.integer(as.factor(datapoints[["facet"]] %||% ""))
+    cells = split(
+      seq_len(nrow(datapoints)), list(datapoints$x, facet), drop = TRUE
+    )
+    for (idx in cells) {
       n = length(idx)
       d = cumsum(rep(dodge, n))
       d = d - mean(d)

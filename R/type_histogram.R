@@ -125,7 +125,7 @@ data_histogram = function(breaks = "Sturges",
         # `by == x`: colour each bin by its own position along the x-axis.
         if (x_by) datapoints$by = ""
 
-        hbreaks = ifelse(!sapply(.breaks, is.null), .breaks, "Sturges")
+        hbreaks = .breaks %||% "Sturges"
 
         # Multi-group displays fill from the palette at `ribbon.alpha`
         # transparency via the `ribbon.alpha` keyword. The transparency is there

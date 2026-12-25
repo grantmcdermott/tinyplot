@@ -63,6 +63,9 @@ where the formatting is also better._
   `restore.par = TRUE` now restores the plot region under an ephemeral theme,
   instead of leaving the themed plot's region in place.
   (#761 @grantmcdermott)
+- `type_qq()` now computes quantiles separately for each group and facet.
+  Previously, the values were sorted across the whole data, so groups were
+  drawn with each other's observations. (#772 @M-Colley)
 - Partial axis limits are now correctly applied when the axes are flipped.
   (#762 @M-Colley)
 - Grid lines on categorical axes now use the category positions within each

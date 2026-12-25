@@ -59,16 +59,15 @@ data_glm = function(family, se, level, type, weights = NULL, ...) {
             nd$by = x$by[1]
             nd$facet = x$facet[1]
             if (se == TRUE) {
-                if (identical(type, "response")) {
-                    p = predict(fit, newdata = nd, type = "link", se.fit = TRUE)
-                    p = ci(p$fit, p$se.fit, conf.level = level, fit$df.residual, backtransform = stats::family(fit)$linkinv)
-                    nd$y = p$estimate
-                    nd$ymax = p$conf.high
-                    nd$ymin = p$conf.low
-                } else {
-                    nd$y = predict(fit, newdata = nd, type = type)
-                    nd = ci(nd$y, nd$se, level, fit$df.residual, backtransform = stats::family(fit)$linkinv)
-                }
+                # response predictions get their interval on the link scale,
+                # which is then mapped back through the inverse link
+                response = identical(type, "response")
+                p = predict(fit, newdata = nd, type = if (response) "link" else type, se.fit = TRUE)
+                linkinv = if (response) stats::family(fit)$linkinv else identity
+                p = ci(p$fit, p$se.fit, conf.level = level, fit$df.residual, backtransform = linkinv)
+                nd$y = p$estimate
+                nd$ymax = p$conf.high
+                nd$ymin = p$conf.low
             } else {
                 nd$y = predict(fit, nd, type = type)
             }

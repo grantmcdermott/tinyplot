@@ -39,6 +39,9 @@ where the formatting is also better._
 
 - `restore.par = TRUE` no longer resets a user's `layout()`, and a plot's
   legend margins no longer leak into the next plot. (#761 @grantmcdermott)
+- `dodge` with the default `fixed.dodge = FALSE` now centres the groups within
+  each facet. Previously, the groups of all facets were counted together.
+  (#773 @M-Colley)
 - Printing a recorded faceted plot (`record = TRUE`) no longer leaves the
   facets' grid on the device, which put the next plot into the first panel's
   slot. (#764 @grantmcdermott)

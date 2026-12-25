@@ -47,8 +47,7 @@ type_function = function(fun = dnorm, args = list(), n = 101, ...) {
         xlim = range(datapoints[["x"]])
       }
       if (is.null(ylim)) {
-        tmp = c(list(datapoints[["x"]]), args)
-        tmp = range(tmp)
+        tmp = range(datapoints[["x"]])
         tmp = seq(tmp[1], tmp[2], length.out = n)
         tmp = c(list(tmp), args)
         tmp = do.call(fun, tmp)

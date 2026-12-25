@@ -42,6 +42,9 @@ where the formatting is also better._
 - Printing a recorded faceted plot (`record = TRUE`) no longer leaves the
   facets' grid on the device, which put the next plot into the first panel's
   slot. (#764 @grantmcdermott)
+- `type_function()` no longer treats the values of `args` as `x` values when it
+  sets the y-axis limits. Non-numeric values in `args` therefore work now, too.
+  (#776 @M-Colley)
 - Outer legend fixes that fall out of the new window arrangement logic (see
   "New features" above; #761 @grantmcdermott):
   - Long titles are no longer clipped at the edge of a `"right!"` legend's

@@ -3,6 +3,9 @@
 #
 
 by_aesthetics = function(settings) {
+  # aesthetics mapped to several variables; see aesthetics_formula.R
+  if (!is.null(settings$aes)) return(by_aesthetics_mapped(settings))
+
   env2env(
     settings,
     environment(),

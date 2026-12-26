@@ -704,7 +704,7 @@ prepare_legend = function(settings) {
   # Generate labels for discrete legends
   if (legend_draw_flag && isFALSE(by_continuous) && (!bubble || multi_legend)) {
     if (ngrps > 1) {
-      lgnd_labs = if (is.factor(datapoints$by)) levels(datapoints$by) else unique(datapoints$by)
+      lgnd_labs = levels(as.factor(datapoints$by)) # same order as the groups
     } else {
       lgnd_labs = ylab
     }

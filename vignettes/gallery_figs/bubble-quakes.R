@@ -4,7 +4,7 @@ plt(
   lat ~ long | depth, data = transform(quakes, magnitude = mag),
   cex = ~magnitude, clim = c(0.5, 4.5),
   pch = 21, col = "#3D3532", fill = 0.7,
-  xlab = "Longitutde", ylab = "Latitude",
+  xlab = "Longitude", ylab = "Latitude",
   main = "Earthquakes off Fiji",
   sub = "Data courtesy of the Harvard PRIM-H project",
   # custom ephemeral theme

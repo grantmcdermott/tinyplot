@@ -80,6 +80,14 @@ covered: adding a second *boxplot* layer with a different grouping, since
   Splitting the data by group is not part of this, and has to stay: lines,
   per-group statistics, and the `draw` functions of (custom) types rely on it.
 - Two-sided formulas for custom values (see "Why formulas").
+- **Titles and labellers per legend.** With several legends, a custom `title`
+  only reaches the first one, while a `labeller` applies to all of them. Allow
+  names for either, by aesthetic (or `by`), e.g.
+  `legend = list(title = c(by = "Depth", cex = "Magnitude"))` and
+  `legend = list(labeller = list(cex = ","))`. Legends that aren't named keep
+  their defaults, any aesthetic of a shared legend will do, and unnamed values
+  work as they do now. Needed in both `aes_legend_specs()` and
+  `prepare_legend_multi()`.
 - **Gradient fills.** Mapping `fill` to a numeric variable is ignored with a
   warning for types that draw areas. What matters is whether `z` has a single
   value per slice or shape. In order, one PR each:

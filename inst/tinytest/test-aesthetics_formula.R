@@ -138,6 +138,28 @@ f = function() plt(mpg ~ wt, data = dt, col = ~date)
 expect_snapshot_plot(f, label = "aes_date")
 
 #
+## legend titles -----
+#
+
+f = function() plt(
+  mpg ~ wt | cyl, data = mt, pch = ~am, cex = ~hp,
+  legend = list(title = c(cex = "Horsepower", by = "Cylinders"))
+)
+expect_snapshot_plot(f, label = "aes_titles")
+
+# grouping plus bubbles, i.e. without any other mapped variable
+f = function() plt(
+  mpg ~ wt | cyl, data = mt, cex = ~hp,
+  legend = list("bottom!", title = list(by = quote(N[cyl]), cex = FALSE))
+)
+expect_snapshot_plot(f, label = "aes_titles_bubble")
+
+expect_error(
+  plt(mpg ~ wt | cyl, data = mt, legend = list(title = c(by = "a", foo = "b"))),
+  "must be named by aesthetic"
+)
+
+#
 ## errors and warnings -----
 #
 

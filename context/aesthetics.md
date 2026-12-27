@@ -80,3 +80,18 @@ covered: adding a second *boxplot* layer with a different grouping, since
   Splitting the data by group is not part of this, and has to stay: lines,
   per-group statistics, and the `draw` functions of (custom) types rely on it.
 - Two-sided formulas for custom values (see "Why formulas").
+- **Gradient fills.** Mapping `fill` to a numeric variable is ignored with a
+  warning for types that draw areas. What matters is whether `z` has a single
+  value per slice or shape. In order, one PR each:
+  1. Strips along x for `ribbon`, `area`, `density` and `violin`, sharing one
+     helper with ridge. `segmented_polygon()` is close, but assumes a flat
+     baseline and colours by x. For `ribbon`/`area`, any `z` with one value per
+     x works; for `density`/`violin`, only the plotted variable itself does.
+     Keep the warning otherwise.
+  2. One colour per shape for `polygon`, `polypath` and `rect`, e.g.
+     `| id, fill = ~z` for choropleths (cf. #210). Bars and bins would need a
+     summary of `z`.
+  3. A 2D density type (`type_bkde()`, cf. #667). This is a type rather than a
+     fill, since the colour is computed from x and y. A binned estimate needs
+     only a few lines of base R (not `KernSmooth`), and can draw through
+     `type_tile()` with a numeric `by`, as hexbin does.

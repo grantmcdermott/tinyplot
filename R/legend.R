@@ -630,6 +630,33 @@ gradient_legend_labs = function(x, ncolors, nlabs = 5) {
 }
 
 
+## Custom titles for separate legends, named by aesthetic (or `by`), as a list.
+## NULL for a regular title, which goes with the first legend.
+get_legend_titles = function(title) {
+  nms = names(title)
+  known = c("by", "fill", aes_mappable)
+  if (is.null(nms) || !any(nms %in% known)) return(NULL)
+  if (!all(nms %in% known)) {
+    stop(
+      "Legend titles must be named by aesthetic: ",
+      paste0("`", known, "`", collapse = ", "), ".",
+      call. = FALSE
+    )
+  }
+  names(title)[nms == "fill"] = "bg"
+  # keep plotmath, e.g. expression(by = N[1]), from being evaluated later on
+  lapply(as.list(title), function(x) if (is.language(x)) as.expression(x) else x)
+}
+
+## The custom title for a legend that shows these aesthetics, else its default
+legend_title = function(titles, aes, default) {
+  aes = intersect(aes, names(titles))
+  if (length(aes) == 0L) return(default)
+  ttl = titles[[aes[1]]]
+  if (isFALSE(ttl)) NULL else ttl
+}
+
+
 #' Prepare legend context from settings
 #'
 #' @description Main orchestrator that determines:
@@ -660,6 +687,7 @@ prepare_legend = function(settings) {
       "datapoints",
       "legend",
       "legend_args",
+      "legend_titles",
       "ngrps",
       "null_by",
       "sub",
@@ -694,7 +722,7 @@ prepare_legend = function(settings) {
   # Handle bubble-only legend (no grouping)
   if (null_by) {
     if (bubble && !multi_legend) {
-      legend_args[["title"]] = cex_dep
+      legend_args["title"] = list(legend_title(legend_titles, "cex", cex_dep))
       lgnd_labs = names(bubble_cex)
       lgnd_cex = bubble_cex * cex_fct_adj
     } else if (is.null(legend)) {
@@ -726,6 +754,18 @@ prepare_legend = function(settings) {
   if (isTRUE(settings$type_hints[["legend_fills_from_col"]]) &&
       isTRUE(settings$type_info[["y_by"]])) {
     settings$bg = if (isTRUE(settings$lighten)) lighten_fill(col) else col
+  }
+
+  # Custom title for the grouping legend, by any aesthetic that varies with it
+  if (is.null(settings$aes) && !null_by && !is.null(legend_titles)) {
+    varies = Filter(
+      function(a) length(unique(settings[[a]])) > 1L,
+      setdiff(aes_mappable, c("col", if (bubble) "cex"))
+    )
+    legend_args["title"] = list(legend_title(
+      legend_titles, c("by", "col", varies),
+      legend_args[["title"]] %||% settings$by_dep
+    ))
   }
 
   # Mapped aesthetics: one legend per variable instead of the above

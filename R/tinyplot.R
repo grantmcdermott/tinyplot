@@ -262,12 +262,16 @@
 #'    - A list or, equivalently, a dedicated `legend()` function with supported
 #'    legend arguments, e.g. "bty", "horiz", and so forth. To suppress the
 #'    legend title, set `title = NULL` or `title = FALSE`, e.g.
-#'    `legend = list(title = FALSE)`. For the outer positions `"bottom!"` and
-#'    `"top!"`, the tinyplot-specific `align` argument places the whole legend
-#'    along the plot (or facet panels): `"left"`, `"center"` (default) or
-#'    `"right"`, e.g. `legend = list("bottom!", align = "left")`, which also
-#'    left-justifies the legend title (override with `title.adj`). Likewise for
-#'    `"right!"` and `"left!"`, with `"top"`, `"center"` or `"bottom"`.
+#'    `legend = list(title = FALSE)`. If there are several legends, a title goes
+#'    with the first of them. To set each one's title, name them by aesthetic
+#'    (or `by`), e.g. `legend = list(title = c(by = "Foo", cex = "Bar"))`; use a
+#'    list to turn off individual titles, e.g. `title = list(cex = FALSE)`.
+#'    For the outer positions `"bottom!"` and `"top!"`, the tinyplot-specific
+#'    `align` argument places the whole legend along the plot (or facet panels):
+#'    `"left"`, `"center"` (default) or `"right"`, e.g. `legend = list("bottom!",
+#'    align = "left")`, which also left-justifies the legend title (override with
+#'    `title.adj`). Likewise for `"right!"` and `"left!"`, with `"top"`,
+#'    `"center"` or `"bottom"`.
 #'    A theme (or `tpar()`) can set the default via the numeric `adj.legend`
 #'    parameter (`0` = left/top, `0.5` = centre, `1` = right/bottom).
 #'    When a plot has more than one legend (e.g., a `by` grouping plus bubble
@@ -651,8 +655,15 @@
 #' tinyplot(
 #'   Temp ~ Day | Month,
 #'   data = aq,
-#'   pch = "by",
-#'   cex = "by"
+#'   pch = "by"
+#' )
+#' 
+#' # Or, map different variables to different aesthetics via explicit formulas.
+#' # For example, pass a formula to cex to create a "bubble" plot.
+#' tinyplot(
+#'   Temp ~ Day | Month,
+#'   data = aq,
+#'   cex = ~Wind # map character size to another feature in the data
 #' )
 #'
 #' # We can add alpha transparency for overlapping points
@@ -671,30 +682,10 @@
 #' tinyplot(
 #'   Temp ~ Day | Month,
 #'   data = aq,
-#'   pch = 21, # use filled circles
-#'   cex = 2,
-#'   bg = 0.3, # numeric in [0,1] adds a grouped background fill with transparency
-#'   col = "black" # override default color mapping; give all points a black border
-#' )
-#' 
-#' # Aside: For "bubble" plots, map the `cex` arg to a variable with a formula.
-#' # This can be useful for depicting an additional dimension of the data (here:
-#' # Wind).
-#' tinyplot(
-#'   Temp ~ Day | Month,
-#'   data = aq,
 #'   pch = 21,
-#'   cex = ~Wind, # map character size to another feature in the data
-#'   bg = 0.3,
-#'   col = "black"
-#' )
-#'
-#' # Other aesthetics can be mapped to their own variables in the same way. Each
-#' # variable gets its own legend.
-#' tinyplot(
-#'   Temp ~ Wind | Month,
-#'   data = aq,
-#'   pch = ~(Solar.R > 200)
+#'   cex = ~Wind,
+#'   bg = 0.3,     # a numeric in [0,1] gives a grouped fill with transparency
+#'   col = "black" # override default colours; give all points a black border
 #' )
 #'
 #' # Converting to a grouped line plot is a simple matter of adjusting the
@@ -787,7 +778,7 @@
 #'   Temp ~ Day | Month,
 #'   data = aq,
 #'   type = "l",
-#'   legend = legend("bottom!", title = "Month of the year", bty = "o")
+#'   legend = list("bottom!", title = "Month of the year", bty = "o")
 #' )
 #'
 #' # Use legend = "direct" to place text labels at the last point of each
@@ -810,9 +801,17 @@
 #'   Temp ~ Day | Month,
 #'   data = aq,
 #'   type = "l",
-#'   legend = legend("direct", nudge_y = c(May = -1, Jun = 2)),
-#'   # legend = legend("direct", repel = TRUE), # another option
+#'   legend = list("direct", nudge_y = c(May = -1, Jun = 2)),
+#'   # legend = list("direct", repel = TRUE), # another option
 #'   theme = "clean2"
+#' )
+#' 
+#' # For multi-legends, you can adjust titles separately for each aesthetic.
+#' tinyplot(
+#'   Temp ~ Day | Month,
+#'   data = aq,
+#'   cex = ~Wind,
+#'   legend = list(title = c(cex = "Wind (mph)"))
 #' )
 #'
 #' # The default group colours are inherited from either the "R4" or "Viridis"
@@ -1104,6 +1103,7 @@ tinyplot.default = function(
     aes           = NULL,  # mapped aesthetics; see sanitize_aes()
     aes_vars      = NULL,
     legend_specs  = NULL,
+    legend_titles = NULL,  # custom titles by aesthetic; see legend_title()
     bubble        = FALSE,
     bubble_pch    = NULL,
     bubble_alpha  = NULL,
@@ -1240,6 +1240,11 @@ tinyplot.default = function(
   # spuriously normalize to the "right!" default.
   if (!isTRUE(add)) {
     settings$legend_args = sanitize_legend(settings$legend, settings$legend_args)
+    # separate titles for several legends, e.g. title = c(by = "A", cex = "B")
+    settings$legend_titles = get_legend_titles(settings$legend_args[["title"]])
+    if (!is.null(settings$legend_titles)) {
+      settings$legend_args[["title"]] = settings$by_lab
+    }
   }
 
   # alias: bg = fill

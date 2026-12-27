@@ -502,10 +502,16 @@ aes_legend_specs = function(settings) {
     )
   }
 
-  spec = function(lab, i) {
+  spec = function(lab, i, shows) {
     args = legend_args
     args["title"] = list(
-      if (no_ttl) NULL else if (user_ttl && i == 1L) ttl else lab
+      if (no_ttl) {
+        NULL
+      } else if (user_ttl && i == 1L) {
+        ttl
+      } else {
+        legend_title(settings$legend_titles, shows, lab)
+      }
     )
     if (i > 1L) args[["legend"]] = NULL
     if (!is.numeric(args[["pt.lwd"]])) args[["pt.lwd"]] = NULL
@@ -525,7 +531,11 @@ aes_legend_specs = function(settings) {
     mine = mine[!vapply(vals[mine], is.null, logical(1))]
     if (length(mine) == 0L) next
     x = vars[[key]][["x"]]
-    s = spec(vars[[key]][["lab"]], length(specs) + 1L)
+    s = spec(
+      vars[[key]][["lab"]], length(specs) + 1L,
+      # `| z` and `by = z` titles go by "by", whatever shows the variable
+      c(if (key %in% c("by", "by_fct")) "by", mine)
+    )
     for (a in names(vals)) {
       s[a] = list(if (a %in% mine) vals[[a]] else neutral(a))
     }
@@ -561,7 +571,7 @@ aes_legend_specs = function(settings) {
   }
 
   if (isTRUE(settings$bubble)) {
-    s = spec(settings$cex_dep, length(specs) + 1L)
+    s = spec(settings$cex_dep, length(specs) + 1L, "cex")
     for (a in c("pch", "lty", "lwd")) s[a] = list(neutral(a))
     if (identical(type, "p") && "lwd" %in% names(follows)) s["lwd"] = list(NULL)
     s[["col"]] = adjustcolor(par("col"), alpha.f = settings$bubble_alpha)

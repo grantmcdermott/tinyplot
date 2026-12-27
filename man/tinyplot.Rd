@@ -388,12 +388,15 @@ specifying "none").
 \item A list or, equivalently, a dedicated \code{legend()} function with supported
 legend arguments, e.g. "bty", "horiz", and so forth. To suppress the
 legend title, set \code{title = NULL} or \code{title = FALSE}, e.g.
-\code{legend = list(title = FALSE)}. For the outer positions \code{"bottom!"} and
-\code{"top!"}, the tinyplot-specific \code{align} argument places the whole legend
-along the plot (or facet panels): \code{"left"}, \code{"center"} (default) or
-\code{"right"}, e.g. \code{legend = list("bottom!", align = "left")}, which also
-left-justifies the legend title (override with \code{title.adj}). Likewise for
-\code{"right!"} and \code{"left!"}, with \code{"top"}, \code{"center"} or \code{"bottom"}.
+\code{legend = list(title = FALSE)}. If there are several legends, a title goes
+with the first of them. To set each one's title, name them by aesthetic
+(or \code{by}), e.g. \code{legend = list(title = c(by = "Foo", cex = "Bar"))}; use a
+list to turn off individual titles, e.g. \code{title = list(cex = FALSE)}.
+For the outer positions \code{"bottom!"} and \code{"top!"}, the tinyplot-specific
+\code{align} argument places the whole legend along the plot (or facet panels):
+\code{"left"}, \code{"center"} (default) or \code{"right"}, e.g. \code{legend = list("bottom!", align = "left")}, which also left-justifies the legend title (override with
+\code{title.adj}). Likewise for \code{"right!"} and \code{"left!"}, with \code{"top"},
+\code{"center"} or \code{"bottom"}.
 A theme (or \code{tpar()}) can set the default via the numeric \code{adj.legend}
 parameter (\code{0} = left/top, \code{0.5} = centre, \code{1} = right/bottom).
 When a plot has more than one legend (e.g., a \code{by} grouping plus bubble
@@ -845,8 +848,15 @@ tinyplot(
 tinyplot(
   Temp ~ Day | Month,
   data = aq,
-  pch = "by",
-  cex = "by"
+  pch = "by"
+)
+
+# Or, map different variables to different aesthetics via explicit formulas.
+# For example, pass a formula to cex to create a "bubble" plot.
+tinyplot(
+  Temp ~ Day | Month,
+  data = aq,
+  cex = ~Wind # map character size to another feature in the data
 )
 
 # We can add alpha transparency for overlapping points
@@ -865,30 +875,10 @@ tinyplot(
 tinyplot(
   Temp ~ Day | Month,
   data = aq,
-  pch = 21, # use filled circles
-  cex = 2,
-  bg = 0.3, # numeric in [0,1] adds a grouped background fill with transparency
-  col = "black" # override default color mapping; give all points a black border
-)
-
-# Aside: For "bubble" plots, map the `cex` arg to a variable with a formula.
-# This can be useful for depicting an additional dimension of the data (here:
-# Wind).
-tinyplot(
-  Temp ~ Day | Month,
-  data = aq,
   pch = 21,
-  cex = ~Wind, # map character size to another feature in the data
-  bg = 0.3,
-  col = "black"
-)
-
-# Other aesthetics can be mapped to their own variables in the same way. Each
-# variable gets its own legend.
-tinyplot(
-  Temp ~ Wind | Month,
-  data = aq,
-  pch = ~(Solar.R > 200)
+  cex = ~Wind,
+  bg = 0.3,     # a numeric in [0,1] gives a grouped fill with transparency
+  col = "black" # override default colours; give all points a black border
 )
 
 # Converting to a grouped line plot is a simple matter of adjusting the
@@ -981,7 +971,7 @@ tinyplot(
   Temp ~ Day | Month,
   data = aq,
   type = "l",
-  legend = legend("bottom!", title = "Month of the year", bty = "o")
+  legend = list("bottom!", title = "Month of the year", bty = "o")
 )
 
 # Use legend = "direct" to place text labels at the last point of each
@@ -1004,9 +994,17 @@ tinyplot(
   Temp ~ Day | Month,
   data = aq,
   type = "l",
-  legend = legend("direct", nudge_y = c(May = -1, Jun = 2)),
-  # legend = legend("direct", repel = TRUE), # another option
+  legend = list("direct", nudge_y = c(May = -1, Jun = 2)),
+  # legend = list("direct", repel = TRUE), # another option
   theme = "clean2"
+)
+
+# For multi-legends, you can adjust titles separately for each aesthetic.
+tinyplot(
+  Temp ~ Day | Month,
+  data = aq,
+  cex = ~Wind,
+  legend = list(title = c(cex = "Wind (mph)"))
 )
 
 # The default group colours are inherited from either the "R4" or "Viridis"

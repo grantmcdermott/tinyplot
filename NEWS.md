@@ -21,6 +21,9 @@ where the formatting is also better._
   plt(weight ~ Time | Chick, data = ChickWeight, type = "l", col = ~Diet)
   ```
 
+  If there are several legends, their titles can be set separately by naming
+  them, e.g. `legend = list(title = c(by = "Cylinders", cex = "Horsepower"))`.
+
   This is also the new way to request a bubble plot, i.e. `cex = ~z` instead of
   `cex = dat$z`. The latter continues to work, but is superseded.
 - `tinyplot` now works inside custom multi-plot and window arrangements, e.g.

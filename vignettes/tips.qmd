@@ -97,31 +97,6 @@ plt(
 )
 ```
 
-## Aesthetics
-
-### Mapping aesthetics to different variables
-
-The variable after the `|` in the plot formula defines the groups, and colours
-them. To map an aesthetic to some other variable, pass it a one-sided formula.
-Each variable gets its own legend:
-
-```{r}
-plt(mpg ~ wt | factor(cyl), data = mtcars, cex = ~hp, pch = ~am)
-```
-
-This works for `col`, `bg`/`fill`, `pch`, `lty`, `lwd`, and `cex`. For `col` and
-`bg`, numeric variables give a colour gradient, while for `cex` they give a
-bubble plot. Wrap them in `factor()` if you would like discrete groups instead.
-
-### Grouping by one variable, colouring by another
-
-Mapping `col` moves the colours away from the `|` variable, which continues to
-define the groups. Say that we want one line per chick, but coloured by diet:
-
-```{r}
-plt(weight ~ Time | Chick, data = ChickWeight, type = "l", col = ~Diet)
-```
-
 ## Legend
 
 ### Legend transparency

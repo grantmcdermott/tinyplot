@@ -1,9 +1,8 @@
 library(tinyplot)
 
-magnitude = quakes$mag
 plt(
-  lat ~ long | depth, data = quakes,
-  cex = magnitude, clim = c(0.5, 4.5),
+  lat ~ long | depth, data = transform(quakes, magnitude = mag),
+  cex = ~magnitude, clim = c(0.5, 4.5),
   pch = 21, col = "#3D3532", fill = 0.7,
   xlab = "Longitutde", ylab = "Latitude",
   main = "Earthquakes off Fiji",

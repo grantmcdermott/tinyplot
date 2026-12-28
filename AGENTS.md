@@ -224,10 +224,12 @@ Steps:
 3. Add `@export` tag to the constructor
 4. Run `make document` to update NAMESPACE
 5. Add tests in `inst/tinytest/test-type_<name>.R`
-6. Add snapshot SVGs by running tests on Linux (devcontainer)
-7. Add the new page to the website navigation in `altdoc/quarto_website.yml`
+6. Only name the aesthetics that the `draw` function actually uses (`ipch`,
+   `ilty`, etc.) among its arguments: mappings like `pch = ~z` go by them
+7. Add snapshot SVGs by running tests on Linux (devcontainer)
+8. Add the new page to the website navigation in `altdoc/quarto_website.yml`
 
-**Important:** Step 7 applies to any new exported function or page, not just plot types. Whenever you add or rename an exported function that gets its own `.Rd` page, add it to `altdoc/quarto_website.yml` under the appropriate section.
+**Important:** Step 8 applies to any new exported function or page, not just plot types. Whenever you add or rename an exported function that gets its own `.Rd` page, add it to `altdoc/quarto_website.yml` under the appropriate section.
 
 ### Grouped data in type `data` functions
 When a `data` function builds one piece per group, make each piece a plain
@@ -265,6 +267,11 @@ that area; don't load them all up front.
 - `context/dynmar-internals.md` — Full derivation of how R positions margin
   text, with diagnostic scripts. Read when the quick reference isn't enough
   (e.g. text drifting as `cex` scales).
+- `context/aesthetics.md` — How `col = ~z` etc. are resolved: which variables
+  split the data, the combined `by` groups and their lookup table, legends per
+  variable, and layers on dodged plots. Read before changing
+  `R/aesthetics_formula.R`, `by_aesthetics()`, `bubble()`, or the legend specs, and
+  when adding a type that draws points or lines.
 - `context/window-layout.md` — Which `par()` settings break a user's
   `mfrow`/`layout()` (never write `oma`/`omd`/`mfrow`/`fig`; restore via
   `par_safe()`), how outer legends keep their space in `mar` (one shared band

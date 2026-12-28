@@ -28,6 +28,7 @@
 recorded_state_keys = c(
   ".last_call",
   ".group_offsets",
+  ".offset_groups",
   ".offsets_axis",
   ".facet_labs",
   ".top_legend_soma",

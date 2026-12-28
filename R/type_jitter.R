@@ -80,7 +80,7 @@ data_jitter = function(factor, amount) {
                     names(xlabs) = xlvls
                     x = as.integer(xf)
                 }
-                x = x + group_offsets[as.integer(datapoints$by)]
+                x = x + layer_offsets(settings, group_offsets)[as.integer(datapoints$by)]
             } else if (identical(offsets_axis, "y")) {
                 # y-axis offsets (ridge): keyed by y-level name
                 if (is.null(ylabs)) {

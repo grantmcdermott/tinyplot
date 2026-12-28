@@ -7,6 +7,30 @@
 #' shorthand alias `plt()`.
 #'
 #' @md
+#' @section Mapping aesthetics to variables:
+#' By default, the grouping variable(s) after the `|` (i.e., `by`) determine both
+#' the groups and their colours. Pass a one-sided formula to `col`, `bg`/`fill`,
+#' `pch`, `lty`, `lwd` or `cex` to map that aesthetic to a variable of its own,
+#' e.g. `tinyplot(y ~ x | z1, data = dat, pch = ~z2)`. The rules are as follows:
+#'
+#' - `by` always defines groups. If `col` is mapped to another variable, then
+#'   `by` groups the data without colouring it. For example,
+#'   `tinyplot(y ~ time | id, data = dat, type = "l", col = ~z)` draws one line
+#'   per `id`, coloured by `z`. If there is no `by`, then `col = ~z` is the same
+#'   as `y ~ x | z`.
+#' - Discrete variables split the data into further groups, but only if the plot
+#'   type draws that aesthetic. For example, `pch = ~z` has no effect on a
+#'   regression line, so a `type = "lm"` layer ignores it.
+#' - Numeric variables give a colour gradient for `col` and `bg` (supported for
+#'   points, text, and simple lines), and a bubble plot for `cex` (points and
+#'   text). They are treated as categories by `pch`, `lty` and `lwd`. Use
+#'   `factor()` to get discrete groups in all cases.
+#' - Each variable gets its own legend. A custom legend title applies to the
+#'   first one.
+#' - Types that derive their fill or layout from a single variable (`"tile"`,
+#'   `"heatmap"`, `"hexbin"`, `"spineplot"`, and `"ridge"`) don't support
+#'   additional ones.
+#'
 #' @param x,y the x and y arguments provide the x and y coordinates for the
 #'   plot. Any reasonable way of defining the coordinates is acceptable; most
 #'   likely the names of existing vectors or columns of data frames. See the
@@ -25,6 +49,8 @@
 #'   automatic legend. (See `legend` below for customization options.) However,
 #'   groups can also be presented through other plot parameters (e.g., `pch`,
 #'   `lty`, or `cex`) by passing an appropriate `"by"` keyword; see Examples.
+#'   These parameters can also be mapped to variables other than `by`; see the
+#'   "Mapping aesthetics to variables" section.
 #'   Note that continuous (i.e., gradient) colour legends are also supported if
 #'   the user passes a numeric or integer to `by`. To group by multiple
 #'   variables, wrap them with \code{\link[base]{interaction}}.
@@ -236,12 +262,16 @@
 #'    - A list or, equivalently, a dedicated `legend()` function with supported
 #'    legend arguments, e.g. "bty", "horiz", and so forth. To suppress the
 #'    legend title, set `title = NULL` or `title = FALSE`, e.g.
-#'    `legend = list(title = FALSE)`. For the outer positions `"bottom!"` and
-#'    `"top!"`, the tinyplot-specific `align` argument places the whole legend
-#'    along the plot (or facet panels): `"left"`, `"center"` (default) or
-#'    `"right"`, e.g. `legend = list("bottom!", align = "left")`, which also
-#'    left-justifies the legend title (override with `title.adj`). Likewise for
-#'    `"right!"` and `"left!"`, with `"top"`, `"center"` or `"bottom"`.
+#'    `legend = list(title = FALSE)`. If there are several legends, a title goes
+#'    with the first of them. To set each one's title, name them by aesthetic
+#'    (or `by`), e.g. `legend = list(title = c(by = "Foo", cex = "Bar"))`; use a
+#'    list to turn off individual titles, e.g. `title = list(cex = FALSE)`.
+#'    For the outer positions `"bottom!"` and `"top!"`, the tinyplot-specific
+#'    `align` argument places the whole legend along the plot (or facet panels):
+#'    `"left"`, `"center"` (default) or `"right"`, e.g. `legend = list("bottom!",
+#'    align = "left")`, which also left-justifies the legend title (override with
+#'    `title.adj`). Likewise for `"right!"` and `"left!"`, with `"top"`,
+#'    `"center"` or `"bottom"`.
 #'    A theme (or `tpar()`) can set the default via the numeric `adj.legend`
 #'    parameter (`0` = left/top, `0.5` = centre, `1` = right/bottom).
 #'    When a plot has more than one legend (e.g., a `by` grouping plus bubble
@@ -384,25 +414,33 @@
 #'   be necessary unless users wish to override the automatic colors produced by
 #'   this grouping process. Typically, this would only be done if grouping
 #'   features are deferred to some other graphical parameter (i.e., passing the
-#'   "by" keyword to one of `pch`, `lty`, `lwd`, or `bg`; see below.)
+#'   "by" keyword to one of `pch`, `lty`, `lwd`, or `bg`; see below.) Can also be
+#'   mapped to a variable of its own with a formula, e.g. `col = ~z`; see the
+#'   "Mapping aesthetics to variables" section.
 #' @param pch plotting "character", i.e., symbol to use. Character, integer, or
 #'   vector of length equal to the number of categories in the `by` variable.
 #'   See `pch`. In addition, users can supply a special `pch = "by"` convenience
 #'   argument, in which case the characters will automatically loop over the
 #'   number groups. This automatic looping will begin at the global character
-#'   value (i.e., `par("pch")`) and recycle as necessary.
+#'   value (i.e., `par("pch")`) and recycle as necessary. To vary the characters
+#'   by some other variable than `by`, pass a formula, e.g. `pch = ~z`; see the
+#'   "Mapping aesthetics to variables" section.
 #' @param lty line type. Character, integer, or vector of length equal to the
 #'   number of categories in the `by` variable. See `lty`. In addition, users
 #'   can supply a special `lty = "by"` convenience argument, in which case the
 #'   line type will automatically loop over the number groups. This automatic
 #'   looping will begin at the global line type value (i.e., `par("lty")`) and
-#'   recycle as necessary.
+#'   recycle as necessary. To vary the line type by some other variable than
+#'   `by`, pass a formula, e.g. `lty = ~z`; see the
+#'   "Mapping aesthetics to variables" section.
 #' @param lwd line width. Numeric scalar or vector of length equal to the
 #'   number of categories in the `by` variable. See `lwd`. In addition, users
 #'   can supply a special `lwd = "by"` convenience argument, in which case the
 #'   line width will automatically loop over the number of groups. This
 #'   automatic looping will be centered at the global line width value (i.e.,
-#'   `par("lwd")`) and pad on either side of that.
+#'   `par("lwd")`) and pad on either side of that. To vary the line width by some
+#'   other variable than `by`, pass a formula, e.g. `lwd = ~z`; see the
+#'   "Mapping aesthetics to variables" section.
 #' @param bg background fill color for the open plot symbols 21:25 (see
 #'   `points.default`), as well as ribbon and area plot types.
 #'   Users can also supply either one of two special convenience arguments that
@@ -411,7 +449,7 @@
 #'
 #'   - `bg = "by"` will insert a background fill that inherits the main color
 #'   mappings from `col`.
-#'   - `by = <numeric[0,1]>` (i.e., a numeric in the range `[0,1]`) will insert
+#'   - `bg = <numeric[0,1]>` (i.e., a numeric in the range `[0,1]`) will insert
 #'   a background fill that inherits the main color mapping(s) from `col`, but
 #'   with added alpha-transparency.
 #'
@@ -420,11 +458,17 @@
 #'   overridden. This can be useful if you want to preserve the grouped palette
 #'   mappings by background fill but not boundary color, e.g. filled points. See
 #'   examples.
+#'
+#'   Finally, `bg` can be mapped to a variable of its own with a formula, e.g.
+#'   `bg = ~z`; see the "Mapping aesthetics to variables" section. If it is
+#'   `col` that is mapped to another variable than `by`, then `bg = "by"` refers
+#'   to `by`, while `bg = <numeric[0,1]>` follows `col`.
 #' @param fill alias for `bg`. If non-NULL values for both `bg` and `fill` are
 #'   provided, then the latter will be ignored in favour of the former.
 #' @param alpha a numeric in the range `[0,1]` for adjusting the alpha channel
 #'   of the color palette, where 0 means transparent and 1 means opaque. Use
-#'   fractional values, e.g. `0.5` for semi-transparency.
+#'   fractional values, e.g. `0.5` for semi-transparency. Unlike the other
+#'   aesthetics, it can't be mapped to a variable.
 #' @param cex character expansion. A numerical vector (can be a single value)
 #'   giving the amount by which plotting characters and symbols should be scaled
 #'   relative to the default. Note that `NULL` is equivalent to 1.0, while `NA`
@@ -435,10 +479,12 @@
 #'     which case the character expansion will automatically adjust by group
 #'     too. The range of this character expansion is controlled by the `clim`
 #'     argument in the respective types; see [`type_points()`] for example.
-#'   - passing a `cex` vector of equal length to the main `x` and `y` variables
-#'     (e.g., another column in the same dataset) will yield a "bubble"plot with
-#'     its own dedicated legend. This can provide a useful way to visualize an
-#'     extra dimension of the data; see Examples.
+#'   - mapping `cex` to a numeric variable with a formula, e.g. `cex = ~z`, will
+#'     yield a "bubble" plot with its own dedicated legend. This can provide a
+#'     useful way to visualize an extra dimension of the data; see Examples.
+#'     (Superseded: a `cex` vector of equal length to the main `x` and `y`
+#'     variables has the same effect.) Discrete variables give one size per
+#'     category instead. See the "Mapping aesthetics to variables" section.
 #' @param weights an optional numeric vector of observation weights, of the same
 #'   length as the number of `x`,`y` coordinates. Can be passed as an unquoted
 #'   (NSE) variable name when called from the `tinyplot.formula` method, e.g.
@@ -609,8 +655,15 @@
 #' tinyplot(
 #'   Temp ~ Day | Month,
 #'   data = aq,
-#'   pch = "by",
-#'   cex = "by"
+#'   pch = "by"
+#' )
+#' 
+#' # Or, map different variables to different aesthetics via explicit formulas.
+#' # For example, pass a formula to cex to create a "bubble" plot.
+#' tinyplot(
+#'   Temp ~ Day | Month,
+#'   data = aq,
+#'   cex = ~Wind # map character size to another feature in the data
 #' )
 #'
 #' # We can add alpha transparency for overlapping points
@@ -629,22 +682,10 @@
 #' tinyplot(
 #'   Temp ~ Day | Month,
 #'   data = aq,
-#'   pch = 21, # use filled circles
-#'   cex = 2,
-#'   bg = 0.3, # numeric in [0,1] adds a grouped background fill with transparency
-#'   col = "black" # override default color mapping; give all points a black border
-#' )
-#' 
-#' # Aside: For "bubble" plots, pass an appropriate vector to the `cex` arg.
-#' # This can be useful for depicting an additional dimension of the data (here:
-#' # Wind).
-#' tinyplot(
-#'   Temp ~ Day | Month,
-#'   data = aq,
 #'   pch = 21,
-#'   cex = aq$Wind, # map character size to another feature in the data
-#'   bg = 0.3,
-#'   col = "black"
+#'   cex = ~Wind,
+#'   bg = 0.3,     # a numeric in [0,1] gives a grouped fill with transparency
+#'   col = "black" # override default colours; give all points a black border
 #' )
 #'
 #' # Converting to a grouped line plot is a simple matter of adjusting the
@@ -737,7 +778,7 @@
 #'   Temp ~ Day | Month,
 #'   data = aq,
 #'   type = "l",
-#'   legend = legend("bottom!", title = "Month of the year", bty = "o")
+#'   legend = list("bottom!", title = "Month of the year", bty = "o")
 #' )
 #'
 #' # Use legend = "direct" to place text labels at the last point of each
@@ -760,9 +801,17 @@
 #'   Temp ~ Day | Month,
 #'   data = aq,
 #'   type = "l",
-#'   legend = legend("direct", nudge_y = c(May = -1, Jun = 2)),
-#'   # legend = legend("direct", repel = TRUE), # another option
+#'   legend = list("direct", nudge_y = c(May = -1, Jun = 2)),
+#'   # legend = list("direct", repel = TRUE), # another option
 #'   theme = "clean2"
+#' )
+#' 
+#' # For multi-legends, you can adjust titles separately for each aesthetic.
+#' tinyplot(
+#'   Temp ~ Day | Month,
+#'   data = aq,
+#'   cex = ~Wind,
+#'   legend = list(title = c(cex = "Wind (mph)"))
 #' )
 #'
 #' # The default group colours are inherited from either the "R4" or "Viridis"
@@ -1051,6 +1100,10 @@ tinyplot.default = function(
     type_name     = NULL,
 
     # type-specific settings
+    aes           = NULL,  # mapped aesthetics; see sanitize_aes()
+    aes_vars      = NULL,
+    legend_specs  = NULL,
+    legend_titles = NULL,  # custom titles by aesthetic; see legend_title()
     bubble        = FALSE,
     bubble_pch    = NULL,
     bubble_alpha  = NULL,
@@ -1172,6 +1225,11 @@ tinyplot.default = function(
   } else {
     settings$legend_args = list(x = NULL)
   }
+  # ditto for the variables behind mapped aesthetics, e.g. pch = ~z
+  if (length(dots[["aes_vars"]]) > 0L) settings$aes_vars = dots[["aes_vars"]]
+  settings$dots$aes_vars = NULL
+  # name of the `by` variable, regardless of any custom legend title
+  settings$by_lab = settings$legend_args[["title"]] %||% settings$by_dep
   # normalize legend position up front so downstream code can read
   # legend_args[["x"]] directly (idempotent: guarded inside sanitize_legend).
   # Use settings$legend (captured via substitute()) rather than the raw
@@ -1182,10 +1240,16 @@ tinyplot.default = function(
   # spuriously normalize to the "right!" default.
   if (!isTRUE(add)) {
     settings$legend_args = sanitize_legend(settings$legend, settings$legend_args)
+    # separate titles for several legends, e.g. title = c(by = "A", cex = "B")
+    settings$legend_titles = get_legend_titles(settings$legend_args[["title"]])
   }
 
   # alias: bg = fill
   if (is.null(bg) && !is.null(fill)) settings$bg = fill
+
+  # aesthetics mapped with a formula: `col = ~z` doubles as the main grouping
+  # variable if there isn't one
+  promote_aes_by(settings)
 
   # validate types and returns a list with name, data, and draw components
   sanitize_type(settings)
@@ -1212,6 +1276,10 @@ tinyplot.default = function(
 
   # facet: parse facet formula and prepares variables when facet==by
   sanitize_facet(settings)
+
+  # aesthetics mapped to variables other than `by`: from here on, `by` is the
+  # combination of all the variables that split the data
+  sanitize_aes(settings)
 
   # x / y processing
   # convert characters to factors
@@ -1253,6 +1321,7 @@ tinyplot.default = function(
     set_environment_variable(.facet_labs = NULL)
     assign("xlabs_orig", settings[["xlabs"]], envir = get(".tinyplot_env", envir = parent.env(environment())))
     assign(".group_offsets", settings[["group_offsets"]], envir = get(".tinyplot_env", envir = parent.env(environment())))
+    set_environment_variable(.offset_groups = offset_groups(settings))
     assign(".offsets_axis", settings[["offsets_axis"]], envir = get(".tinyplot_env", envir = parent.env(environment())))
   } else {
     align_layer(settings)
@@ -1610,7 +1679,19 @@ tinyplot.default = function(
 
   legend_env = NULL
   if (legend_draw_flag && !identical(legend_args[["x"]], "direct")) {
-    if (!multi_legend) {
+    if (length(legend_specs) > 0L) {
+      ## mapped aesthetics: one legend per variable
+      lg1 = list(has_cap = has_cap, cap_text = cap)
+      if (!is.null(dynmar_computed) && .outer_sides[3] && text_line_count(main) >= 1L) {
+        lg1[["dynmar_title_mar"]] = dynmar_computed[3]
+      }
+      legend_specs[[1]][names(lg1)] = lg1
+      if (length(legend_specs) == 1L) {
+        do.call(draw_legend, c(list(legend = legend), legend_specs[[1]]))
+      } else {
+        draw_multi_legend(legend_specs, position = legend_args[["x"]])
+      }
+    } else if (!multi_legend) {
       ## simple case: single legend only
       if (is.null(lgnd_cex)) lgnd_cex = cex * cex_fct_adj
       draw_legend(
@@ -1958,6 +2039,13 @@ tinyplot.default = function(
         icol = idata[[ii]]$col
         ibg = idata[[ii]]$bg
       }
+      # gradient within a (discrete) group, e.g. `| id, col = ~z`
+      if (!is.null(aes[["ramps"]][["col"]])) {
+        icol = ramp_colors(aes[["ramps"]][["col"]], idata[[ii]])
+      }
+      if (!is.null(aes[["ramps"]][["bg"]])) {
+        ibg = ramp_colors(aes[["ramps"]][["bg"]], idata[[ii]])
+      }
 
       # empty plot flag. A group with no `x` is not necessarily empty: some types
       # (rect, segments, histogram, spineplot) place their horizontal geometry in
@@ -2008,7 +2096,7 @@ tinyplot.default = function(
           dots = dots,
           type = type,
           x_by = x_by,
-          by_continuous = by_continuous,
+          by_continuous = by_continuous || !is.null(aes[["ramps"]][["col"]]),
           iby = ii,
           ifacet = i,
           facet_by = facet_by,
@@ -2140,7 +2228,7 @@ tinyplot.default = function(
 
 
 #' @rdname tinyplot
-#' @importFrom stats as.formula model.frame terms
+#' @importFrom stats as.formula model.frame na.pass terms
 #' @export
 tinyplot.formula = function(
     x = NULL,
@@ -2205,7 +2293,11 @@ tinyplot.formula = function(
   }
 
   ## process all formulas
-  tf = tinyformula(formula, facet)
+  aes_fmls = get_aes_formulas(c(
+    list(col = col, pch = pch, lty = lty, lwd = lwd),
+    get_aes_dots(...)
+  ))
+  tf = tinyformula(formula, facet, aes = aes_fmls)
 
   ## set up model frame
   m = match.call(expand.dots = FALSE)
@@ -2247,6 +2339,9 @@ tinyplot.formula = function(
   } else {
     by = NULL
   }
+
+  ## extract mapped aesthetics (if any), e.g. pch = ~z; see aesthetics_formula.R
+  aes_vars = lapply(aes_fmls, function(f) as_aes_var(tinyframe(f, mf)))
 
   ## extract x/y facet (if formula)
   if (!is.null(tf$xfacet) || !is.null(tf$yfacet)) {
@@ -2360,6 +2455,7 @@ tinyplot.formula = function(
     asp = asp,
     grid = substitute(grid), # issue #193
     legend_args = legend_args,
+    aes_vars = aes_vars,
     pch = pch,
     col = col,
     lty = lty,

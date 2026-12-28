@@ -177,6 +177,6 @@ aligned as a block:
 ```{r}
 tinytheme("web", adj.legend = 0)
 plt(Sepal.Length ~ Petal.Length | Species, data = iris,
-    cex = iris$Petal.Width, legend = "bottom!")
+    cex = ~Petal.Width, legend = "bottom!")
 tinytheme() # reset
 ```

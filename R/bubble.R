@@ -2,10 +2,12 @@ bubble = function(settings) {
   # Only process for points and text types
   if (!(settings$type %in% c("p", "text"))) return(invisible())
   
-  cex = settings$cex
-  
-  # Only process if cex is a vector matching data length
+  # Either mapped with a formula (cex = ~z), or a vector matching data length.
+  # A single value is always just a size, even if there is only one observation.
+  mapped = settings$datapoints[["aes_cex"]]
+  cex = mapped %||% settings$cex
   if (is.null(cex) || length(cex) != nrow(settings$datapoints)) return(invisible())
+  if (is.null(mapped) && length(cex) == 1L) return(invisible())
   
   clim = settings$clim %||% c(0.5, 2.5)
   

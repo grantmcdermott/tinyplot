@@ -157,6 +157,25 @@ tinyplot(
 )
 ```
 
+What if you want an aesthetic to represent some _other_ variable? Simply pass it
+as a one-sided formula. For example, we can keep colouring by month, but scale
+the size of each point by wind speed to create a "bubble" plot. Each variable
+gets its own legend.
+
+```{r bubble}
+tinyplot(
+  Temp ~ Day | Month, data = aq,
+  pch = 19,
+  alpha = 0.5,
+  cex = ~Wind    # map point size to a different variable
+)
+```
+
+The same approach works for `col`, `bg`/`fill`, `pch`, `lty`, and `lwd`. Mapping
+`col` is particularly useful if you want to group by one variable, but colour by
+another, e.g. `tinyplot(weight ~ Time | Chick, data = ChickWeight, type = "l",
+col = ~Diet)`.
+
 ## Aesthetic and themes
 
 The previous examples illustrate a core pillar of the **tinyplot** philosophy:
@@ -316,6 +335,18 @@ As an aside, note that we passed a numeric convenience argument to `fill`
 (alias `bg`) above. Specifically, when `fill` is given as a numeric in the range
 of `[0,1]` then it automatically inherits the grouped colour mappings, but with
 corresponding alpha transparency.
+
+Finally, if your plot has several legends, then you can set their titles
+separately by naming the aesthetic that each one represents (or `by`, for the
+main grouping variable).
+
+```{r legend_multi}
+tinyplot(
+  Ozone ~ Temp | Wind, data = aq,
+  pch = ~Month,
+  legend = list(title = c(by = "Wind (mph)", pch = "Month of year"))
+)
+```
 
 ## More plot types
 

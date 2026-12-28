@@ -481,11 +481,12 @@ aes_legend_specs = function(settings) {
   type = settings$type
   cex_fct_adj = settings$cex_fct_adj
 
-  # A title set by the user goes with the first legend; NULL or FALSE turns
-  # them all off.
+  # An unnamed title set by the user goes with the first legend; NULL or
+  # FALSE turns them all off. Named titles are resolved per legend below.
   ttl = legend_args[["title"]]
   no_ttl = "title" %in% names(legend_args) && (is.null(ttl) || isFALSE(ttl))
-  user_ttl = !no_ttl && !is.null(ttl) && !identical(ttl, aes[["main_lab"]])
+  user_ttl = is.null(settings$legend_titles) && !no_ttl &&
+    !is.null(ttl) && !identical(ttl, aes[["main_lab"]])
 
   neutral = function(a) {
     if (is.null(vals[[a]])) return(NULL)

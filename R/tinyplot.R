@@ -1242,9 +1242,6 @@ tinyplot.default = function(
     settings$legend_args = sanitize_legend(settings$legend, settings$legend_args)
     # separate titles for several legends, e.g. title = c(by = "A", cex = "B")
     settings$legend_titles = get_legend_titles(settings$legend_args[["title"]])
-    if (!is.null(settings$legend_titles)) {
-      settings$legend_args[["title"]] = settings$by_lab
-    }
   }
 
   # alias: bg = fill

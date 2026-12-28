@@ -10,9 +10,10 @@ where the formatting is also better._
 
 - Aesthetics can now be mapped to their own variables by passing a one-sided
   formula to `col`, `bg`/`fill`, `pch`, `lty`, `lwd`, or `cex`. Each variable
-  gets its own legend. The variable after the `|` still defines the groups, and
-  their colours unless `col` is mapped to something else. (#41, #455
-  @grantmcdermott)
+  gets its own legend. The variable after the `|` still defines the groups and
+  their colours (unless `col` is mapped to something else). This resolves the
+  long-standing feature request to support nested grouping (#41), as well as
+  multi-aesthetic mappings and legends (#455). (#777 @grantmcdermott)
 
   ```r
   # colour by cyl, size by hp, symbol by am
@@ -21,11 +22,17 @@ where the formatting is also better._
   plt(weight ~ Time | Chick, data = ChickWeight, type = "l", col = ~Diet)
   ```
 
-  If there are several legends, their titles can be set separately by naming
-  them, e.g. `legend = list(title = c(by = "Cylinders", cex = "Horsepower"))`.
+  Some additional notes:
+  - If there are several legends, their titles can be set separately by naming
+    them in a dictionary style vector or list, e.g.
+    `legend = list(title = c(by = "Cylinders", cex = "Horsepower"))`.
+  - Internal safeguards ensure that secondary layers via `plt_add()` only
+    inherit mappings from the base layer that are appropriate for that specific
+    type.
+  - This new formula interface is the preferred way to call a bubble plot now,
+    i.e. `cex = ~z` instead of `cex = dat$z`. The latter continues to work, but
+    is superseded.
 
-  This is also the new way to request a bubble plot, i.e. `cex = ~z` instead of
-  `cex = dat$z`. The latter continues to work, but is superseded.
 - `tinyplot` now works inside custom multi-plot and window arrangements, e.g.
   `layout()`, `par(mfrow = ...)` or `split.screen()` grids. This includes
   faceted and themed (sub)plots. (#761, #764 @grantmcdermott)

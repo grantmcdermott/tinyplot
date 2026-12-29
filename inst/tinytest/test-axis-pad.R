@@ -119,7 +119,7 @@ dodged = function(dodge) {
   par("usr")[1:2]
 }
 set.seed(1)
-expect_equal(diff(dodged(0.3)) - diff(dodged(0)), 0.9, tolerance = 1e-8)
+expect_equal(diff(dodged(0.3)) - diff(dodged(0)), 0.3, tolerance = 1e-8)
 
 # Free facets derive a range per panel, so the buffer has to be worked out per
 # panel too -- a dropped panel spanning fewer categories than the plot cannot

@@ -104,13 +104,20 @@ dodge_positions = function(
     d = d - mean(d)
     x_adj = d[as.integer(datapoints$by)]
   } else {
-    # centre the rows that share an x position within the same facet
+    # centre the groups that share an x position within the same facet
+    by = as.integer(as.factor(datapoints$by))
+    by[is.na(by)] = 0L
     x = match(datapoints$x, unique(datapoints$x))
     facet = datapoints[["facet"]] %||% 1L
     cell = x + max(x) * (match(facet, unique(facet)) - 1L)
-    n = tabulate(cell)
+    # rank the groups within each cell: rows of the same group share a key
+    key = cell * (max(by) + 1) + by
+    o = order(key)
+    new = c(TRUE, diff(key[o]) > 0)
+    n = tabulate(cell[o][new])
     pos = cell
-    pos[order(cell)] = sequence(n)
+    pos[o] = cumsum(new)
+    pos = pos - (cumsum(n) - n)[cell]
     x_adj = dodge * (pos - (n[cell] + 1) / 2)
   }
   for (col in cols) {

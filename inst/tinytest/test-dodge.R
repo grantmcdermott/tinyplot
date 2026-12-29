@@ -120,6 +120,21 @@ tinyplot(y ~ x | g, facet = ~f, ymin = y - 1, ymax = y + 1, data = d, type = p)
 expect_equal(got, list(c(0.95, 1.95), c(1.05, 2.05), c(0.95, 2), 1.05))
 
 #
+## Dodge by group, not by row
+
+# neither the row order nor repeated observations matter
+fun = function() {
+  d = data.frame(
+    x = rep(c("A", "B", "C"), 4),
+    g = rep(c("g1", "g2"), each = 3, times = 2),
+    y = c(3, 4, 5, 3.5, 4.5, 5.5, 4, 5, 6, 4.5, 5.5, 6.5)
+  )
+  d = d[c(4, 2, 9, 1, 5, 12, 7, 11, 3, 10, 8, 6), ]
+  tinyplot(y ~ x | g, data = d, type = "p", dodge = 0.1, theme = "basic")
+}
+expect_snapshot_plot(fun, label = "dodge_points_by_group")
+
+#
 ## Warning and errors
 
 # Warning when dodge > 0.5

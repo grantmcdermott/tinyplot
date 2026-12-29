@@ -1269,7 +1269,7 @@ a logical indicating whether a box should be drawn around the plot. Can also use
 <code id="pch">pch</code>
 </td>
 <td>
-plotting "character", i.e., symbol to use. Character, integer, or vector of length equal to the number of categories in the <code>by</code> variable. See <code>pch</code>. In addition, users can supply a special <code>pch = “by”</code> convenience argument, in which case the characters will automatically loop over the number groups. This automatic looping will begin at the default character value (i.e., that of the theme or <code>tpar(“pch”)</code> if set, else <code>par(“pch”)</code>) and recycle as necessary. To vary the characters by some other variable than <code>by</code>, pass a formula, e.g.&nbsp;<code>pch = ~z</code>; see the "Mapping aesthetics to variables" section.
+plotting "character", i.e., symbol to use. Character, integer, or vector of length equal to the number of categories in the <code>by</code> variable. See <code>pch</code>. In addition, users can supply a special <code>pch = “by”</code> convenience argument, in which case the characters will automatically loop over the number groups. This automatic looping will begin at the default character value (i.e., that of the theme or <code>tpar(“pch”)</code> if set, else <code>par(“pch”)</code>) and recycle as necessary. If the theme sets several characters, then these are recycled instead. To vary the characters by some other variable than <code>by</code>, pass a formula, e.g.&nbsp;<code>pch = ~z</code>; see the "Mapping aesthetics to variables" section.
 </td>
 </tr>
 <tr>

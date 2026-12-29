@@ -20,6 +20,25 @@ for (l in c(0.5, 0.8, 0.95)) {
   expect_snapshot_plot(f, label = lab)
 }
 
+# predictions on the link scale, with their confidence interval
+f = function() {
+  plt(I(Temp > 80) ~ Wind, data = airquality,
+    type = type_glm(family = binomial, type = "link"))
+}
+expect_snapshot_plot(f, label = "model_glm_link")
+
+# compare with predict.glm()
+fit = glm(am ~ mpg, data = mtcars, family = binomial)
+for (type in c("link", "terms")) {
+  got = NULL
+  m = type_glm(family = binomial, type = type)
+  m$draw = function(ix, iy, iymin, iymax, ...) got <<- cbind(ix, iy, iymin, iymax)
+  plt(am ~ mpg, data = mtcars, type = m)
+  p = predict(fit, data.frame(mpg = got[, 1]), type = type, se.fit = TRUE)
+  half = qt(0.975, fit$df.residual) * p$se.fit
+  expect_equivalent(got[, -1], cbind(p$fit, p$fit - half, p$fit + half))
+}
+
 # by
 f = function() {
   plt(I(Temp > 80) ~ Wind | factor(Month), data = airquality, 

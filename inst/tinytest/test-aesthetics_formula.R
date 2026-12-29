@@ -63,6 +63,11 @@ f = function() plt(
 )
 expect_snapshot_plot(f, label = "aes_theme_pch_fill")
 
+# ... and are recycled over the groups, unlike an explicit `pch`
+f = function() plt(mpg ~ wt | cyl, data = mt, theme = list("minimal", pch = c(16, 1)))
+expect_snapshot_plot(f, label = "aes_theme_pch_recycle")
+expect_error(plt(mpg ~ wt | cyl, data = mt, pch = c(16, 1)), "length 1 or 3")
+
 #
 ## layers -----
 #

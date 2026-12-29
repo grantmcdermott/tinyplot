@@ -265,6 +265,8 @@ by_pch = function(ngrps, type, pch = NULL) {
   }
 
   if (!no_pch) {
+    # a theme can't know the number of groups, so recycle its symbols
+    if (identical(pch, get_pending_par("pch"))) pch = rep_len(pch, ngrps)
     assert_len_1_or_ngrps(pch, ngrps, "pch", allow_character = TRUE)
     if (length(pch) == 1) pch = rep(pch, ngrps)
   }

@@ -1030,7 +1030,7 @@ tinyplot.default = function(
       otheme = opar[names(dtheme)]
       # overrides that no theme sets by itself, e.g. list("clean", lty = 2)
       xtheme = if (is.list(theme)) setdiff(names(theme), names(dtheme))
-      xtheme = opar[intersect(xtheme, names(opar))]
+      xtheme = par_safe(opar[intersect(xtheme, names(opar))])
       on.exit({
         if (length(xtheme) > 0) par(xtheme)
         if (identical(ptheme, "default")) {

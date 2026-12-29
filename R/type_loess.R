@@ -102,9 +102,9 @@ data_loess = function(span, degree, family, control, se, level, n = 100, weights
         # that region across the plot, where the interpolation dominates (we
         # measured errors up to 37% of the y-range), so the shortcut is off there.
         xlog = grepl("x", settings$log %||% "", fixed = TRUE)
-        datapoints = split(datapoints, list(datapoints$facet, datapoints$by))
-        datapoints = Filter(function(k) nrow(k) > 0, datapoints)
-        datapoints = lapply(datapoints, function(dat) {
+        cells = split(datapoints, list(datapoints$facet, datapoints$by))
+        cells = drop_singletons(cells, min_obs = 3L, what = "Model fits")
+        cells = lapply(cells, function(dat) {
             # .w is NULL when no weights column is present, which loess() treats
             # the same as omitting the argument
             .w = dat[["weights"]]
@@ -142,7 +142,8 @@ data_loess = function(span, degree, family, control, se, level, n = 100, weights
             }
             nd
         })
-        datapoints = rbind_dfs(datapoints)
+        # if all of the groups were dropped, keep the rows but draw nothing
+        datapoints = rbind_dfs(cells) %||% transform(datapoints, y = NA_real_)
         datapoints = datapoints[order(datapoints$facet, datapoints$by, datapoints$x), ]
         
         # legend customizations - same as ribbon but add line through square

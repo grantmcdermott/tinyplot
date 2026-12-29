@@ -79,6 +79,15 @@ for (type in c("lm", "glm")) {
   expect_snapshot_plot(f, label = "model_small_group")
 }
 
+# same for loess (two rows for setosa)
+f = function() {
+  plt(Sepal.Length ~ Petal.Length | Species, data = iris[-(1:48), ], type = "loess")
+}
+expect_warning(f(), pattern = "Dropped 1 group")
+expect_snapshot_plot(
+  function() suppressWarnings(f()), label = "model_small_group_loess"
+)
+
 
 # weights (#332) -----------------------------------------------------------
 

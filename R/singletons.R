@@ -3,7 +3,8 @@
 ## type_density(), type_violin() and type_ridge() all estimate a density per
 ## group, which means splitting `datapoints` on some combination of the primary
 ## axis, `by` and `facet`, then discarding any cell too small to smooth.
-## type_lm() and type_glm() do the same for cells that are too small to fit.
+## type_lm(), type_glm() and type_loess() do the same for cells that are too
+## small to fit.
 
 
 ## Drop the split cells with fewer than `min_obs` rows. `what` names the estimates

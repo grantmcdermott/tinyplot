@@ -16,11 +16,16 @@ type_qq = function(distribution = qnorm) {
     fun = function(settings, ...) {
       env2env(settings, environment(), "datapoints")
 
-      y = sort(datapoints$y)
-      x = datapoints$x
-      x = distribution(ppoints(x))
-      datapoints$x = x
-      datapoints$y = y
+      # Quantiles are specific to each facet and discrete group. A continuous
+      # `by` only colours the points, see by_aesthetics().
+      datapoints = datapoints[!is.na(datapoints$y), ]
+      cell = match(datapoints$facet, unique(datapoints$facet))
+      if (!inherits(datapoints$by, c("numeric", "integer"))) {
+        by = match(datapoints$by, unique(datapoints$by))
+        cell = by + max(by) * (cell - 1L)
+      }
+      datapoints = datapoints[order(cell, datapoints$y), ]
+      datapoints$x = distribution(unlist(lapply(tabulate(cell), ppoints)))
       env2env(environment(), settings, "datapoints")
     }
   }
@@ -38,7 +43,8 @@ type_qq = function(distribution = qnorm) {
         cex = icex
       )
 
-      if (!is.null(ilty)) {
+      # a single point has no line through its quartiles
+      if (!is.null(ilty) && length(iy) > 1) {
         iy = quantile(iy, c(0.25, 0.75))
         ix = quantile(ix, c(0.25, 0.75))
         slope = diff(iy) / diff(ix)

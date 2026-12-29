@@ -47,14 +47,8 @@ data_lm = function(se, level, weights = NULL, ...) {
         has_weights = !is.null(datapoints[["weights"]])
         if (has_weights) settings$weights_used = TRUE
         dat = split(datapoints, list(datapoints$facet, datapoints$by))
+        dat = drop_singletons(dat, min_obs = 3L, what = "Model fits")
         dat = lapply(dat, function(x) {
-            if (nrow(x) == 0) {
-                return(x)
-            }
-            if (nrow(x) < 3) {
-                x$y = NA
-                return(x)
-            }
             # .w is NULL when no weights column is present, which lm() treats
             # the same as omitting the argument
             .w = x[["weights"]]
@@ -73,7 +67,8 @@ data_lm = function(se, level, weights = NULL, ...) {
             }
             nd
         })
-        datapoints = rbind_dfs(dat)
+        # if all of the groups were dropped, keep the rows but draw nothing
+        datapoints = rbind_dfs(dat) %||% transform(datapoints, y = NA_real_)
         datapoints = datapoints[order(datapoints$facet, datapoints$by, datapoints$x), ]
         
         # legend customizations - same as ribbon but add line through square

@@ -66,6 +66,28 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "model_spline_facet")
 
+# groups that are too small to fit are dropped with a warning (cyl 8, am 1 has
+# two rows). A gaussian glm draws the same plot as lm, so both use one snapshot.
+for (type in c("lm", "glm")) {
+  f = function() {
+    plt(mpg ~ wt | factor(cyl), facet = ~am, data = mtcars, type = type)
+  }
+  expect_warning(f(), pattern = "Dropped 1 group")
+  f = function() suppressWarnings(
+    plt(mpg ~ wt | factor(cyl), facet = ~am, data = mtcars, type = type)
+  )
+  expect_snapshot_plot(f, label = "model_small_group")
+}
+
+# same for loess (two rows for setosa)
+f = function() {
+  plt(Sepal.Length ~ Petal.Length | Species, data = iris[-(1:48), ], type = "loess")
+}
+expect_warning(f(), pattern = "Dropped 1 group")
+expect_snapshot_plot(
+  function() suppressWarnings(f()), label = "model_small_group_loess"
+)
+
 
 # weights (#332) -----------------------------------------------------------
 

@@ -1,11 +1,14 @@
-## Shared singleton handling for the density-family types.
+## Shared handling of groups that are too small to estimate something from.
 ##
 ## type_density(), type_violin() and type_ridge() all estimate a density per
 ## group, which means splitting `datapoints` on some combination of the primary
 ## axis, `by` and `facet`, then discarding any cell too small to smooth.
+## type_lm(), type_glm() and type_loess() do the same for cells that are too
+## small to fit.
 
 
-## Drop the split cells that are too small to estimate a density from.
+## Drop the split cells with fewer than `min_obs` rows. `what` names the estimates
+## that need them, for the warning.
 ##
 ## `datapoints` is the list returned by split(). `singletons` is one of "drop"
 ## (silent), "warn" (drop, but say how many went), or "none" (keep them, and let
@@ -16,19 +19,23 @@
 ## have to be told apart from the 1-row cells the user actually supplied. Only
 ## the latter are worth warning about; a plain Filter(nrow > 1) conflates the
 ## two and reports groups that never existed.
-drop_singletons = function(datapoints, singletons) {
+drop_singletons = function(
+    datapoints, singletons = "warn", min_obs = 2L, what = "Densities"
+) {
     ## empty cells are an artefact of the split, never a user group, so they go
     ## in every case
     if (singletons == "none") {
         return(Filter(function(k) nrow(k) > 0, datapoints))
     }
     nobs = vapply(datapoints, nrow, integer(1))
-    if (singletons == "warn" && any(nobs == 1L)) {
+    small = nobs > 0L & nobs < min_obs
+    if (singletons == "warn" && any(small)) {
         warning(
-            "Dropped ", sum(nobs == 1L), " singleton group(s). Densities ",
-            "require at least 2 observations.\n",
+            "Dropped ", sum(small),
+            if (min_obs == 2L) " singleton group(s). " else " group(s) with too few observations. ",
+            what, " require at least ", min_obs, " observations.\n",
             call. = FALSE
         )
     }
-    datapoints[nobs > 1L]
+    datapoints[nobs >= min_obs]
 }

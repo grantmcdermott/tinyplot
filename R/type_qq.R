@@ -18,17 +18,14 @@ type_qq = function(distribution = qnorm) {
 
       # Quantiles are specific to each facet and discrete group. A continuous
       # `by` only colours the points, see by_aesthetics().
-      cells = list(datapoints$facet)
+      datapoints = datapoints[!is.na(datapoints$y), ]
+      cell = match(datapoints$facet, unique(datapoints$facet))
       if (!inherits(datapoints$by, c("numeric", "integer"))) {
-        cells = c(list(datapoints$by), cells)
+        by = match(datapoints$by, unique(datapoints$by))
+        cell = by + max(by) * (cell - 1L)
       }
-      datapoints = split(datapoints, cells, drop = TRUE)
-      datapoints = lapply(datapoints, function(dat) {
-        dat = dat[order(dat$y, na.last = NA), ]
-        dat$x = distribution(ppoints(nrow(dat)))
-        dat
-      })
-      datapoints = rbind_dfs(datapoints)
+      datapoints = datapoints[order(cell, datapoints$y), ]
+      datapoints$x = distribution(unlist(lapply(tabulate(cell), ppoints)))
       env2env(environment(), settings, "datapoints")
     }
   }

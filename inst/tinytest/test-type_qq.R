@@ -39,3 +39,10 @@ expect_equal(got, ref_month)
 got = list()
 tinyplot(~Ozone | Temp, data = aq, type = qq)
 expect_equal(got, list(ref(aq$Ozone)))
+
+# groups and facets whose combined labels coincide ("a.b" + "c", "a" + "b.c")
+got = list()
+d = data.frame(y = c(1:5, 11:15), g = rep(c("a", "a.b"), each = 5),
+  f = rep(c("b.c", "c"), each = 5))
+tinyplot(~y | g, facet = ~f, data = d, type = qq)
+expect_equal(got, list(ref(1:5), ref(11:15)))

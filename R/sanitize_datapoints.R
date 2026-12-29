@@ -58,6 +58,10 @@ sanitize_datapoints = function(settings) {
     datapoints[["rowid"]] = seq_len(nrow(datapoints))
     datapoints[["facet"]] = if (!is.null(facet)) facet else ""
     datapoints[["by"]] = if (!null_by) by else ""
+    # numeric variables behind mapped aesthetics; see sanitize_aes()
+    for (v in names(settings$aes_cols)) {
+      datapoints[[v]] = settings$aes_cols[[v]]
+    }
   }
 
   # potentially modified variables

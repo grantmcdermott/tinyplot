@@ -264,6 +264,19 @@ get_tpar = function(opts, default = NULL, tpar_list = NULL) {
 }
 
 
+# Base value of a graphical parameter, as it will be when the plot is drawn.
+# Themes set base pars (lty, lwd, ...) through a before.plot.new hook, so par()
+# is stale until plot.new() has run. Look for a pending value there first; the
+# last hook wins, as it runs last. (#778)
+get_pending_par = function(name) {
+  for (h in rev(get_environment_variable(".tpar_hooks"))) {
+    val = environment(h)[["base_par"]][[name]]
+    if (!is.null(val)) return(val)
+  }
+  get_tpar(name)
+}
+
+
 known_tpar = c(
     "adj.cap",
     "adj.legend",

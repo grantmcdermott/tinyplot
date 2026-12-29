@@ -1,9 +1,10 @@
 ## auxiliary functions for formula/facet parsing
 
-tinyformula = function(formula, facet = NULL) {
+tinyformula = function(formula, facet = NULL, aes = NULL) {
   ## input
   ## - formula:       y ~ x or y ~ x | z or ~ x or ~ x | z
   ## - facet:         ~ a or ~ a + b or b ~ a
+  ## - aes:           list of one-sided formulas, e.g. list(col = ~ c)
   ##
   ## output:
   ## - x:      ~ x
@@ -11,7 +12,7 @@ tinyformula = function(formula, facet = NULL) {
   ## - by:     NULL or ~ z or ~ z1 + z2 + ... (use interaction of all)
   ## - xfacet: NULL or ~ a or ~ a + b etc.
   ## - yfacet: NULL or ~ b
-  ## - full:   e.g. ~ x + y + z + a + b
+  ## - full:   e.g. ~ x + y + z + a + b (+ c)
 
   ## preliminaries
   if (!inherits(formula, "formula")) formula = as.formula(formula)
@@ -57,6 +58,7 @@ tinyformula = function(formula, facet = NULL) {
   if (!is.null(by))     full[[2L]] = call("+", full[[2L]], by[[2L]])
   if (!is.null(xfacet)) full[[2L]] = call("+", full[[2L]], xfacet[[2L]])
   if (!is.null(yfacet)) full[[2L]] = call("+", full[[2L]], yfacet[[2L]])
+  for (a in aes)        full[[2L]] = call("+", full[[2L]], a[[2L]])
 
   ## return list of all formulas
   return(list(

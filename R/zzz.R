@@ -11,6 +11,7 @@
 
   globalVariables(c(
     "add",
+    "aes",
     "alpha",
     "asp",
     "axes",
@@ -59,6 +60,8 @@
     "legend",
     "legend_args",
     "legend_draw_flag",
+    "legend_specs",
+    "legend_titles",
     "lgbub",
     "lgby",
     "lgnd_cex",

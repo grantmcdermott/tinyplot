@@ -157,6 +157,8 @@ represented in the form of distinct colours, which will also trigger an
 automatic legend. (See \code{legend} below for customization options.) However,
 groups can also be presented through other plot parameters (e.g., \code{pch},
 \code{lty}, or \code{cex}) by passing an appropriate \code{"by"} keyword; see Examples.
+These parameters can also be mapped to variables other than \code{by}; see the
+"Mapping aesthetics to variables" section.
 Note that continuous (i.e., gradient) colour legends are also supported if
 the user passes a numeric or integer to \code{by}. To group by multiple
 variables, wrap them with \code{\link[base]{interaction}}.}
@@ -386,12 +388,15 @@ specifying "none").
 \item A list or, equivalently, a dedicated \code{legend()} function with supported
 legend arguments, e.g. "bty", "horiz", and so forth. To suppress the
 legend title, set \code{title = NULL} or \code{title = FALSE}, e.g.
-\code{legend = list(title = FALSE)}. For the outer positions \code{"bottom!"} and
-\code{"top!"}, the tinyplot-specific \code{align} argument places the whole legend
-along the plot (or facet panels): \code{"left"}, \code{"center"} (default) or
-\code{"right"}, e.g. \code{legend = list("bottom!", align = "left")}, which also
-left-justifies the legend title (override with \code{title.adj}). Likewise for
-\code{"right!"} and \code{"left!"}, with \code{"top"}, \code{"center"} or \code{"bottom"}.
+\code{legend = list(title = FALSE)}. If there are several legends, a title goes
+with the first of them. To set each one's title, name them by aesthetic
+(or \code{by}), e.g. \code{legend = list(title = c(by = "Foo", cex = "Bar"))}; use a
+list to turn off individual titles, e.g. \code{title = list(cex = FALSE)}.
+For the outer positions \code{"bottom!"} and \code{"top!"}, the tinyplot-specific
+\code{align} argument places the whole legend along the plot (or facet panels):
+\code{"left"}, \code{"center"} (default) or \code{"right"}, e.g. \code{legend = list("bottom!", align = "left")}, which also left-justifies the legend title (override with
+\code{title.adj}). Likewise for \code{"right!"} and \code{"left!"}, with \code{"top"},
+\code{"center"} or \code{"bottom"}.
 A theme (or \code{tpar()}) can set the default via the numeric \code{adj.legend}
 parameter (\code{0} = left/top, \code{0.5} = centre, \code{1} = right/bottom).
 When a plot has more than one legend (e.g., a \code{by} grouping plus bubble
@@ -560,22 +565,31 @@ groups, then the colours will be recycled with a warning. For continuous
 vector of length equal to the number of categories in the \code{by} variable.
 See \code{pch}. In addition, users can supply a special \code{pch = "by"} convenience
 argument, in which case the characters will automatically loop over the
-number groups. This automatic looping will begin at the global character
-value (i.e., \code{par("pch")}) and recycle as necessary.}
+number groups. This automatic looping will begin at the default character
+value (i.e., that of the theme or \code{tpar("pch")} if set, else \code{par("pch")})
+and recycle as necessary. To vary the characters
+by some other variable than \code{by}, pass a formula, e.g. \code{pch = ~z}; see the
+"Mapping aesthetics to variables" section.}
 
 \item{lty}{line type. Character, integer, or vector of length equal to the
 number of categories in the \code{by} variable. See \code{lty}. In addition, users
 can supply a special \code{lty = "by"} convenience argument, in which case the
 line type will automatically loop over the number groups. This automatic
-looping will begin at the global line type value (i.e., \code{par("lty")}) and
-recycle as necessary.}
+looping will begin at the default line type value (i.e., that of the theme
+if set, else \code{par("lty")}) and recycle as necessary. To vary the line type
+by some other variable than
+\code{by}, pass a formula, e.g. \code{lty = ~z}; see the
+"Mapping aesthetics to variables" section.}
 
 \item{lwd}{line width. Numeric scalar or vector of length equal to the
 number of categories in the \code{by} variable. See \code{lwd}. In addition, users
 can supply a special \code{lwd = "by"} convenience argument, in which case the
 line width will automatically loop over the number of groups. This
-automatic looping will be centered at the global line width value (i.e.,
-\code{par("lwd")}) and pad on either side of that.}
+automatic looping will be centered at the default line width value (i.e.,
+that of the theme if set, else \code{par("lwd")}) and pad on either side of
+that. To vary the line width by some
+other variable than \code{by}, pass a formula, e.g. \code{lwd = ~z}; see the
+"Mapping aesthetics to variables" section.}
 
 \item{col}{plotting color. Character, integer, or vector of length equal to
 the number of categories in the \code{by} variable. See \code{col}. Note that the
@@ -584,7 +598,9 @@ declared in the \code{by} argument. Thus, specifying colors manually should not
 be necessary unless users wish to override the automatic colors produced by
 this grouping process. Typically, this would only be done if grouping
 features are deferred to some other graphical parameter (i.e., passing the
-"by" keyword to one of \code{pch}, \code{lty}, \code{lwd}, or \code{bg}; see below.)}
+"by" keyword to one of \code{pch}, \code{lty}, \code{lwd}, or \code{bg}; see below.) Can also be
+mapped to a variable of its own with a formula, e.g. \code{col = ~z}; see the
+"Mapping aesthetics to variables" section.}
 
 \item{bg}{background fill color for the open plot symbols 21:25 (see
 \code{points.default}), as well as ribbon and area plot types.
@@ -594,7 +610,7 @@ behaviour of \code{col}:
 \itemize{
 \item \code{bg = "by"} will insert a background fill that inherits the main color
 mappings from \code{col}.
-\item \verb{by = <numeric[0,1]>} (i.e., a numeric in the range \verb{[0,1]}) will insert
+\item \verb{bg = <numeric[0,1]>} (i.e., a numeric in the range \verb{[0,1]}) will insert
 a background fill that inherits the main color mapping(s) from \code{col}, but
 with added alpha-transparency.
 }
@@ -603,14 +619,20 @@ For both of these convenience arguments, note that the (grouped) \code{bg}
 mappings will persist even if the (grouped) \code{col} defaults are themselves
 overridden. This can be useful if you want to preserve the grouped palette
 mappings by background fill but not boundary color, e.g. filled points. See
-examples.}
+examples.
+
+Finally, \code{bg} can be mapped to a variable of its own with a formula, e.g.
+\code{bg = ~z}; see the "Mapping aesthetics to variables" section. If it is
+\code{col} that is mapped to another variable than \code{by}, then \code{bg = "by"} refers
+to \code{by}, while \verb{bg = <numeric[0,1]>} follows \code{col}.}
 
 \item{fill}{alias for \code{bg}. If non-NULL values for both \code{bg} and \code{fill} are
 provided, then the latter will be ignored in favour of the former.}
 
 \item{alpha}{a numeric in the range \verb{[0,1]} for adjusting the alpha channel
 of the color palette, where 0 means transparent and 1 means opaque. Use
-fractional values, e.g. \code{0.5} for semi-transparency.}
+fractional values, e.g. \code{0.5} for semi-transparency. Unlike the other
+aesthetics, it can't be mapped to a variable.}
 
 \item{cex}{character expansion. A numerical vector (can be a single value)
 giving the amount by which plotting characters and symbols should be scaled
@@ -622,10 +644,12 @@ specifically for points-alike plot types (e.g. \code{"p"}):
 which case the character expansion will automatically adjust by group
 too. The range of this character expansion is controlled by the \code{clim}
 argument in the respective types; see \code{\link[=type_points]{type_points()}} for example.
-\item passing a \code{cex} vector of equal length to the main \code{x} and \code{y} variables
-(e.g., another column in the same dataset) will yield a "bubble"plot with
-its own dedicated legend. This can provide a useful way to visualize an
-extra dimension of the data; see Examples.
+\item mapping \code{cex} to a numeric variable with a formula, e.g. \code{cex = ~z}, will
+yield a "bubble" plot with its own dedicated legend. This can provide a
+useful way to visualize an extra dimension of the data; see Examples.
+(Superseded: a \code{cex} vector of equal length to the main \code{x} and \code{y}
+variables has the same effect.) Discrete variables give one size per
+category instead. See the "Mapping aesthetics to variables" section.
 }}
 
 \item{add}{logical. If TRUE, then elements are added to the current plot rather
@@ -753,6 +777,33 @@ possible to mimic the behaviour and syntax logic of the original base
 out existing \code{plot} calls for \code{tinyplot} (or its shorthand alias \code{plt}),
 without causing unexpected changes to the output.
 }
+\section{Mapping aesthetics to variables}{
+
+By default, the grouping variable(s) after the \code{|} (i.e., \code{by}) determine both
+the groups and their colours. Pass a one-sided formula to \code{col}, \code{bg}/\code{fill},
+\code{pch}, \code{lty}, \code{lwd} or \code{cex} to map that aesthetic to a variable of its own,
+e.g. \code{tinyplot(y ~ x | z1, data = dat, pch = ~z2)}. The rules are as follows:
+\itemize{
+\item \code{by} always defines groups. If \code{col} is mapped to another variable, then
+\code{by} groups the data without colouring it. For example,
+\code{tinyplot(y ~ time | id, data = dat, type = "l", col = ~z)} draws one line
+per \code{id}, coloured by \code{z}. If there is no \code{by}, then \code{col = ~z} is the same
+as \code{y ~ x | z}.
+\item Discrete variables split the data into further groups, but only if the plot
+type draws that aesthetic. For example, \code{pch = ~z} has no effect on a
+regression line, so a \code{type = "lm"} layer ignores it.
+\item Numeric variables give a colour gradient for \code{col} and \code{bg} (supported for
+points, text, and simple lines), and a bubble plot for \code{cex} (points and
+text). They are treated as categories by \code{pch}, \code{lty} and \code{lwd}. Use
+\code{factor()} to get discrete groups in all cases.
+\item Each variable gets its own legend. A custom legend title applies to the
+first one.
+\item Types that derive their fill or layout from a single variable (\code{"tile"},
+\code{"heatmap"}, \code{"hexbin"}, \code{"spineplot"}, and \code{"ridge"}) don't support
+additional ones.
+}
+}
+
 \examples{
 aq = transform(
   airquality,
@@ -800,8 +851,15 @@ tinyplot(
 tinyplot(
   Temp ~ Day | Month,
   data = aq,
-  pch = "by",
-  cex = "by"
+  pch = "by"
+)
+
+# Or, map different variables to different aesthetics via explicit formulas.
+# For example, pass a formula to cex to create a "bubble" plot.
+tinyplot(
+  Temp ~ Day | Month,
+  data = aq,
+  cex = ~Wind # map character size to another feature in the data
 )
 
 # We can add alpha transparency for overlapping points
@@ -820,22 +878,10 @@ tinyplot(
 tinyplot(
   Temp ~ Day | Month,
   data = aq,
-  pch = 21, # use filled circles
-  cex = 2,
-  bg = 0.3, # numeric in [0,1] adds a grouped background fill with transparency
-  col = "black" # override default color mapping; give all points a black border
-)
-
-# Aside: For "bubble" plots, pass an appropriate vector to the `cex` arg.
-# This can be useful for depicting an additional dimension of the data (here:
-# Wind).
-tinyplot(
-  Temp ~ Day | Month,
-  data = aq,
   pch = 21,
-  cex = aq$Wind, # map character size to another feature in the data
-  bg = 0.3,
-  col = "black"
+  cex = ~Wind,
+  bg = 0.3,     # a numeric in [0,1] gives a grouped fill with transparency
+  col = "black" # override default colours; give all points a black border
 )
 
 # Converting to a grouped line plot is a simple matter of adjusting the
@@ -928,7 +974,7 @@ tinyplot(
   Temp ~ Day | Month,
   data = aq,
   type = "l",
-  legend = legend("bottom!", title = "Month of the year", bty = "o")
+  legend = list("bottom!", title = "Month of the year", bty = "o")
 )
 
 # Use legend = "direct" to place text labels at the last point of each
@@ -951,9 +997,17 @@ tinyplot(
   Temp ~ Day | Month,
   data = aq,
   type = "l",
-  legend = legend("direct", nudge_y = c(May = -1, Jun = 2)),
-  # legend = legend("direct", repel = TRUE), # another option
+  legend = list("direct", nudge_y = c(May = -1, Jun = 2)),
+  # legend = list("direct", repel = TRUE), # another option
   theme = "clean2"
+)
+
+# For multi-legends, you can adjust titles separately for each aesthetic.
+tinyplot(
+  Temp ~ Day | Month,
+  data = aq,
+  cex = ~Wind,
+  legend = list(title = c(cex = "Wind (mph)"))
 )
 
 # The default group colours are inherited from either the "R4" or "Viridis"

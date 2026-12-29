@@ -16,6 +16,7 @@ prepare_legend_multi = function(settings) {
     c(
       "legend",
       "legend_args",
+      "legend_titles",
       "by_dep",
       "lgnd_labs",
       "type",
@@ -63,7 +64,7 @@ prepare_legend_multi = function(settings) {
     legend_args = modifyList(
       legend_args,
       c(
-        list(title = cex_dep),
+        list(title = legend_title(legend_titles, "cex", cex_dep)),
         if (grepl("right!$|left!$", legend_args[["x"]])) list(ncol = 1)
       ),
       keep.null = TRUE

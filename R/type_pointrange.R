@@ -88,8 +88,8 @@ data_pointrange = function(dodge, fixed.dodge, xlevels = NULL, xord = "asis", or
     
     # legend customizations
     settings$legend_args[["pt.cex"]] = settings$legend_args[["pt.cex"]] %||% (cex %||% par("cex"))
-    settings$legend_args[["lty"]] = settings$legend_args[["lty"]] %||% (lty %||% par("lty"))
-    settings$legend_args[["lwd"]] = settings$legend_args[["lwd"]] %||% (lwd %||% par("lwd"))
+    settings$legend_args[["lty"]] = settings$legend_args[["lty"]] %||% (lty %||% get_pending_par("lty"))
+    settings$legend_args[["lwd"]] = settings$legend_args[["lwd"]] %||% (lwd %||% get_pending_par("lwd"))
     
     env2env(environment(), settings, c(
       "x",

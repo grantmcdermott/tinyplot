@@ -238,7 +238,7 @@ off the "dynamic" theme.
 tinyplot(
   lat ~ long | depth, data = quakes,
   main = "Earthquakes off Fiji",
-  xlab = "Longitutde",
+  xlab = "Longitude",
   ylab = "Latitude",
   cap = "Data courtesy of the Harvard PRIM-H project",
   palette = "mako",

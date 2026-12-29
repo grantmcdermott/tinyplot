@@ -97,8 +97,8 @@ where the formatting is also better._
 - Grid lines on categorical axes now use the category positions within each
   panel. (#763 @M-Colley)
 - `type = "lm"` and `type = "glm"` no longer error when only some groups or
-  facets have enough observations to fit. No line is drawn for groups with fewer
-  than three. (#771 @greglum)
+  facets have enough observations to fit. Groups with fewer than three are
+  dropped with a warning, similar to the density types. (#771 @greglum)
 - Grouped `pch`, `lty` and `lwd` (e.g. `pch = "by"`) now respect the defaults
   set by themes and `tpar()`. (#778 @grantmcdermott)
 

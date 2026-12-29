@@ -421,24 +421,27 @@
 #'   vector of length equal to the number of categories in the `by` variable.
 #'   See `pch`. In addition, users can supply a special `pch = "by"` convenience
 #'   argument, in which case the characters will automatically loop over the
-#'   number groups. This automatic looping will begin at the global character
-#'   value (i.e., `par("pch")`) and recycle as necessary. To vary the characters
+#'   number groups. This automatic looping will begin at the default character
+#'   value (i.e., that of the theme or `tpar("pch")` if set, else `par("pch")`)
+#'   and recycle as necessary. To vary the characters
 #'   by some other variable than `by`, pass a formula, e.g. `pch = ~z`; see the
 #'   "Mapping aesthetics to variables" section.
 #' @param lty line type. Character, integer, or vector of length equal to the
 #'   number of categories in the `by` variable. See `lty`. In addition, users
 #'   can supply a special `lty = "by"` convenience argument, in which case the
 #'   line type will automatically loop over the number groups. This automatic
-#'   looping will begin at the global line type value (i.e., `par("lty")`) and
-#'   recycle as necessary. To vary the line type by some other variable than
+#'   looping will begin at the default line type value (i.e., that of the theme
+#'   if set, else `par("lty")`) and recycle as necessary. To vary the line type
+#'   by some other variable than
 #'   `by`, pass a formula, e.g. `lty = ~z`; see the
 #'   "Mapping aesthetics to variables" section.
 #' @param lwd line width. Numeric scalar or vector of length equal to the
 #'   number of categories in the `by` variable. See `lwd`. In addition, users
 #'   can supply a special `lwd = "by"` convenience argument, in which case the
 #'   line width will automatically loop over the number of groups. This
-#'   automatic looping will be centered at the global line width value (i.e.,
-#'   `par("lwd")`) and pad on either side of that. To vary the line width by some
+#'   automatic looping will be centered at the default line width value (i.e.,
+#'   that of the theme if set, else `par("lwd")`) and pad on either side of
+#'   that. To vary the line width by some
 #'   other variable than `by`, pass a formula, e.g. `lwd = ~z`; see the
 #'   "Mapping aesthetics to variables" section.
 #' @param bg background fill color for the open plot symbols 21:25 (see
@@ -1025,7 +1028,11 @@ tinyplot.default = function(
     } else {
       dtheme = theme_default
       otheme = opar[names(dtheme)]
+      # overrides that no theme sets by itself, e.g. list("clean", lty = 2)
+      xtheme = if (is.list(theme)) setdiff(names(theme), names(dtheme))
+      xtheme = opar[intersect(xtheme, names(opar))]
       on.exit({
+        if (length(xtheme) > 0) par(xtheme)
         if (identical(ptheme, "default")) {
           # No persistent theme was active. reset_tpar() below restores .tpar
           # wholesale, so all that is left here is to drop the ephemeral

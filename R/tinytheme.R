@@ -285,6 +285,9 @@ tinytheme = function(
 
   if (length(settings) > 0) {
     if (theme == "default") {
+      # `pch` lives in .tpar, which has priority over par(). Only keep it if the
+      # user asked for it, so that par(pch = ) works after a reset. (#778)
+      if (!"pch" %in% names(dots)) settings[["pch"]] = NULL
       # for default theme, we want to revert the original pars and turn off the
       # before.new.plot hook (otherwise manual par(x = y) changes won't work)
       tpar(settings, hook = FALSE)

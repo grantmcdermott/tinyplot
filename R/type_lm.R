@@ -80,7 +80,7 @@ data_lm = function(se, level, weights = NULL, ...) {
         settings$legend_args[["pch"]] = settings$legend_args[["pch"]] %||% 22
         settings$legend_args[["pt.cex"]] = settings$legend_args[["pt.cex"]] %||% 3.5
         settings$legend_args[["pt.lwd"]] = settings$legend_args[["pt.lwd"]] %||% 0
-        settings$legend_args[["lty"]] = settings$legend_args[["lty"]] %||% par("lty")
+        settings$legend_args[["lty"]] = settings$legend_args[["lty"]] %||% get_pending_par("lty")
         settings$legend_args[["y.intersp"]] = settings$legend_args[["y.intersp"]] %||% 1.25
         settings$legend_args[["seg.len"]] = settings$legend_args[["seg.len"]] %||% 1.25
         

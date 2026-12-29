@@ -248,7 +248,7 @@ by_pch = function(ngrps, type, pch = NULL) {
     # special "by" convenience keyword
   } else if (is_by_keyword(pch)) {
     no_pch = TRUE # skip checks below
-    pch = 1:ngrps + par("pch") - 1
+    pch = 1:ngrps + get_pending_par("pch") - 1
     # correctly recycle if over max pch type
     if (max(pch) > 25L) {
       pch_below = pch[pch <= 25L]
@@ -259,7 +259,7 @@ by_pch = function(ngrps, type, pch = NULL) {
 
     # return NULL if not a valid point type
   } else if (is.null(pch)) {
-    pch = par("pch")
+    pch = get_pending_par("pch")
   }
 
   if (!no_pch) {
@@ -279,7 +279,9 @@ by_lty = function(ngrps, type, lty = NULL) {
     # special "by" convenience keyword
   } else if (is_by_keyword(lty)) {
     lty_dict = c("solid", "dashed", "dotted", "dotdash", "longdash", "twodash")
-    par_lty = par("lty")
+    par_lty = get_pending_par("lty")
+    # par() returns names, but a theme may hold the integer equivalent
+    if (par_lty %in% 1:6) par_lty = lty_dict[as.integer(par_lty)]
 
     if (!par_lty %in% lty_dict) {
       warning(
@@ -303,7 +305,7 @@ by_lty = function(ngrps, type, lty = NULL) {
     # NULL -> solid (or default) line
   } else if (is.null(lty)) {
     if (!identical(type, "boxplot")) {
-      lty = rep(par("lty"), ngrps)
+      lty = rep(get_pending_par("lty"), ngrps)
     }
 
     # atomic vector: sanity check length
@@ -317,7 +319,7 @@ by_lty = function(ngrps, type, lty = NULL) {
 
 
 by_lwd = function(ngrps, type, lwd = NULL) {
-  lwd_base = par("lwd")
+  lwd_base = get_pending_par("lwd")
   lwd_floor = lwd_base / min(5, max((ngrps - 1), 1))
   lwd_ceiling = lwd_base * min(5, ngrps)
 

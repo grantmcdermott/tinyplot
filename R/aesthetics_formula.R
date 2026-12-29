@@ -497,8 +497,8 @@ aes_legend_specs = function(settings) {
       bg = NA,
       # the first symbol, i.e. one that is used in the plot
       pch = vals[["pch"]][1],
-      lty = par("lty"),
-      lwd = par("lwd"),
+      lty = get_pending_par("lty"),
+      lwd = get_pending_par("lwd"),
       cex = 1
     )
   }

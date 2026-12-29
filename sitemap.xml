@@ -2,222 +2,222 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://grantmcdermott.com/tinyplot/CITATION.html</loc>
-    <lastmod>2026-12-29T21:07:14.645Z</lastmod>
+    <lastmod>2026-12-29T21:25:32.541Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/LICENSE.html</loc>
-    <lastmod>2026-12-29T21:07:14.613Z</lastmod>
+    <lastmod>2026-12-29T21:25:32.506Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/vignettes/useR2025/useR2025.html</loc>
-    <lastmod>2026-12-29T21:07:24.582Z</lastmod>
+    <lastmod>2026-12-29T21:25:41.997Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/vignettes/types.html</loc>
-    <lastmod>2026-12-29T21:07:24.581Z</lastmod>
+    <lastmod>2026-12-29T21:25:41.995Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/vignettes/gallery.html</loc>
-    <lastmod>2026-12-29T21:07:24.579Z</lastmod>
+    <lastmod>2026-12-29T21:25:41.994Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/vignettes/themes.html</loc>
-    <lastmod>2026-12-29T21:07:24.580Z</lastmod>
+    <lastmod>2026-12-29T21:25:41.995Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_ribbon.html</loc>
-    <lastmod>2026-12-29T21:07:17.837Z</lastmod>
+    <lastmod>2026-12-29T21:25:35.964Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_tile.html</loc>
-    <lastmod>2026-12-29T21:07:22.383Z</lastmod>
+    <lastmod>2026-12-29T21:25:40.769Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_rect.html</loc>
-    <lastmod>2026-12-29T21:07:17.276Z</lastmod>
+    <lastmod>2026-12-29T21:25:35.359Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_function.html</loc>
-    <lastmod>2026-12-29T21:07:19.437Z</lastmod>
+    <lastmod>2026-12-29T21:25:37.300Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_polypath.html</loc>
-    <lastmod>2026-12-29T21:07:16.197Z</lastmod>
+    <lastmod>2026-12-29T21:25:34.271Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/get_saved_par.html</loc>
-    <lastmod>2026-12-29T21:07:15.776Z</lastmod>
+    <lastmod>2026-12-29T21:25:33.726Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_ridge.html</loc>
-    <lastmod>2026-12-29T21:07:18.393Z</lastmod>
+    <lastmod>2026-12-29T21:25:36.547Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_density.html</loc>
-    <lastmod>2026-12-29T21:07:17.726Z</lastmod>
+    <lastmod>2026-12-29T21:25:35.483Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_glm.html</loc>
-    <lastmod>2026-12-29T21:07:20.136Z</lastmod>
+    <lastmod>2026-12-29T21:25:37.835Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_summary.html</loc>
-    <lastmod>2026-12-29T21:07:21.259Z</lastmod>
+    <lastmod>2026-12-29T21:25:39.527Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/recordedtinyplot.html</loc>
-    <lastmod>2026-12-29T21:07:16.403Z</lastmod>
+    <lastmod>2026-12-29T21:25:34.339Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinyplot.html</loc>
-    <lastmod>2026-12-29T21:07:18.202Z</lastmod>
+    <lastmod>2026-12-29T21:25:36.376Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_chull.html</loc>
-    <lastmod>2026-12-29T21:07:17.173Z</lastmod>
+    <lastmod>2026-12-29T21:25:34.927Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/draw_legend.html</loc>
-    <lastmod>2026-12-29T21:07:14.893Z</lastmod>
+    <lastmod>2026-12-29T21:25:32.838Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinytheme_get.html</loc>
-    <lastmod>2026-12-29T21:07:19.564Z</lastmod>
+    <lastmod>2026-12-29T21:25:37.678Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_lines.html</loc>
-    <lastmod>2026-12-29T21:07:22.525Z</lastmod>
+    <lastmod>2026-12-29T21:25:40.219Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_points.html</loc>
-    <lastmod>2026-12-29T21:07:14.902Z</lastmod>
+    <lastmod>2026-12-29T21:25:32.849Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_lm.html</loc>
-    <lastmod>2026-12-29T21:07:23.298Z</lastmod>
+    <lastmod>2026-12-29T21:25:40.789Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinyplot.array.html</loc>
-    <lastmod>2026-12-29T21:07:16.238Z</lastmod>
+    <lastmod>2026-12-29T21:25:34.405Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_polygon.html</loc>
-    <lastmod>2026-12-29T21:07:15.663Z</lastmod>
+    <lastmod>2026-12-29T21:25:33.721Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinylabel.html</loc>
-    <lastmod>2026-12-29T21:07:14.897Z</lastmod>
+    <lastmod>2026-12-29T21:25:32.830Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_errorbar.html</loc>
-    <lastmod>2026-12-29T21:07:18.853Z</lastmod>
+    <lastmod>2026-12-29T21:25:36.722Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_ellipse.html</loc>
-    <lastmod>2026-12-29T21:07:18.253Z</lastmod>
+    <lastmod>2026-12-29T21:25:36.162Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_barplot.html</loc>
-    <lastmod>2026-12-29T21:07:15.781Z</lastmod>
+    <lastmod>2026-12-29T21:25:33.678Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_boxplot.html</loc>
-    <lastmod>2026-12-29T21:07:16.618Z</lastmod>
+    <lastmod>2026-12-29T21:25:34.361Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinyplot.ts.html</loc>
-    <lastmod>2026-12-29T21:07:19.017Z</lastmod>
+    <lastmod>2026-12-29T21:25:37.075Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_violin.html</loc>
-    <lastmod>2026-12-29T21:07:22.963Z</lastmod>
+    <lastmod>2026-12-29T21:25:41.359Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_spline.html</loc>
-    <lastmod>2026-12-29T21:07:20.717Z</lastmod>
+    <lastmod>2026-12-29T21:25:38.964Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_loess.html</loc>
-    <lastmod>2026-12-29T21:07:23.987Z</lastmod>
+    <lastmod>2026-12-29T21:25:41.368Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinytheme.html</loc>
-    <lastmod>2026-12-29T21:07:20.524Z</lastmod>
+    <lastmod>2026-12-29T21:25:38.596Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinytheme_register.html</loc>
-    <lastmod>2026-12-29T21:07:20.329Z</lastmod>
+    <lastmod>2026-12-29T21:25:38.441Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_hexbin.html</loc>
-    <lastmod>2026-12-29T21:07:20.698Z</lastmod>
+    <lastmod>2026-12-29T21:25:38.425Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_abline.html</loc>
-    <lastmod>2026-12-29T21:07:14.900Z</lastmod>
+    <lastmod>2026-12-29T21:25:32.841Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_jitter.html</loc>
-    <lastmod>2026-12-29T21:07:21.974Z</lastmod>
+    <lastmod>2026-12-29T21:25:39.662Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinyplot_add.html</loc>
-    <lastmod>2026-12-29T21:07:15.666Z</lastmod>
+    <lastmod>2026-12-29T21:25:33.630Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_text.html</loc>
-    <lastmod>2026-12-29T21:07:21.817Z</lastmod>
+    <lastmod>2026-12-29T21:25:40.073Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_qq.html</loc>
-    <lastmod>2026-12-29T21:07:16.731Z</lastmod>
+    <lastmod>2026-12-29T21:25:34.803Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_rug.html</loc>
-    <lastmod>2026-12-29T21:07:19.067Z</lastmod>
+    <lastmod>2026-12-29T21:25:37.219Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinyplot.data.frame.html</loc>
-    <lastmod>2026-12-29T21:07:16.809Z</lastmod>
+    <lastmod>2026-12-29T21:25:35.098Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_segments.html</loc>
-    <lastmod>2026-12-29T21:07:19.561Z</lastmod>
+    <lastmod>2026-12-29T21:25:37.747Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_spineplot.html</loc>
-    <lastmod>2026-12-29T21:07:20.125Z</lastmod>
+    <lastmod>2026-12-29T21:25:38.295Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tinyplot.matrix.html</loc>
-    <lastmod>2026-12-29T21:07:17.525Z</lastmod>
+    <lastmod>2026-12-29T21:25:35.699Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/tpar.html</loc>
-    <lastmod>2026-12-29T21:07:20.725Z</lastmod>
+    <lastmod>2026-12-29T21:25:38.774Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/man/type_histogram.html</loc>
-    <lastmod>2026-12-29T21:07:21.286Z</lastmod>
+    <lastmod>2026-12-29T21:25:39.105Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/vignettes/tips.html</loc>
-    <lastmod>2026-12-29T21:07:24.580Z</lastmod>
+    <lastmod>2026-12-29T21:25:41.995Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/vignettes/introduction.html</loc>
-    <lastmod>2026-12-29T21:07:24.580Z</lastmod>
+    <lastmod>2026-12-29T21:25:41.995Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/vignettes/useR2025/abstract.html</loc>
-    <lastmod>2026-12-29T21:07:24.581Z</lastmod>
+    <lastmod>2026-12-29T21:25:41.996Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/index.html</loc>
-    <lastmod>2026-12-29T21:07:14.622Z</lastmod>
+    <lastmod>2026-12-29T21:25:32.517Z</lastmod>
   </url>
   <url>
     <loc>https://grantmcdermott.com/tinyplot/NEWS.html</loc>
-    <lastmod>2026-12-29T21:07:14.606Z</lastmod>
+    <lastmod>2026-12-29T21:25:32.498Z</lastmod>
   </url>
 </urlset>

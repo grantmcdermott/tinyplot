@@ -154,6 +154,17 @@ f = function() plt(
 )
 expect_snapshot_plot(f, label = "aes_titles_bubble")
 
+# a title named for bubbles must not replace the grouping legend's title
+aq = transform(
+  airquality,
+  Month = factor(Month, labels = month.abb[unique(Month)])
+)
+f = function() plt(
+  Temp ~ Day | Month, data = aq, cex = ~Wind,
+  legend = list(title = c(cex = "Wind (mph)"))
+)
+expect_snapshot_plot(f, label = "aes_titles_bubble_cex_only")
+
 expect_error(
   plt(mpg ~ wt | cyl, data = mt, legend = list(title = c(by = "a", foo = "b"))),
   "must be named by aesthetic"

@@ -765,7 +765,8 @@ prepare_legend = function(settings) {
     ttl_aes = c("by", "col", varies)
     # If none of the named aesthetics has a legend here, keep the user's
     # title as it was passed (e.g. a single named title on a simple plot).
-    if (length(intersect(ttl_aes, names(legend_titles))) > 0L) {
+    if (multi_legend ||
+        length(intersect(ttl_aes, names(legend_titles))) > 0L) {
       legend_args["title"] = list(legend_title(
         legend_titles, ttl_aes, settings$by_lab %||% settings$by_dep
       ))

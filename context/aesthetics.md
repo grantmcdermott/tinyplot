@@ -29,6 +29,17 @@ for custom values, e.g. `pch = c(1, 16) ~ sex`.
   follows `col`, or `by` if `col` is fixed.
 - `| factor(z)` and `pch = ~z` count as the same variable (`same_aes_var()`).
 
+## Base values
+
+Grouped `pch`, `lty` and `lwd` start from (or scale around) a base value. In
+order: explicit argument, ephemeral theme, persistent theme or `tpar()`, `par()`.
+Read it with `get_pending_par()`, not `par()`: themes set `lty` and `lwd`
+through a `before.plot.new` hook, which has not fired yet at this point (#778).
+
+`cex = "by"` has a fixed range of 1 to 2.5 on purpose. `points()` multiplies by
+`par("cex")` anyway, so a base `cex` is already respected. Starting from it
+would count it twice.
+
 ## Mechanics
 
 - **One grouping variable in total: nothing special happens.** The mapping is

@@ -96,6 +96,17 @@ where the formatting is also better._
   (#762 @M-Colley)
 - Grid lines on categorical axes now use the category positions within each
   panel. (#763 @M-Colley)
+- Grouped `pch`, `lty` and `lwd` (e.g. `pch = "by"`) now respect the defaults
+  set by themes and `tpar()`. (#778 @grantmcdermott)
+
+  ```r
+  # start the symbol rotation at 15 (instead of the theme's 16)
+  plt(Sepal.Length ~ Petal.Length | Species, data = iris, pch = "by",
+      theme = list("clean", pch = 15))
+  ```
+
+- `par(pch = )` is no longer ignored after a `tinytheme()` reset, and `lty` no
+  longer leaks from ephemeral themes. (#778 @grantmcdermott)
 
 ### Documentation
 

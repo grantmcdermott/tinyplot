@@ -95,6 +95,31 @@ fun = function() {
 expect_snapshot_plot(fun, label = "dodge_errorbar_add_lines")
 
 #
+## Dodge + facets
+
+# group "b" is missing at x = 2 in the second facet
+d = expand.grid(x = 1:2, g = c("a", "b"), f = c("u", "v"))[-8, ]
+d$y = seq_len(nrow(d))
+
+fun = function() {
+  tinyplot(y ~ x | g,
+    facet = ~f,
+    ymin = y - 1, ymax = y + 1,
+    data = d,
+    type = "pointrange",
+    dodge = 0.1,
+    theme = "basic")
+}
+expect_snapshot_plot(fun, label = "dodge_pointrange_facet")
+
+# the groups are centred on their x position within each facet
+got = list()
+p = type_pointrange(dodge = 0.1)
+p$draw = function(ix, ...) got[[length(got) + 1L]] <<- ix
+tinyplot(y ~ x | g, facet = ~f, ymin = y - 1, ymax = y + 1, data = d, type = p)
+expect_equal(got, list(c(0.95, 1.95), c(1.05, 2.05), c(0.95, 2), 1.05))
+
+#
 ## Warning and errors
 
 # Warning when dodge > 0.5

@@ -103,20 +103,18 @@ dodge_positions = function(
     d = cumsum(rep(dodge, n))
     d = d - mean(d)
     x_adj = d[as.integer(datapoints$by)]
-    for (col in cols) {
-      datapoints[[col]] = datapoints[[col]] + x_adj
-    }
   } else {
-    xuniq = unique(datapoints$x)
-    for (i in seq_along(xuniq)) {
-      idx = which(datapoints$x == xuniq[i])
-      n = length(idx)
-      d = cumsum(rep(dodge, n))
-      d = d - mean(d)
-      for (col in cols) {
-        datapoints[[col]][idx] = datapoints[[col]][idx] + d
-      }
-    }
+    # centre the rows that share an x position within the same facet
+    x = match(datapoints$x, unique(datapoints$x))
+    facet = datapoints[["facet"]] %||% 1L
+    cell = x + max(x) * (match(facet, unique(facet)) - 1L)
+    n = tabulate(cell)
+    pos = cell
+    pos[order(cell)] = sequence(n)
+    x_adj = dodge * (pos - (n[cell] + 1) / 2)
+  }
+  for (col in cols) {
+    datapoints[[col]] = datapoints[[col]] + x_adj
   }
 
   datapoints

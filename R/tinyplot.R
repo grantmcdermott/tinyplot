@@ -2032,10 +2032,9 @@ tinyplot.default = function(
 
     ## Inner loop over the "by" groupings
     for (ii in seq_along(idata)) {
-      # (`obs_*` columns hold one value per observation)
-      icol = idata[[ii]][["obs_col"]] %||% col[ii]
-      ibg = idata[[ii]][["obs_bg"]] %||% bg[ii]
-      ipch = idata[[ii]][["obs_pch"]] %||% pch[ii]
+      icol = col[ii]
+      ibg = bg[ii]
+      ipch = pch[ii]
       ilty = lty[ii]
       ilwd = lwd[ii]
       icex = if (bubble) idata[[ii]][["cex"]] else cex[[ii]]
@@ -2052,6 +2051,12 @@ tinyplot.default = function(
       if (isTRUE(by_continuous)) {
         icol = idata[[ii]]$col
         ibg = idata[[ii]]$bg
+      }
+      # one value per observation, see sanitize_obs_aes()
+      if (null_by) {
+        icol = idata[[ii]][["obs_col"]] %||% icol
+        ibg = idata[[ii]][["obs_bg"]] %||% ibg
+        ipch = idata[[ii]][["obs_pch"]] %||% ipch
       }
       # gradient within a (discrete) group, e.g. `| id, col = ~z`
       if (!is.null(aes[["ramps"]][["col"]])) {

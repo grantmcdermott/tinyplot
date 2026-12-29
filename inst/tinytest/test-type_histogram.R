@@ -87,6 +87,22 @@ f = function() {
 expect_snapshot_plot(f, label = "hist_facet_free_breaks_free")
 
 
+# `breaks` can be a function that returns the breakpoints or a number of cells
+f = function() {
+  tinyplot(~Petal.Width | Species, data = iris,
+    type = type_histogram(breaks = function(x) seq(0, max(x), by = 0.25)))
+}
+expect_snapshot_plot(f, label = "hist_breaks_function")
+
+got = NULL
+for (breaks in list(function(x) seq(10, 36, by = 2), nclass.FD)) {
+  type = type_histogram(breaks = breaks, drop.zeros = FALSE)
+  type$draw = function(iymax, ...) got <<- iymax
+  tinyplot(~mpg, data = mtcars, type = type)
+  expect_equal(got, hist(mtcars$mpg, breaks = breaks, plot = FALSE)$counts)
+}
+
+
 # univariate formula: y ~ 1 infers histogram
 f = function() {
   tinyplot(Sepal.Length ~ 1, data = iris)

@@ -130,7 +130,7 @@ where the formatting is also better._
   order and recycled over the groups.
 
 - Bubble size legends of grouped plots are now visible under the "dark" theme.
-  (@grantmcdermott)
+  (#782 @grantmcdermott)
 - `par(pch = )` is no longer ignored after a `tinytheme()` reset, and `lty` no
   longer leaks from ephemeral themes. (#778 @grantmcdermott)
 

@@ -71,3 +71,24 @@ expect_snapshot_plot(f, label = "aesthetics_by_recycle")
 
 # reset par
 par(op)
+
+#
+# base values of grouped aesthetics (#778)
+#
+
+# theme overrides, incl. those set via a hook (lty, lwd)
+f = function() tinyplot(
+  Temp ~ Day | Month, data = aq, type = "b",
+  pch = "by", lty = "by", lwd = "by",
+  theme = list("clean", pch = 14, lty = 2, lwd = 0.5)
+)
+expect_snapshot_plot(f, label = "aesthetics_by_theme")
+
+# tpar() has priority over par()
+f = function() {
+  par(pch = 5)
+  tpar(pch = 14)
+  tinyplot(Temp ~ Day | Month, data = aq, pch = "by")
+  tinytheme()
+}
+expect_snapshot_plot(f, label = "aesthetics_by_tpar")

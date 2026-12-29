@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-91a187b88f65e443a2a7d2f954129666.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7230f930d4a9704fadcc962d328df9f7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -354,6 +354,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>"top!"</code> legends under dynamic themes without a title no longer get 0.1 lines of extra space above them.</li>
 <li>The second legend of a dual legend (e.g.&nbsp;bubble plots) is now measured correctly.</li>
 </ul></li>
+<li><p><code>type_histogram(breaks = )</code> now accepts a function, as documented. (<a href="https://github.com/grantmcdermott/tinyplot/issues/775">#775</a> <a href="https://github.com/M-Colley"><span class="citation" data-cites="M-Colley">@M-Colley</span></a>)</p></li>
 <li><p><code>file</code> no longer carries the current device’s window arrangement (e.g. <code>par(mfrow = ...)</code>) over to the new file device, which wrote the plot into a fraction of the canvas. The <code>file</code> docs now explain how to save several plots or layers to one file instead. (<a href="https://github.com/grantmcdermott/tinyplot/issues/426">#426</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
 <li><p>Under an ephemeral theme (<code>tinyplot(..., theme = )</code>), a plot now keeps its plot region when the window is resized, so later additions (<code>tinyplot_add()</code>, <code>points()</code>, etc.) still line up with it. Previously the resized plot ended in the region of the original window size. Also, <code>restore.par = TRUE</code> now restores the plot region under an ephemeral theme, instead of leaving the themed plot’s region in place. (<a href="https://github.com/grantmcdermott/tinyplot/issues/761">#761</a> <a href="https://github.com/grantmcdermott"><span class="citation" data-cites="grantmcdermott">@grantmcdermott</span></a>)</p></li>
 <li><p>Partial axis limits are now correctly applied when the axes are flipped. (<a href="https://github.com/grantmcdermott/tinyplot/issues/762">#762</a> <a href="https://github.com/M-Colley"><span class="citation" data-cites="M-Colley">@M-Colley</span></a>)</p></li>

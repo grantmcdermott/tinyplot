@@ -497,10 +497,10 @@ aes_legend_specs = function(settings) {
     # the same for all groups, so not specific to any variable
     if (is.null(follows[[a]])) return(vals[[a]][1])
     switch(a,
-      col = par("col"),
+      col = get_pending_par("fg"),
       # filled symbols keep their fill, at the same transparency
       bg = if (!is.null(vals[["pch"]]) && !identical(type, "boxplot")) {
-        adjustcolor(par("col"), col2rgb(vals[["bg"]][1], TRUE)[4] / 255)
+        adjustcolor(get_pending_par("fg"), col2rgb(vals[["bg"]][1], TRUE)[4] / 255)
       } else {
         NA
       },
@@ -584,8 +584,8 @@ aes_legend_specs = function(settings) {
     s = spec(settings$cex_dep, length(specs) + 1L, "cex")
     for (a in c("pch", "lty", "lwd")) s[a] = list(neutral(a))
     if (identical(type, "p") && "lwd" %in% names(follows)) s["lwd"] = list(NULL)
-    s[["col"]] = adjustcolor(par("col"), alpha.f = settings$bubble_alpha)
-    s[["bg"]] = adjustcolor(par("col"), alpha.f = settings$bubble_bg_alpha)
+    s[["col"]] = adjustcolor(get_pending_par("fg"), alpha.f = settings$bubble_alpha)
+    s[["bg"]] = adjustcolor(get_pending_par("fg"), alpha.f = settings$bubble_bg_alpha)
     s[["lgnd_labs"]] = names(settings$bubble_cex)
     s[["cex"]] = settings$bubble_cex * cex_fct_adj
     for (a in c("x.intersp", "y.intersp")) {

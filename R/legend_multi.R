@@ -75,8 +75,8 @@ prepare_legend_multi = function(settings) {
     pch = pch,
     lty = lty,
     lwd = lwd,
-    col = adjustcolor(par("col"), alpha.f = bubble_alpha),
-    bg = adjustcolor(par("col"), alpha.f = bubble_bg_alpha),
+    col = adjustcolor(get_pending_par("fg"), alpha.f = bubble_alpha),
+    bg = adjustcolor(get_pending_par("fg"), alpha.f = bubble_bg_alpha),
     cex = bubble_cex * cex_fct_adj,
     has_sub = has_sub,
     draw = FALSE

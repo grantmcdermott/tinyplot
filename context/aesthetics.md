@@ -60,7 +60,7 @@ would count it twice.
   raise an error for more than one variable.
 - Legends: `aes_legend_specs()` makes one per variable. Aesthetics belonging to
   another variable are drawn at a neutral value. For the fill of points, that is
-  the foreground colour at the plot's own transparency, so that filled symbols
+  the theme's foreground (`fg`) at the plot's own transparency, so that filled symbols
   look filled in every legend.
 
 ## Layers on dodged plots

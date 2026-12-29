@@ -129,6 +129,8 @@ where the formatting is also better._
   Several symbols, e.g. `theme = list("clean", pch = c(16, 1))`, are used in
   order and recycled over the groups.
 
+- Bubble size legends of grouped plots are now visible under the "dark" theme.
+  (@grantmcdermott)
 - `par(pch = )` is no longer ignored after a `tinytheme()` reset, and `lty` no
   longer leaks from ephemeral themes. (#778 @grantmcdermott)
 

@@ -75,6 +75,13 @@ f = function() plt(
 )
 expect_snapshot_plot(f, label = "aes_theme_pch_gradient")
 
+# neutral legend symbols use the theme's foreground
+f = function() plt(
+  mpg ~ wt | cyl, data = mt, pch = ~am, cex = ~hp, fill = 0.4,
+  theme = list("dark", pch = c(21, 24))
+)
+expect_snapshot_plot(f, label = "aes_theme_dark_legend")
+
 #
 ## layers -----
 #

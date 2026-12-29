@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-91a187b88f65e443a2a7d2f954129666.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7230f930d4a9704fadcc962d328df9f7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1269,7 +1269,7 @@ a logical indicating whether a box should be drawn around the plot. Can also use
 <code id="pch">pch</code>
 </td>
 <td>
-plotting "character", i.e., symbol to use. Character, integer, or vector of length equal to the number of categories in the <code>by</code> variable. See <code>pch</code>. In addition, users can supply a special <code>pch = “by”</code> convenience argument, in which case the characters will automatically loop over the number groups. This automatic looping will begin at the global character value (i.e., <code>par(“pch”)</code>) and recycle as necessary. To vary the characters by some other variable than <code>by</code>, pass a formula, e.g.&nbsp;<code>pch = ~z</code>; see the "Mapping aesthetics to variables" section.
+plotting "character", i.e., symbol to use. Character, integer, or vector of length equal to the number of categories in the <code>by</code> variable. See <code>pch</code>. In addition, users can supply a special <code>pch = “by”</code> convenience argument, in which case the characters will automatically loop over the number groups. This automatic looping will begin at the default character value (i.e., that of the theme or <code>tpar(“pch”)</code> if set, else <code>par(“pch”)</code>) and recycle as necessary. To vary the characters by some other variable than <code>by</code>, pass a formula, e.g.&nbsp;<code>pch = ~z</code>; see the "Mapping aesthetics to variables" section.
 </td>
 </tr>
 <tr>
@@ -1277,7 +1277,7 @@ plotting "character", i.e., symbol to use. Character, integer, or vector of leng
 <code id="lty">lty</code>
 </td>
 <td>
-line type. Character, integer, or vector of length equal to the number of categories in the <code>by</code> variable. See <code>lty</code>. In addition, users can supply a special <code>lty = “by”</code> convenience argument, in which case the line type will automatically loop over the number groups. This automatic looping will begin at the global line type value (i.e., <code>par(“lty”)</code>) and recycle as necessary. To vary the line type by some other variable than <code>by</code>, pass a formula, e.g.&nbsp;<code>lty = ~z</code>; see the "Mapping aesthetics to variables" section.
+line type. Character, integer, or vector of length equal to the number of categories in the <code>by</code> variable. See <code>lty</code>. In addition, users can supply a special <code>lty = “by”</code> convenience argument, in which case the line type will automatically loop over the number groups. This automatic looping will begin at the default line type value (i.e., that of the theme if set, else <code>par(“lty”)</code>) and recycle as necessary. To vary the line type by some other variable than <code>by</code>, pass a formula, e.g.&nbsp;<code>lty = ~z</code>; see the "Mapping aesthetics to variables" section.
 </td>
 </tr>
 <tr>
@@ -1285,7 +1285,7 @@ line type. Character, integer, or vector of length equal to the number of catego
 <code id="lwd">lwd</code>
 </td>
 <td>
-line width. Numeric scalar or vector of length equal to the number of categories in the <code>by</code> variable. See <code>lwd</code>. In addition, users can supply a special <code>lwd = “by”</code> convenience argument, in which case the line width will automatically loop over the number of groups. This automatic looping will be centered at the global line width value (i.e., <code>par(“lwd”)</code>) and pad on either side of that. To vary the line width by some other variable than <code>by</code>, pass a formula, e.g.&nbsp;<code>lwd = ~z</code>; see the "Mapping aesthetics to variables" section.
+line width. Numeric scalar or vector of length equal to the number of categories in the <code>by</code> variable. See <code>lwd</code>. In addition, users can supply a special <code>lwd = “by”</code> convenience argument, in which case the line width will automatically loop over the number of groups. This automatic looping will be centered at the default line width value (i.e., that of the theme if set, else <code>par(“lwd”)</code>) and pad on either side of that. To vary the line width by some other variable than <code>by</code>, pass a formula, e.g.&nbsp;<code>lwd = ~z</code>; see the "Mapping aesthetics to variables" section.
 </td>
 </tr>
 <tr>

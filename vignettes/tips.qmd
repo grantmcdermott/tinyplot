@@ -97,6 +97,127 @@ plt(
 )
 ```
 
+## Layout
+
+### Custom multi-plot layouts
+
+_Subtitle: Just use `layout` or `par(mfrow)`._
+
+The standard way to produce multi-plot arrangements in **tinyplot** is with
+facets, e.g. `plt(..., facet = ~z)`. But this presumes a common mapping across
+facets, where the individual plot windows can be split across a shared
+variable(s). It also imposes a regular grid, insofar as each facet window must
+be the same size. Sometimes we need more complex multi-plot arrangements. For
+example, we might need to to combine a series of (loosely related) plots into a
+composite figure; as is common in scientific articles. Or, we might want to
+break the constraint of the same window size for each sub-plot.
+
+**ggplot2** users would likely turn to the **patchwork** or **cowplot** packages
+for custom multi-plot arrangement. These helper packages aren't compatible with
+with **tinyplot**. But the good news is that we support equivalent functionality
+via standard base graphics calls. Specfically, you can set a custom layout with
+[`layout`](https://search.r-project.org/R/refmans/graphics/html/layout.html) or
+[`par(mfrow/mfcol)`](https://search.r-project.org/R/refmans/graphics/html/par.html)
+and then draw (tiny)plots as per normal. Here is an example using the former
+function, which draws inspiration from the **patchwork**
+[README](https://github.com/thomasp85/patchwork/#basic-example). 
+
+```{r}
+tinytheme("minimal")
+
+# three plots on the top row. fourth plot spans the bottom row.
+layout(matrix(c(1,2,3, rep(4, 3)), nrow = 2, byrow = TRUE))
+plt(disp ~ mpg,  data = mtcars)
+plt(disp ~ gear, data = mtcars, type = "box")
+plt(qsec ~ disp, data = mtcars, type = "loess")
+plt(~carb, data = mtcars, type = "hist")
+layout(1) # reset (optional)
+```
+
+Note that all or our theming elements carry over. The same is true for other
+plot elements like legends, additional plot layers, and even faceted
+sub-plots.^[One limitation compared to **patchwork** is that we can't pull out
+a consolidated legend that is shared by all of the sub-plots.]
+
+```{r}
+layout(matrix(c(1,2,3,4), nrow = 2, byrow = TRUE))
+plt(disp ~ mpg, data = mtcars)
+plt(disp ~ gear, data = mtcars, type = "box")
+plt(wt ~ hp | mpg, data = mtcars)
+plt(~wt, data = mtcars, type = "hist",
+    facet = vs ~ am, facet.args = list(prefix = TRUE))
+layout(1)
+```
+
+What about annotating our sub-plots, e.g. for a scientific journal? The simplest
+solution is just to pass your annotations as part of the plot title.
+
+```{r}
+layout(matrix(c(1,2,3, rep(4, 3)), nrow = 2, byrow = TRUE))
+plt(disp ~ mpg,  data = mtcars, main = "A")
+plt(disp ~ gear, data = mtcars, type = "box", main = "B")
+plt(qsec ~ disp, data = mtcars, type = "loess", main = "C")
+plt(~carb, data = mtcars, type = "hist", main = "D")
+layout(1)
+```
+
+If you prefer something a bit more fancy, which doesn't co-opt your plot title
+and/or generate additional whitespace, you can use something like the below
+`plotlab` function.
+
+```{r}
+# Plot annotation (topleft)
+plotlab = function(label) {
+  text(
+    x = grconvertX(0.01, from = "nfc", to = "user"),
+    y = grconvertY(0.99, from = "nfc", to = "user"),
+    labels = label, adj = c(0, 1), font = 2, cex = 1.25, xpd = NA
+  )
+}
+
+layout(matrix(c(1,2,3,rep(4, 3)), nrow = 2, byrow = TRUE))
+plt(disp ~ mpg,  data = mtcars, draw = plotlab("A"))
+plt(disp ~ gear, data = mtcars, type = "box", draw = plotlab("B"))
+plt(qsec ~ disp, data = mtcars, type = "loess", draw = plotlab("C"))
+plt(~carb, data = mtcars, type = "hist", draw = plotlab("D"))
+layout(1)
+```
+
+```{r}
+# reset theme (optional)
+tinytheme()
+```
+
+### Export custom layouts
+
+The `tinyplot(..., file = <path>)` convenience argument for exporting (saving)
+to file is only intended for use with single plot calls. But you can still save
+custom multi-plot figures in the canonical _R_ way, i.e. by opening an
+[external](https://search.r-project.org/R/refmans/grDevices/html/png.html)
+[graphics](https://search.r-project.org/R/refmans/grDevices/html/cairo.html)
+device.
+
+```{r}
+#| eval: false
+png("combo-fig.png", width = 1024, height = 768, res = 150) # or svg(), pdf(), cairo_pdf()...
+
+tinytheme("minimal")
+layout(matrix(c(1,2,3,4), nrow = 2, byrow = TRUE))
+plt(disp ~ mpg, data = mtcars)
+plt(disp ~ gear, data = mtcars, type = "box")
+plt(wt ~ hp | mpg, data = mtcars)
+plt(~wt, data = mtcars, type = "hist",
+    facet = vs ~ am, facet.args = list(prefix = TRUE))
+layout(1)
+tinytheme()
+
+dev.off()
+```
+
+The same idea works for third-party graphics device systems like **ragg**
+([link](https://ragg.r-lib.org/)), which can be particularly useful if you are
+using non-standard fonts.
+
 ## Legend
 
 ### Legend transparency
@@ -112,7 +233,7 @@ x = rnorm(n)
 y = x + rnorm(n)
 z = sample(c("a", "b"), n, replace = TRUE)
 dat = data.frame(x, y, z)
-tinyplot(y ~ x | z, data = dat, alpha = .1, pch = 19)
+tinyplot(y ~ x | z, data = dat, alpha = 0.1, pch = 19)
 ```
 
 One solution is to draw our plot in two steps. First, we draw an empty plot with
@@ -121,7 +242,7 @@ top of the existing canvas.
 
 ```{r}
 tinyplot(y ~ x | z, data = dat, pch = 19, empty = TRUE)
-tinyplot_add(empty = FALSE, alpha = .1)
+tinyplot_add(empty = FALSE, alpha = 0.1)
 ```
 
 ### Multicolumn legends
@@ -177,6 +298,7 @@ aligned as a block:
 ```{r}
 tinytheme("web", adj.legend = 0)
 plt(Sepal.Length ~ Petal.Length | Species, data = iris,
-    cex = ~Petal.Width, legend = "bottom!")
+    cex = ~Petal.Width, pch = 21, fill = 0.3,
+    legend = "top!")
 tinytheme() # reset
 ```

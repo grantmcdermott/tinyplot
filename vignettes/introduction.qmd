@@ -231,9 +231,9 @@ accept them as a convenient way to adjust your plot aesthetic without having to
 finagle all of various parameters that base R graphics often requires. Beyond
 convenience, themes also have the added benefit of enabling dynamic adjustment
 of the plot regions, so that excess whitespace is reduced.^[You can already see
-in the "dark" theme example above: Notice that the plot region takes up more
-vertical space, since it isn't trying to reserve space for the missing title
-and subtitle.]
+this in the "dark" theme example above: Notice that the plot region takes up
+more vertical space, since it isn't trying to reserve space for the missing
+title and subtitle.]
 
 In the previous plot, we used `theme = "dark"` to invoke an ephemeral theme. If
 we drew a new plot, then it would revert back to the default aesthetic. But we

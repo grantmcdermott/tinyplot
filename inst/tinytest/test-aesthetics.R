@@ -69,9 +69,6 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "aesthetics_by_recycle")
 
-# reset par
-par(op)
-
 #
 # base values of grouped aesthetics (#778)
 #
@@ -92,3 +89,6 @@ f = function() {
   tinytheme()
 }
 expect_snapshot_plot(f, label = "aesthetics_by_tpar")
+
+# reset par
+par(op)

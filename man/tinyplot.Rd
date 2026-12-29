@@ -567,7 +567,8 @@ See \code{pch}. In addition, users can supply a special \code{pch = "by"} conven
 argument, in which case the characters will automatically loop over the
 number groups. This automatic looping will begin at the default character
 value (i.e., that of the theme or \code{tpar("pch")} if set, else \code{par("pch")})
-and recycle as necessary. To vary the characters
+and recycle as necessary. If the theme sets several characters, then these
+are recycled instead. To vary the characters
 by some other variable than \code{by}, pass a formula, e.g. \code{pch = ~z}; see the
 "Mapping aesthetics to variables" section.}
 

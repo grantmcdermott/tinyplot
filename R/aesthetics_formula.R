@@ -296,6 +296,10 @@ sanitize_aes = function(settings) {
       (is_by_keyword(settings$col) || length(settings$col) != 1L)) {
     follows[["col"]] = by_key
   }
+  # a gradient has no groups to recycle a theme's symbols over
+  if (num_by && identical(settings$pch, get_pending_par("pch"))) {
+    settings$pch = settings$pch[1]
+  }
   for (a in c("pch", "lty", "lwd", "cex")) {
     val = settings[[a]]
     if (is.null(follows[[a]]) && (is_by_keyword(val) || length(val) > 1L)) {

@@ -249,14 +249,18 @@ by_pch = function(ngrps, type, pch = NULL) {
   } else if (is_by_keyword(pch)) {
     no_pch = TRUE # skip checks below
     pch = get_pending_par("pch")
-    # several symbols, e.g. from a theme, are used as is
-    pch = if (length(pch) > 1L) rep_len(pch, ngrps) else 1:ngrps + pch - 1
-    # correctly recycle if over max pch type
-    if (is.numeric(pch) && max(pch) > 25L) {
-      pch_below = pch[pch <= 25L]
-      pch_above = pch[pch > 25L]
-      pch_above = rep_len(0:25, length(pch_above))
-      pch = c(pch_below, pch_above)
+    if (length(pch) > 1L) {
+      # several symbols, e.g. from a theme, are used as is
+      pch = rep_len(pch, ngrps)
+    } else {
+      pch = 1:ngrps + pch - 1
+      # correctly recycle if over max pch type
+      if (max(pch) > 25L) {
+        pch_below = pch[pch <= 25L]
+        pch_above = pch[pch > 25L]
+        pch_above = rep_len(0:25, length(pch_above))
+        pch = c(pch_below, pch_above)
+      }
     }
 
     # return NULL if not a valid point type

@@ -68,6 +68,13 @@ f = function() plt(mpg ~ wt | cyl, data = mt, theme = list("minimal", pch = c(16
 expect_snapshot_plot(f, label = "aes_theme_pch_recycle")
 expect_error(plt(mpg ~ wt | cyl, data = mt, pch = c(16, 1)), "length 1 or 3")
 
+# ... but don't turn a gradient into discrete groups
+f = function() plt(
+  mpg ~ wt | hp, data = mt, cex = ~am, fill = 0.4,
+  theme = list("minimal", pch = c(21, 24))
+)
+expect_snapshot_plot(f, label = "aes_theme_pch_gradient")
+
 #
 ## layers -----
 #

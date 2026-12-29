@@ -423,7 +423,8 @@
 #'   argument, in which case the characters will automatically loop over the
 #'   number groups. This automatic looping will begin at the default character
 #'   value (i.e., that of the theme or `tpar("pch")` if set, else `par("pch")`)
-#'   and recycle as necessary. To vary the characters
+#'   and recycle as necessary. If the theme sets several characters, then these
+#'   are recycled instead. To vary the characters
 #'   by some other variable than `by`, pass a formula, e.g. `pch = ~z`; see the
 #'   "Mapping aesthetics to variables" section.
 #' @param lty line type. Character, integer, or vector of length equal to the

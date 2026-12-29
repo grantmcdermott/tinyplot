@@ -59,7 +59,9 @@ would count it twice.
 - Types in `single_by_types` compute their own fill or layout from `by`, and
   raise an error for more than one variable.
 - Legends: `aes_legend_specs()` makes one per variable. Aesthetics belonging to
-  another variable are drawn at a neutral value.
+  another variable are drawn at a neutral value. For the fill of points, that is
+  the theme's foreground (`fg`) at the plot's own transparency, so that filled symbols
+  look filled in every legend.
 
 ## Layers on dodged plots
 

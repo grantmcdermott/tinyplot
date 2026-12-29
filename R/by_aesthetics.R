@@ -248,13 +248,19 @@ by_pch = function(ngrps, type, pch = NULL) {
     # special "by" convenience keyword
   } else if (is_by_keyword(pch)) {
     no_pch = TRUE # skip checks below
-    pch = 1:ngrps + get_pending_par("pch") - 1
-    # correctly recycle if over max pch type
-    if (max(pch) > 25L) {
-      pch_below = pch[pch <= 25L]
-      pch_above = pch[pch > 25L]
-      pch_above = rep_len(0:25, length(pch_above))
-      pch = c(pch_below, pch_above)
+    pch = get_pending_par("pch")
+    if (length(pch) > 1L) {
+      # several symbols, e.g. from a theme, are used as is
+      pch = rep_len(pch, ngrps)
+    } else {
+      pch = 1:ngrps + pch - 1
+      # correctly recycle if over max pch type
+      if (max(pch) > 25L) {
+        pch_below = pch[pch <= 25L]
+        pch_above = pch[pch > 25L]
+        pch_above = rep_len(0:25, length(pch_above))
+        pch = c(pch_below, pch_above)
+      }
     }
 
     # return NULL if not a valid point type
@@ -263,6 +269,8 @@ by_pch = function(ngrps, type, pch = NULL) {
   }
 
   if (!no_pch) {
+    # a theme can't know the number of groups, so recycle its symbols
+    if (identical(pch, get_pending_par("pch"))) pch = rep_len(pch, ngrps)
     assert_len_1_or_ngrps(pch, ngrps, "pch", allow_character = TRUE)
     if (length(pch) == 1) pch = rep(pch, ngrps)
   }

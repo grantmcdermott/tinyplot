@@ -55,7 +55,12 @@ would count it twice.
   - `ramps`: per-observation colours, resolved in the drawing loop.
 - Numeric variables travel as `datapoints` columns (`aes_*`), so that they stay
   aligned if a type's data function sorts the rows. Types that build new rows
-  lose them, hence `gradient_types`.
+  lose them, hence `gradient_types`. Custom types get gradients by using one of these
+  names; `ibg`/`icol` are then vectors. The sf method relies on `"rect"`.
+- To draw something that is more than a point per row (e.g. the polygons of a
+  map), keep one row per shape: pass its extent as `xmin` etc., and set
+  `datapoints$z` to the row number. The draw function gets the subset as `iz`,
+  and can look up the shapes with it. Don't expand the vertices into rows.
 - Types in `single_by_types` compute their own fill or layout from `by`, and
   raise an error for more than one variable.
 - Legends: `aes_legend_specs()` makes one per variable. Aesthetics belonging to
@@ -106,9 +111,10 @@ covered: adding a second *boxplot* layer with a different grouping, since
      baseline and colours by x. For `ribbon`/`area`, any `z` with one value per
      x works; for `density`/`violin`, only the plotted variable itself does.
      Keep the warning otherwise.
-  2. One colour per shape for `polygon`, `polypath` and `rect`, e.g.
-     `| id, fill = ~z` for choropleths (cf. #210). Bars and bins would need a
-     summary of `z`.
+  2. One colour per shape for `polygon` and `polypath`, e.g.
+     `| id, fill = ~z`. Their data have one row per vertex, so the colours have
+     to be reduced to one per shape first. (`rect` has one row per shape, and
+     works.) Bars and bins would need a summary of `z`.
   3. A 2D density type (`type_bkde()`, cf. #667). This is a type rather than a
      fill, since the colour is computed from x and y. A binned estimate needs
      only a few lines of base R (not `KernSmooth`), and can draw through

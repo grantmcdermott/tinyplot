@@ -17,8 +17,9 @@
 
 aes_mappable = c("col", "bg", "pch", "lty", "lwd", "cex")
 
-# Types that can colour each observation separately (within a group)
-gradient_types = c("p", "text", "l", "o", "s", "S")
+# Types that can colour each observation separately (within a group). Custom types
+# get the same by using one of these names, which sf's maps rely on ("rect").
+gradient_types = c("p", "text", "l", "o", "s", "S", "rect")
 # Types that compute their own fill or layout from a single `by` variable
 single_by_types = c("tile", "hexbin", "spineplot", "ridge")
 

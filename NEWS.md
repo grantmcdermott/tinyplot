@@ -46,6 +46,9 @@ where the formatting is also better._
   layout(1) # reset
   ``` 
 
+- `type_rect()` now supports gradient fills, i.e. `fill = ~z` for a numeric `z`.
+  So do custom types named `"rect"`. (@grantmcdermott)
+
 - Outer legends can be aligned within their margin via the new `align` legend
   argument. For example, `legend = list("bottom!", align = "left")` lines a
   bottom legend up with the left edge of the plot (or of the facet panels),

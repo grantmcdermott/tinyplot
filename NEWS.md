@@ -73,7 +73,8 @@ where the formatting is also better._
   (#773 @M-Colley)
 - `dodge` with the default `fixed.dodge = FALSE` now positions groups rather
   than rows. The order of the groups no longer depends on the order of the
-  data, and repeated observations of a group stay together. (@grantmcdermott)
+  data, and repeated observations of a group stay together. Plots without
+  groups are no longer dodged. (#780 @grantmcdermott)
 - Printing a recorded faceted plot (`record = TRUE`) no longer leaves the
   facets' grid on the device, which put the next plot into the first panel's
   slot. (#764 @grantmcdermott)

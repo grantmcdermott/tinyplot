@@ -56,6 +56,13 @@ f = function() plt(
 )
 expect_snapshot_plot(f, label = "aes_fill_lwd")
 
+# a theme's symbols are used as is, and keep their fill in the legend
+f = function() plt(
+  mpg ~ wt | cyl, data = mt, pch = ~am, fill = 0.4, cex = 2,
+  theme = list("minimal", pch = c(21, 0))
+)
+expect_snapshot_plot(f, label = "aes_theme_pch_fill")
+
 #
 ## layers -----
 #

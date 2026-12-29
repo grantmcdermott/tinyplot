@@ -42,8 +42,8 @@
 <text x='490.49' y='209.33' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>4</text>
 <text x='490.49' y='223.73' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>6</text>
 <text x='490.49' y='238.13' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>8</text>
-<circle cx='479.69' cy='284.40' r='5.40' style='stroke-width: 0.75;' />
-<circle cx='479.69' cy='298.80' r='5.40' style='stroke-width: 1.50;' />
+<circle cx='479.69' cy='284.40' r='5.40' style='stroke-width: 0.75; fill: #000000; fill-opacity: 0.30;' />
+<circle cx='479.69' cy='298.80' r='5.40' style='stroke-width: 1.50; fill: #000000; fill-opacity: 0.30;' />
 <text x='482.62' y='270.00' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>am</text>
 <text x='490.49' y='288.53' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='490.49' y='302.93' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>1</text>

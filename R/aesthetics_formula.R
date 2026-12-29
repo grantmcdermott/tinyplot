@@ -494,7 +494,12 @@ aes_legend_specs = function(settings) {
     if (is.null(follows[[a]])) return(vals[[a]][1])
     switch(a,
       col = par("col"),
-      bg = NA,
+      # filled symbols keep their fill, at the same transparency
+      bg = if (!is.null(vals[["pch"]]) && !identical(type, "boxplot")) {
+        adjustcolor(par("col"), col2rgb(vals[["bg"]][1], TRUE)[4] / 255)
+      } else {
+        NA
+      },
       # the first symbol, i.e. one that is used in the plot
       pch = vals[["pch"]][1],
       lty = get_pending_par("lty"),

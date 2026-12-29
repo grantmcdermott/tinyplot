@@ -126,6 +126,8 @@ where the formatting is also better._
       theme = list("clean", pch = 15))
   ```
 
+  Several symbols, e.g. `theme = list("clean", pch = c(16, 1))`, are used as is.
+
 - `par(pch = )` is no longer ignored after a `tinytheme()` reset, and `lty` no
   longer leaks from ephemeral themes. (#778 @grantmcdermott)
 

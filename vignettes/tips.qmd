@@ -101,7 +101,7 @@ plt(
 
 ### Custom multi-plot layouts
 
-_Subtitle: Just use `layout` or `par(mfrow)`_
+_Subtitle: Just use `layout` or `par(mfrow)`._
 
 The standard way to produce multi-plot arrangements in **tinyplot** is with
 facets, e.g. `plt(..., facet = ~z)`. But this presumes a common mapping across
@@ -119,8 +119,8 @@ via standard base graphics calls. Specfically, you can set a custom layout with
 [`layout`](https://search.r-project.org/R/refmans/graphics/html/layout.html) or
 [`par(mfrow/mfcol)`](https://search.r-project.org/R/refmans/graphics/html/par.html)
 and then draw (tiny)plots as per normal. Here is an example using the former
-function, which mimics one of the **patchwork**
-[README](https://github.com/thomasp85/patchwork/#basic-example) examples. 
+function, which draws inspiration from the **patchwork**
+[README](https://github.com/thomasp85/patchwork/#basic-example). 
 
 ```{r}
 tinytheme("minimal")

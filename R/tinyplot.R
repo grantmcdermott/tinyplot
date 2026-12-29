@@ -1995,8 +1995,10 @@ tinyplot.default = function(
     idata = split_data[[i]]
     if (!null_by) {
       if (isTRUE(by_continuous)) {
-        idata[["col"]] = col[round(rescale_num(idata$by, from = range(datapoints$by), to = c(1, 100)))]
-        idata[["bg"]] = bg[round(rescale_num(idata$by, from = range(datapoints$by), to = c(1, 100)))]
+        by_range = range(datapoints$by, na.rm = TRUE)
+        by_idx = round(rescale_num(idata$by, from = by_range, to = c(1, 100)))
+        idata[["col"]] = col[by_idx]
+        idata[["bg"]] = bg[by_idx]
         idata = list(idata)
       }
     } else {

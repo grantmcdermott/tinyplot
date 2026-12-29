@@ -615,7 +615,7 @@ stack_legends = function(envs) {
 ## Labels for a gradient legend: one per colour, all but a few of them NA
 gradient_legend_labs = function(x, ncolors, nlabs = 5) {
   labs = rep(NA, times = ncolors)
-  ux = unique(x)
+  ux = unique(x[!is.na(x)])
   xrange = range(ux)
   px = pretty(xrange, n = nlabs)
   px = px[px >= xrange[1] & px <= xrange[2]]
@@ -725,7 +725,8 @@ prepare_legend = function(settings) {
       legend_args["title"] = list(legend_title(legend_titles, "cex", cex_dep))
       lgnd_labs = names(bubble_cex)
       lgnd_cex = bubble_cex * cex_fct_adj
-    } else if (is.null(legend)) {
+    } else if (is.null(legend) && is.null(settings$aes)) {
+      # (a mapped gradient has a legend without any groups, e.g. fill = ~z)
       legend = "none"
       legend_args[["x"]] = "none"
     }

@@ -601,7 +601,9 @@ this grouping process. Typically, this would only be done if grouping
 features are deferred to some other graphical parameter (i.e., passing the
 "by" keyword to one of \code{pch}, \code{lty}, \code{lwd}, or \code{bg}; see below.) Can also be
 mapped to a variable of its own with a formula, e.g. \code{col = ~z}; see the
-"Mapping aesthetics to variables" section.}
+"Mapping aesthetics to variables" section. For points without any groups,
+\code{col}, \code{bg}/\code{fill} and \code{pch} can also be vectors with one value per
+observation, as in \code{\link[=plot]{plot()}}. These don't get a legend.}
 
 \item{bg}{background fill color for the open plot symbols 21:25 (see
 \code{points.default}), as well as ribbon and area plot types.

@@ -365,6 +365,43 @@ sanitize_aes = function(settings) {
 
 
 #
+## aesthetics per observation -----
+#
+
+# `col`, `bg` and `pch` vectors with one value per point (#483). Like numeric
+# mappings, they travel as `datapoints` columns. What is left in `settings` is a
+# single value for everything else, e.g. the legend of a bubble plot.
+sanitize_obs_aes = function(settings) {
+  if (!settings$null_by || !is.null(settings$aes) || settings$type != "p") {
+    return(invisible(NULL))
+  }
+  n = length(settings$x %||% settings$y)
+  omit = settings$aes_omit
+  obs = list()
+  for (a in c("col", "bg", "pch")) {
+    v = settings[[a]]
+    # (several symbols from a theme are for groups)
+    if (length(v) < 2L || identical(v, get_tpar(a))) next
+    if (!is.null(omit) && length(v) == n + length(omit)) v = v[-omit]
+    if (length(v) != n) next
+    obs[[a]] = if (is.factor(v) || is.logical(v)) as.integer(v) else v
+    settings[[a]] = if (a == "pch") v[1] else get_pending_par("fg")
+  }
+  if (!is.null(obs[["col"]])) {
+    # fills that go with the colours
+    bg = settings$bg
+    if (is_by_keyword(bg) || is_alpha_fill(bg)) {
+      alpha = if (is.numeric(bg)) bg else settings$alpha
+      obs[["bg"]] = apply_alpha(obs[["col"]], alpha, adjustcolor)
+    }
+    obs[["col"]] = apply_alpha(obs[["col"]], settings$alpha, adjustcolor)
+  }
+  for (a in names(obs)) settings$aes_cols[[paste0("obs_", a)]] = obs[[a]]
+  invisible(NULL)
+}
+
+
+#
 ## aesthetics by (combined) group -----
 #
 

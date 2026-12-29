@@ -416,7 +416,9 @@
 #'   features are deferred to some other graphical parameter (i.e., passing the
 #'   "by" keyword to one of `pch`, `lty`, `lwd`, or `bg`; see below.) Can also be
 #'   mapped to a variable of its own with a formula, e.g. `col = ~z`; see the
-#'   "Mapping aesthetics to variables" section.
+#'   "Mapping aesthetics to variables" section. For points without any groups,
+#'   `col`, `bg`/`fill` and `pch` can also be vectors with one value per
+#'   observation, as in [`plot()`]. These don't get a legend.
 #' @param pch plotting "character", i.e., symbol to use. Character, integer, or
 #'   vector of length equal to the number of categories in the `by` variable.
 #'   See `pch`. In addition, users can supply a special `pch = "by"` convenience
@@ -1235,6 +1237,7 @@ tinyplot.default = function(
   }
   # ditto for the variables behind mapped aesthetics, e.g. pch = ~z
   if (length(dots[["aes_vars"]]) > 0L) settings$aes_vars = dots[["aes_vars"]]
+  settings$aes_omit = attr(dots[["aes_vars"]], "na.action")
   settings$dots$aes_vars = NULL
   # name of the `by` variable, regardless of any custom legend title
   settings$by_lab = settings$legend_args[["title"]] %||% settings$by_dep
@@ -1288,6 +1291,8 @@ tinyplot.default = function(
   # aesthetics mapped to variables other than `by`: from here on, `by` is the
   # combination of all the variables that split the data
   sanitize_aes(settings)
+  # ... or given per observation, if there are no groups
+  sanitize_obs_aes(settings)
 
   # x / y processing
   # convert characters to factors
@@ -2027,9 +2032,10 @@ tinyplot.default = function(
 
     ## Inner loop over the "by" groupings
     for (ii in seq_along(idata)) {
-      icol = col[ii]
-      ibg = bg[ii]
-      ipch = pch[ii]
+      # (`obs_*` columns hold one value per observation)
+      icol = idata[[ii]][["obs_col"]] %||% col[ii]
+      ibg = idata[[ii]][["obs_bg"]] %||% bg[ii]
+      ipch = idata[[ii]][["obs_pch"]] %||% pch[ii]
       ilty = lty[ii]
       ilwd = lwd[ii]
       icex = if (bubble) idata[[ii]][["cex"]] else cex[[ii]]
@@ -2350,6 +2356,8 @@ tinyplot.formula = function(
 
   ## extract mapped aesthetics (if any), e.g. pch = ~z; see aesthetics_formula.R
   aes_vars = lapply(aes_fmls, function(f) as_aes_var(tinyframe(f, mf)))
+  ## dropped rows, for aesthetics given per observation
+  attr(aes_vars, "na.action") = attr(mf, "na.action")
 
   ## extract x/y facet (if formula)
   if (!is.null(tf$xfacet) || !is.null(tf$yfacet)) {

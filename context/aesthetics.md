@@ -56,6 +56,8 @@ would count it twice.
 - Numeric variables travel as `datapoints` columns (`aes_*`), so that they stay
   aligned if a type's data function sorts the rows. Types that build new rows
   lose them, hence `gradient_types`.
+- Vectors with one value per point (`sanitize_obs_aes()`, only without groups)
+  also travel as columns (`obs_*`), and take priority in the drawing loop.
 - Types in `single_by_types` compute their own fill or layout from `by`, and
   raise an error for more than one variable.
 - Legends: `aes_legend_specs()` makes one per variable. Aesthetics belonging to

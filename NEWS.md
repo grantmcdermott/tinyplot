@@ -33,6 +33,10 @@ where the formatting is also better._
     i.e. `cex = ~z` instead of `cex = dat$z`. The latter continues to work, but
     is superseded.
 
+- Points without any groups can now have their own `col`, `bg`/`fill` and `pch`,
+  as in base `plot()`, e.g. `plt(1:5, col = 1:5)`. Previously, only the first
+  value was used, or `pch` raised an error. (#483 @grantmcdermott)
+
 - `tinyplot` now works inside custom multi-plot and window arrangements, e.g.
   `layout()`, `par(mfrow = ...)` or `split.screen()` grids. This includes
   faceted and themed (sub)plots. (#761, #764 @grantmcdermott)

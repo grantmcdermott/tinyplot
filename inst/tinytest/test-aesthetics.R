@@ -91,4 +91,15 @@ f = function() {
 expect_snapshot_plot(f, label = "aesthetics_by_tpar")
 
 # reset par
+# one value per observation, without any groups (#483)
+f = function() plt(1:5, col = 1:5, pch = c(19, 21, 15, 21, 17), bg = 5:1, cex = 5)
+expect_snapshot_plot(f, label = "aesthetics_per_obs")
+
+# ... which stay with their observation in facets, and if others are missing
+f = function() plt(
+  Ozone ~ Temp, data = airquality, facet = ~Month,
+  col = airquality$Month - 4, fill = 0.4, pch = 21
+)
+expect_snapshot_plot(f, label = "aesthetics_per_obs_facet")
+
 par(op)

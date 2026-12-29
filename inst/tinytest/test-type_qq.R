@@ -16,6 +16,12 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "qq_groups_facets")
 
+# no reference line for a group with a single observation
+f = function() {
+  tinyplot(~len | supp, type = "qq", data = ToothGrowth[1:31, ])
+}
+expect_snapshot_plot(f, label = "qq_single_obs")
+
 # each group and facet has its own quantiles, as in stats::qqnorm()
 got = list()
 qq = type_qq()

@@ -43,7 +43,8 @@ type_qq = function(distribution = qnorm) {
         cex = icex
       )
 
-      if (!is.null(ilty)) {
+      # a single point has no line through its quartiles
+      if (!is.null(ilty) && length(iy) > 1) {
         iy = quantile(iy, c(0.25, 0.75))
         ix = quantile(ix, c(0.25, 0.75))
         slope = diff(iy) / diff(ix)

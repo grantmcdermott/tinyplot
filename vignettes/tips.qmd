@@ -124,6 +124,7 @@ function, which mimics one of the **patchwork**
 
 ```{r}
 tinytheme("minimal")
+
 # three plots on the top row. fourth plot spans the bottom row.
 layout(matrix(c(1,2,3, rep(4, 3)), nrow = 2, byrow = TRUE))
 plt(disp ~ mpg,  data = mtcars)
@@ -197,7 +198,7 @@ custom multi-plot figures in the canonical _R_ way, i.e. by opening an
 device.
 
 ```{r}
-#| execute: false
+#| eval: false
 png("combo-fig.png", width = 1024, height = 768, res = 150) # or svg(), pdf(), cairo_pdf()...
 
 tinytheme("minimal")

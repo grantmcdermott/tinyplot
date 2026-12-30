@@ -156,6 +156,21 @@ finite_range = function(x, default = c(0, 1)) {
 }
 
 
+# Look up the gradient colours (`vals`) of a numeric variable, with grey for
+# missing values. The grey is as transparent as the gradient itself. A fixed
+# colour, e.g. `col = "red"`, applies to missing values too.
+gradient_colors = function(vals, z, range) {
+  if (length(unique(vals)) == 1L) return(rep(vals[1L], length(z)))
+  cols = vals[round(rescale_num(z, from = range, to = c(1, 100)))]
+  no_val = !is.finite(z)
+  if (any(no_val) && !is.null(vals)) {
+    alpha = col2rgb(vals[1L], alpha = TRUE)[4L] / 255
+    cols[no_val] = adjustcolor("grey50", alpha.f = alpha)
+  }
+  cols
+}
+
+
 # Rescale numeric (used for continuous legends, etc.)
 rescale_num = function(x, from = NULL, to = NULL) {
   if (is.null(from)) from = range(x)

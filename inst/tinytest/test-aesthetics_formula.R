@@ -197,7 +197,7 @@ expect_error(
 )
 
 # a numeric fill alone is a gradient without any groups, but still has a legend.
-# Missing values are left unfilled
+# Missing values are filled in grey
 f = function() plt(
   Temp ~ Day, data = airquality, fill = ~Ozone, pch = 21, cex = 1.5,
   na.action = na.pass

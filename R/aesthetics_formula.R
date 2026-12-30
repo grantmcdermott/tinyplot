@@ -466,8 +466,7 @@ is_alpha_fill = function(x) {
 }
 
 ramp_colors = function(ramp, idata) {
-  z = idata[[ramp[["column"]]]]
-  ramp[["vals"]][round(rescale_num(z, from = ramp[["range"]], to = c(1, 100)))]
+  gradient_colors(ramp[["vals"]], idata[[ramp[["column"]]]], ramp[["range"]])
 }
 
 

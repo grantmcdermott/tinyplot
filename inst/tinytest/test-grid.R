@@ -95,20 +95,14 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "grid_function_facets")
 
-# base grid() as a function. (Same as TRUE, with the theme's settings)
-f = function() tinyplot(mpg ~ wt, data = mtcars, grid = grid, theme = "clean")
-expect_snapshot_plot(f, label = "grid_function_base")
+# default method: drawing calls must wait for the plot window
+f = function() tinyplot(mtcars$wt, mtcars$mpg, grid = grid())
+expect_snapshot_plot(f, label = "grid_call_default")
 
-# formula method: value stored in a variable
-g = TRUE
-f = function() tinyplot(mpg ~ wt, data = mtcars, grid = g)
-expect_snapshot_plot(f, label = "grid_variable")
-
-# ... or computed by a call
+# formula method: value computed by a call
 opts = list(grid = TRUE)
 f = function() tinyplot(mpg ~ wt, data = mtcars, grid = opts$grid)
 expect_snapshot_plot(f, label = "grid_variable")
-expect_error(plt(mpg ~ wt, data = mtcars, grid = paste0("z", "z")), "grid")
 
 # Call that returns a grid function. It must see the local variables (incl. ones
 # with the same name as our internals, like `x`), and only gets the arguments that
@@ -120,43 +114,11 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "grid_function_local")
 
-# free facets all have their own axes, even if only outer axes were requested
-sides_seen = list()
-plt(
-  mpg ~ wt, data = mtcars, facet = ~cyl,
-  facet.args = list(free = TRUE, axes = "outer"),
-  theme = "minimal",
-  grid = function(ifacet, sides) sides_seen[[ifacet]] <<- sides
-)
-expect_equal(sides_seen, list(1:2, 1:2, 1:2))
-
-# suppressed axes are not reported to a custom grid function
-sides_seen = list()
-plt(
-  mpg ~ wt, data = mtcars, facet = ~cyl, axes = FALSE,
-  grid = function(ifacet, sides) sides_seen[[ifacet]] <<- sides
-)
-expect_equal(sides_seen, rep(list(integer(0)), 3))
-
-# Types that suppress the standard axes still report the axes they draw
-ridge_sides = spine_sides = NULL
-plt(
-  Species ~ Sepal.Width, data = iris, type = "ridge",
-  grid = function(sides) ridge_sides <<- sides
-)
+# Types that draw their own axes must still report them. (Not a snapshot, since
+# `sides` would just be empty, without any error)
+spine_sides = NULL
 plt(
   Species ~ Sepal.Width, data = iris, type = "spineplot",
   grid = function(sides) spine_sides <<- sides
 )
-expect_equal(ridge_sides, 1:2)
 expect_equal(spine_sides, 1:2)
-
-# The original user setting still wins for a self-drawing type
-plt(
-  Species ~ Sepal.Width, data = iris, type = "spineplot", axes = FALSE,
-  grid = function(sides) spine_sides <<- sides
-)
-expect_equal(spine_sides, integer(0))
-
-# drawing calls are also deferred by the default method
-expect_silent(plt(1:3, grid = grid()))

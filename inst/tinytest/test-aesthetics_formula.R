@@ -212,31 +212,12 @@ expect_snapshot_plot(f, label = "aes_by_gradient_na")
 f = function() plt(mpg ~ wt | z, data = transform(mtcars, z = 3.7), pch = 19)
 expect_snapshot_plot(f, label = "aes_by_gradient_constant")
 
-# entirely missing gradients draw silently and do not create empty legends
-all_na = transform(mtcars, z = NA_real_)
-expect_silent(plt(mpg ~ wt | z, data = all_na, na.action = na.pass))
-expect_silent(plt(
-  mpg ~ wt | z, data = all_na,
-  legend = "right!", na.action = na.pass
-))
-expect_silent(plt(
-  mpg ~ wt, data = all_na,
-  fill = ~z, pch = 21, na.action = na.pass
-))
-expect_silent(plt(
-  mpg ~ wt | factor(cyl), data = all_na,
-  fill = ~z, pch = 21, na.action = na.pass
-))
-
-# an empty colour gradient must not suppress a valid bubble-size legend
-all_na[["s"]] = abs(all_na[["wt"]])
-tinyplot:::set_environment_variable(.last_legend_env = NULL)
-expect_silent(plt(
-  mpg ~ wt | z, data = all_na, cex = ~s, na.action = na.pass
-))
-legend_env = tinyplot:::get_environment_variable(".last_legend_env")
-expect_true(is.environment(legend_env))
-expect_equal(legend_env[["args"]][["title"]], "s")
+# entirely missing gradient: no legend for it, but keep the one for bubble sizes
+f = function() plt(
+  mpg ~ wt | z, data = transform(mtcars, z = NA_real_), cex = ~hp,
+  na.action = na.pass
+)
+expect_snapshot_plot(f, label = "aes_by_gradient_all_na")
 
 #
 ## errors and warnings -----

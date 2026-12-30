@@ -48,7 +48,7 @@ where the formatting is also better._
 
 - `grid` now accepts a function for drawing custom grids. It is called for each
   facet, with the theme's grid settings and other useful information as
-  arguments. (@grantmcdermott)
+  arguments. (#785 @grantmcdermott)
 
   ```r
   zero = function(col, ...) abline(h = 0, v = 0, col = col)
@@ -140,7 +140,7 @@ where the formatting is also better._
 
 - The formula method now accepts any expression for `grid`, e.g. a variable or
   `opts$grid`, and finds the user's local variables. Previously, these gave an
-  error or no grid. (@grantmcdermott)
+  error or no grid. (#785 @grantmcdermott)
 - Plots coloured by a numeric variable, e.g. `y ~ x | z`, no longer error if
   that variable has missing values or is constant. (#784 @grantmcdermott)
 - Bubble size legends of grouped plots are now visible under the "dark" theme.

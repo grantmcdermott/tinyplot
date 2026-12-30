@@ -60,6 +60,7 @@
     "legend",
     "legend_args",
     "legend_draw_flag",
+    "legend_gradient",
     "legend_specs",
     "legend_titles",
     "lgbub",

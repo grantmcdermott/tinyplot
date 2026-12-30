@@ -43,6 +43,7 @@ draw_facet_window = function(
     cap,
     type,
     type_hints = NULL,
+    type_info = NULL,
     xlab,
     x, xmax, xmin,
     ylab,
@@ -358,6 +359,25 @@ draw_facet_window = function(
      par(mar = omar)
   }
 
+  # These settings are invariant across facets.
+  if (is.null(grid)) grid = get_tpar("grid", tpar_list = tpars)
+  draw_grid = !is.null(grid) && !isFALSE(grid)
+  if (draw_grid) {
+    gcol = get_tpar("grid.col", tpar_list = tpars)
+    glty = get_tpar("grid.lty", tpar_list = tpars)
+    glwd = get_tpar("grid.lwd", tpar_list = tpars)
+  }
+
+  pdots = dots[names(dots) %in% names(formals(plot.default))]
+  if (identical(type, "boxplot") && isTRUE(flip)) {
+    if (!is.null(ypad)) pdots[["xaxs"]] = "i"
+    if (!is.null(xpad)) pdots[["yaxs"]] = "i"
+  } else {
+    if (!is.null(xpad)) pdots[["xaxs"]] = "i"
+    if (!is.null(ypad)) pdots[["yaxs"]] = "i"
+  }
+  .fwa = list(ifacet = ifacet, nfacet_cols = nfacet_cols)
+
   ## Loop over the individual facet windows and draw the plot region
   ## components (axes, titles, box, grid, etc.)
   for (ii in ifacet) {
@@ -373,7 +393,6 @@ draw_facet_window = function(
     # is load-bearing beyond its own panel, so a lone rule in a gap is just
     # debris and the cell draws nothing at all.
     .blank = length(facet_blank) >= ii && isTRUE(facet_blank[[ii]])
-    .fwa = list(ifacet = ifacet, nfacet_cols = nfacet_cols)
     blank_axis = function(side) {
       if (!.outer_axes || identical(.axes, "none")) return(FALSE)
       pos = switch(as.character(side),
@@ -394,37 +413,24 @@ draw_facet_window = function(
     # )
     ## Solution: Only pass on relevant args using name checking and do.call.
     ## Idea borrowed from here: https://stackoverflow.com/a/4128401/4115816
-    pdots = dots[names(dots) %in% names(formals(plot.default))]
     ## catch for flipped boxplots...
-    if (type == "boxplot" && isTRUE(flip)) {
+    if (identical(type, "boxplot") && isTRUE(flip)) {
       log_flip = log
       if (!is.null(log)) {
         if (log == "x") log_flip = "y"
         if (log == "y") log_flip = "x"
       }
-      # Explicit user pad -> calculated limits are already final, so avoid
-      # automatic par(x/yaxs = "r") expansion. "i" takes limits as fixed.
-      if (!is.null(ypad)) pdots[["xaxs"]] = "i"
-      if (!is.null(xpad)) pdots[["yaxs"]] = "i"
       do.call(
         "plot.window",
         c(list(xlim = ylim, ylim = xlim, asp = asp, log = log_flip), pdots)
       )
-      xside = 2
-      yside = 1
     } else {
       ## ... standard plot window for all other cases
       
-      # Explicit user pad -> calculated limits are already final, so avoid
-      # automatic par(x/yaxs = "r") expansion. "i" takes limits as fixed.
-      if (!is.null(xpad)) pdots[["xaxs"]] = "i"
-      if (!is.null(ypad)) pdots[["yaxs"]] = "i"
       do.call(
         "plot.window",
         c(list(xlim = xlim, ylim = ylim, asp = asp, log = log), pdots)
       )
-      xside = 1
-      yside = 2
     }
 
 
@@ -443,7 +449,7 @@ draw_facet_window = function(
       # would leave `cex.xaxs`/`cex.yaxs` (and any theme that sets them) with no
       # effect on label size.
       args_x = list(x,
-        side = xside,
+        side = .xside,
         type = xaxt,
         labeller = xaxl,
         srt = xaxr,
@@ -455,7 +461,7 @@ draw_facet_window = function(
       .ca = get_tpar(c("cex.yaxs", "cex.axis"), 0.8, tpar_list = tpars)
       .ymgp_shift = if (par("las") %in% c(0L, 1L)) 0.5 * (.ca - 1) else 0
       args_y = list(y,
-        side = yside,
+        side = .yside,
         type = yaxt,
         labeller = yaxl,
         srt = yaxr,
@@ -574,8 +580,8 @@ draw_facet_window = function(
         # Free facets each need their own axes, since every panel has its own
         # scale. The one exception is an explicit `axes = "none"` request.
         .free_axes = !identical(.axes, "none")
-        .free_x = .free_axes && (!.blank || blank_axis(xside))
-        .free_y = .free_axes && (!.blank || blank_axis(yside))
+        .free_x = .free_axes && (!.blank || blank_axis(.xside))
+        .free_y = .free_axes && (!.blank || blank_axis(.yside))
         # Reuse the args_x/args_y lists built above rather than calling tinyAxis()
         # with a bare handful of arguments, so that free facets pick up the same
         # themed `cex`/`lwd`/`lty` (cex.axis, lwd.axis, lty.axis and their
@@ -619,7 +625,7 @@ draw_facet_window = function(
       } else {
         # Framed panels each print their own axes; frameless ones only print the
         # "outside" ones, else inner axes collide with the neighbouring panel.
-        # Note xside/yside may be swapped (flipped boxplots), so gate on the
+        # Note .xside/.yside may be swapped (flipped boxplots), so gate on the
         # actual side rather than assuming 1/2.
         keep_axis = function(side) {
           if (.blank) return(blank_axis(side))
@@ -629,9 +635,9 @@ draw_facet_window = function(
             axes = .axes
           )
         }
-        if (keep_axis(xside)) do.call(tinyAxis, args_x)
+        if (keep_axis(.xside)) do.call(tinyAxis, args_x)
         if (.ymgp_shift > 0) par(mgp = par("mgp") - c(0, .ymgp_shift, 0))
-        if (keep_axis(yside)) do.call(tinyAxis, args_y)
+        if (keep_axis(.yside)) do.call(tinyAxis, args_y)
         if (.ymgp_shift > 0) par(mgp = par("mgp") + c(0, .ymgp_shift, 0))
       }
     }
@@ -793,12 +799,7 @@ draw_facet_window = function(
     }
 
     # panel grid lines
-    if (is.null(grid)) grid = get_tpar("grid", tpar_list = tpars)
-    if (!is.null(grid) && !isFALSE(grid) && !.blank) {
-      gcol = get_tpar("grid.col", tpar_list = tpars)
-      glty = get_tpar("grid.lty", tpar_list = tpars)
-      glwd = get_tpar("grid.lwd", tpar_list = tpars)
-
+    if (draw_grid && !.blank) {
       igrid = grid
       if (is.call(grid)) {
         # Draws something itself, e.g. `grid()` (#193), or returns a value to use
@@ -806,18 +807,25 @@ draw_facet_window = function(
         if (is.character(igrid)) assert_grid(igrid, name = "grid")
       }
       if (is.function(igrid)) {
-        # the sides that get an axis, by the same rules as above
-        gsides = Filter(function(s) {
-          if (isTRUE(facet.args[["free"]])) return(!identical(.axes, "none"))
-          draw_facet_axis(
-            s, ii, .fwa, framed = isTRUE(frame.plot), axes = .axes
-          )
-        }, 1:2)
-        # only pass on the arguments that the function names
-        gargs = list(
-          col = gcol, lty = glty, lwd = glwd, ifacet = ii, sides = gsides
-        )
-        do.call(igrid, gargs[names(gargs) %in% names(formals(igrid))])
+        fargs = names(formals(igrid))
+        gargs = list(col = gcol, lty = glty, lwd = glwd, ifacet = ii)
+        if ("sides" %in% fargs) {
+          gargs[["sides"]] = Filter(function(s) {
+            axis_type = if (s == .xside) {
+              type_info[["xaxt"]] %||% xaxt
+            } else {
+              type_info[["yaxt"]] %||% yaxt
+            }
+            if (axis_type == "n") return(FALSE)
+            if (isTRUE(facet.args[["free"]])) {
+              return(!identical(.axes, "none"))
+            }
+            draw_facet_axis(
+              s, ii, .fwa, framed = isTRUE(frame.plot), axes = .axes
+            )
+          }, 1:2)
+        }
+        do.call(igrid, gargs[names(gargs) %in% fargs])
       }
 
       if (isTRUE(igrid)) {
@@ -1613,14 +1621,13 @@ facet_free_lim = function(v, fallback, partial = NULL, arg = "xlim") {
 ## internal convenience function to determine whether the current facet panel
 ## has the position "left", "right", "top", or "bottom" in the facet grid
 is_facet_position = function(position, ifacet, facet_window_args) {
-  id = facet_window_args$ifacet
-  nc = facet_window_args$nfacet_cols
-  ni = tail(id, 1L)
+  nc = facet_window_args[["nfacet_cols"]]
+  ni = tail(facet_window_args[["ifacet"]], 1L)
   switch(position,
-    "left"   = ifacet %in% seq(1L, ni, by = nc),
-    "right"  = ifacet %in% pmin(ni, seq(1L, ni, by = nc) + nc - 1L),
-    "top"    = ifacet %in% head(id, nc),
-    "bottom" = ifacet %in% tail(id, nc),
+    "left"   = (ifacet - 1L) %% nc == 0L,
+    "right"  = ifacet %% nc == 0L || ifacet == ni,
+    "top"    = ifacet <= nc,
+    "bottom" = ifacet > ni - nc,
     NA
   )
 }

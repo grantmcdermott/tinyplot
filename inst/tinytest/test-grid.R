@@ -120,11 +120,43 @@ f = function() {
 }
 expect_snapshot_plot(f, label = "grid_function_local")
 
-# free facets all have their own axes, even if the theme only has outer ones
+# free facets all have their own axes, even if only outer axes were requested
 sides_seen = list()
 plt(
-  mpg ~ wt, data = mtcars, facet = ~cyl, facet.args = list(free = TRUE),
+  mpg ~ wt, data = mtcars, facet = ~cyl,
+  facet.args = list(free = TRUE, axes = "outer"),
   theme = "minimal",
   grid = function(ifacet, sides) sides_seen[[ifacet]] <<- sides
 )
 expect_equal(sides_seen, list(1:2, 1:2, 1:2))
+
+# suppressed axes are not reported to a custom grid function
+sides_seen = list()
+plt(
+  mpg ~ wt, data = mtcars, facet = ~cyl, axes = FALSE,
+  grid = function(ifacet, sides) sides_seen[[ifacet]] <<- sides
+)
+expect_equal(sides_seen, rep(list(integer(0)), 3))
+
+# Types that suppress the standard axes still report the axes they draw
+ridge_sides = spine_sides = NULL
+plt(
+  Species ~ Sepal.Width, data = iris, type = "ridge",
+  grid = function(sides) ridge_sides <<- sides
+)
+plt(
+  Species ~ Sepal.Width, data = iris, type = "spineplot",
+  grid = function(sides) spine_sides <<- sides
+)
+expect_equal(ridge_sides, 1:2)
+expect_equal(spine_sides, 1:2)
+
+# The original user setting still wins for a self-drawing type
+plt(
+  Species ~ Sepal.Width, data = iris, type = "spineplot", axes = FALSE,
+  grid = function(sides) spine_sides <<- sides
+)
+expect_equal(spine_sides, integer(0))
+
+# drawing calls are also deferred by the default method
+expect_silent(plt(1:3, grid = grid()))

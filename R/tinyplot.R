@@ -934,6 +934,13 @@ tinyplot.default = function(
     legend = legend
   }
 
+  ## A call like `grid()` must wait until the plot window is ready (#193), but
+  ## should still find the user's own variables then.
+  grid_expr = substitute(grid)
+  if (is_plot_call(grid_expr)) {
+    grid = structure(grid_expr, envir = parent.frame())
+  }
+
   #
   ## save parameters and calls -----
   #
@@ -1722,7 +1729,7 @@ tinyplot.default = function(
         lwd = lwd,
         col = col,
         bg = bg,
-        gradient = by_continuous,
+        gradient = legend_gradient,
         cex = lgnd_cex,
         has_sub = has_sub,
         has_cap = has_cap,
@@ -1931,6 +1938,7 @@ tinyplot.default = function(
       cap = cap,
       type = type,
       type_hints = type_hints,
+      type_info = type_info,
       xlab = xlab,
       x = x, xmax = xmax, xmin = xmin,
       ylab = ylab,
@@ -1969,6 +1977,7 @@ tinyplot.default = function(
       cap = cap,
       type = type,
       type_hints = type_hints,
+      type_info = type_info,
       xlab = xlab,
       x = datapoints$x, xmax = datapoints$xmax, xmin = datapoints$xmin,
       ylab = ylab,
@@ -1998,12 +2007,15 @@ tinyplot.default = function(
 
   if (direct_labels_flag) .dl_info = lapply(seq_along(split_data), function(x) vector("list", ngrps))
 
+  if (!null_by && isTRUE(by_continuous)) {
+    by_range = finite_range(datapoints$by)
+  }
+
   ## Outer loop over the facets
   for (i in seq_along(split_data)) {
     idata = split_data[[i]]
     if (!null_by) {
       if (isTRUE(by_continuous)) {
-        by_range = range(datapoints$by, na.rm = TRUE)
         by_idx = round(rescale_num(idata$by, from = by_range, to = c(1, 100)))
         idata[["col"]] = col[by_idx]
         idata[["bg"]] = bg[by_idx]

@@ -149,6 +149,13 @@ more_than_n_unique = function(x, n, small_vec_len = 1e3L) {
 }
 
 
+# Range of finite values, with a safe fallback for all-nonfinite inputs
+finite_range = function(x, default = c(0, 1)) {
+  x = x[is.finite(x)]
+  if (length(x)) range(x) else default
+}
+
+
 # Rescale numeric (used for continuous legends, etc.)
 rescale_num = function(x, from = NULL, to = NULL) {
   if (is.null(from)) from = range(x)

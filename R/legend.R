@@ -615,7 +615,8 @@ stack_legends = function(envs) {
 ## Labels for a gradient legend: one per colour, all but a few of them NA
 gradient_legend_labs = function(x, ncolors, nlabs = 5) {
   labs = rep(NA, times = ncolors)
-  ux = unique(x[!is.na(x)])
+  ux = unique(x[is.finite(x)])
+  if (!length(ux)) return(NULL)
   xrange = range(ux)
   px = pretty(xrange, n = nlabs)
   px = px[px >= xrange[1] & px <= xrange[2]]
@@ -701,12 +702,16 @@ prepare_legend = function(settings) {
   lgnd_labs = rep(NA, times = ncolors)
 
   # Generate labels for continuous (gradient) legends
+  empty_by_gradient = FALSE
   if (isTRUE(by_continuous)) {
     lgnd_labs = gradient_legend_labs(by, ncolors)
+    empty_by_gradient = is.null(lgnd_labs)
   }
+  legend_gradient = isTRUE(by_continuous) && !empty_by_gradient
 
   has_legend = FALSE
-  multi_legend = bubble && !null_by && !isFALSE(legend)
+  multi_legend = bubble && !null_by && !empty_by_gradient && !isFALSE(legend)
+  if (empty_by_gradient && !bubble && is.null(settings$aes)) legend = "none"
   lgnd_cex = NULL
 
   # Normalize legend argument
@@ -721,8 +726,8 @@ prepare_legend = function(settings) {
     multi_legend = FALSE
   }
 
-  # Handle bubble-only legend (no grouping)
-  if (null_by) {
+  # Handle bubble-only legend (no grouping or no observed gradient)
+  if (null_by || empty_by_gradient) {
     if (bubble && !multi_legend) {
       legend_args["title"] = list(legend_title(legend_titles, "cex", cex_dep))
       lgnd_labs = names(bubble_cex)
@@ -802,6 +807,7 @@ prepare_legend = function(settings) {
       "legend",
       "legend_args",
       "legend_draw_flag",
+      "legend_gradient",
       "has_sub",
       "has_cap"
     )

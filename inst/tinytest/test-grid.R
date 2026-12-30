@@ -82,3 +82,24 @@ expect_snapshot_plot(f, label = "grid_func_facet")
 
 expect_error(plt(wt ~ mpg, mtcars, grid = "zz"))
 expect_error(plt(wt ~ mpg, mtcars, grid = "abc"))
+
+# custom grid function: theme settings, facet index, and sides with an axis
+f = function() {
+  custom = function(col, lty, lwd, ifacet, sides) {
+    abline(h = 20, col = col, lty = lty, lwd = lwd)
+    usr = par("usr")
+    text(usr[2], usr[4], paste0(ifacet, ": ", toString(sides)), adj = c(1.1, 1.5))
+  }
+  tinyplot(mpg ~ wt, data = mtcars, facet = ~gear, facet.args = list(ncol = 2),
+           grid = custom, theme = "minimal")
+}
+expect_snapshot_plot(f, label = "grid_function_facets")
+
+# base grid() as a function. (Same as TRUE, with the theme's settings)
+f = function() tinyplot(mpg ~ wt, data = mtcars, grid = grid, theme = "clean")
+expect_snapshot_plot(f, label = "grid_function_base")
+
+# formula method: value stored in a variable
+g = TRUE
+f = function() tinyplot(mpg ~ wt, data = mtcars, grid = g)
+expect_snapshot_plot(f, label = "grid_variable")

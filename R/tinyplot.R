@@ -379,6 +379,14 @@
 #'      has no effect on log-scale axes, since tick positions already include
 #'      intermediate values.)
 #'    - a panel grid plotting function like `grid()`.
+#'    - a function that draws a custom grid, e.g. `function(col, ...) abline(h =
+#'      0, col = col)`. It is called once per facet, after the plot window has
+#'      been set up but before the data are drawn, and again if the window is
+#'      resized. The following arguments are passed on by name, if the function
+#'      accepts them: `col`, `lty` and `lwd`, the grid line settings of the
+#'      current theme; `ifacet`, the index of the current facet; and `sides`, the
+#'      sides of this facet where axes go (1 = bottom, 2 = left), which can
+#'      differ if only the outer facets have axes.
 #'   Note that this argument replaces the `panel.first` and `panel.last`
 #'   arguments from base `plot()` and tries to make the process more seamless
 #'   with better default behaviour. The default behaviour is determined by (and
@@ -2463,7 +2471,7 @@ tinyplot.formula = function(
     axes = axes,
     frame.plot = frame.plot,
     asp = asp,
-    grid = substitute(grid), # issue #193
+    grid = if (is_plot_call(substitute(grid))) substitute(grid) else grid, # issue #193
     legend_args = legend_args,
     aes_vars = aes_vars,
     pch = pch,

@@ -46,6 +46,15 @@ where the formatting is also better._
   layout(1) # reset
   ``` 
 
+- `grid` now accepts a function for drawing custom grids. It is called for each
+  facet, with the theme's grid settings and other useful information as
+  arguments. (@grantmcdermott)
+
+  ```r
+  zero = function(col, ...) abline(h = 0, v = 0, col = col)
+  plt(rnorm(50) ~ rnorm(50), grid = zero)
+  ```
+
 - Outer legends can be aligned within their margin via the new `align` legend
   argument. For example, `legend = list("bottom!", align = "left")` lines a
   bottom legend up with the left edge of the plot (or of the facet panels),
@@ -129,6 +138,8 @@ where the formatting is also better._
   Several symbols, e.g. `theme = list("clean", pch = c(16, 1))`, are used in
   order and recycled over the groups.
 
+- `grid` no longer errors in the formula method if its value is stored in a
+  variable, e.g. `g = TRUE; plt(y ~ x, grid = g)`. (@grantmcdermott)
 - Plots coloured by a numeric variable, e.g. `y ~ x | z`, no longer error if
   that variable has missing values or is constant. (#784 @grantmcdermott)
 - Bubble size legends of grouped plots are now visible under the "dark" theme.

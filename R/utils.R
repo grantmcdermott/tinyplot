@@ -226,6 +226,22 @@ split_cells = function(datapoints, split_by = FALSE) {
 }
 
 
+# Call `fun` with those of the (named) `values` that it accepts
+call_accepted = function(fun, values) {
+  nms = names(formals(args(fun)))
+  if (!"..." %in% nms) values = values[names(values) %in% nms]
+  do.call(fun, values)
+}
+
+
+# Is this expression a call that draws something, e.g. `grid()`? If so, it must
+# not be evaluated until the plot window is ready. Not the case for a function
+# definition, which is a call as well.
+is_plot_call = function(expr) {
+  is.call(expr) && !identical(expr[[1L]], as.name("function"))
+}
+
+
 # Convenience function for swapping variables (e.g., use in flipped plots)
 swap_variables = function(env, ...) {
   pairs = list(...)

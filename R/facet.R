@@ -808,7 +808,20 @@ draw_facet_window = function(
         fine_x = grepl("x", grid, fixed = TRUE)
         fine_y = grepl("y", grid, fixed = TRUE)
       } else {
-        eval(grid) # issue #193
+        # an unevaluated call (issue #193) or a function
+        gfun = if (is.function(grid)) grid else eval(grid)
+        if (is.function(gfun)) {
+          # the sides that get an axis, by the same rules as above
+          gsides = Filter(function(s) {
+            if (isTRUE(facet.args[["free"]])) return(!identical(.axes, "none"))
+            draw_facet_axis(
+              s, ii, .fwa, framed = isTRUE(frame.plot), axes = .axes
+            )
+          }, 1:2)
+          call_accepted(gfun, list(
+            col = gcol, lty = glty, lwd = glwd, ifacet = ii, sides = gsides
+          ))
+        }
         draw_x = draw_y = FALSE
       }
 

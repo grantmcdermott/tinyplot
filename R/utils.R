@@ -226,22 +226,6 @@ split_cells = function(datapoints, split_by = FALSE) {
 }
 
 
-# Call `fun` with those of the (named) `values` that it accepts. With a `...`,
-# that is all of them, except where R would match one to an argument with a
-# longer name, e.g. `col` to `colour`.
-call_accepted = function(fun, values) {
-  nms = names(formals(args(fun)))
-  ok = names(values) %in% nms
-  if ("..." %in% nms) {
-    before = nms[seq_len(match("...", nms) - 1L)]
-    ok = ok | !vapply(
-      names(values), function(v) any(startsWith(before, v)), logical(1)
-    )
-  }
-  do.call(fun, values[ok])
-}
-
-
 # Is this expression a call that might draw something, e.g. `grid()`? If so, it
 # must not be evaluated until the plot window is ready. Not the case for a
 # function definition, which is a call as well.

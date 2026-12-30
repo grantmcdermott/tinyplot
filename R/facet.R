@@ -813,9 +813,11 @@ draw_facet_window = function(
             s, ii, .fwa, framed = isTRUE(frame.plot), axes = .axes
           )
         }, 1:2)
-        call_accepted(igrid, list(
+        # only pass on the arguments that the function names
+        gargs = list(
           col = gcol, lty = glty, lwd = glwd, ifacet = ii, sides = gsides
-        ))
+        )
+        do.call(igrid, gargs[names(gargs) %in% names(formals(igrid))])
       }
 
       if (isTRUE(igrid)) {

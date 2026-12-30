@@ -382,8 +382,8 @@
 #'    - a function that draws a custom grid, e.g. `function(col, ...) abline(h =
 #'      0, col = col)`. It is called once per facet, after the plot window has
 #'      been set up but before the data are drawn, and again if the window is
-#'      resized. The following arguments are passed on by name, if the function
-#'      accepts them: `col`, `lty` and `lwd`, the grid line settings of the
+#'      resized. The following arguments are passed on, if the function names
+#'      them: `col`, `lty` and `lwd`, the grid line settings of the
 #'      current theme; `ifacet`, the index of the current facet; and `sides`, the
 #'      sides of this facet where axes go (1 = bottom, 2 = left), which can
 #'      differ if only the outer facets have axes.

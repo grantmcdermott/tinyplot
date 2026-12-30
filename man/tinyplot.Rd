@@ -530,8 +530,8 @@ intermediate values.)
 \item a panel grid plotting function like \code{grid()}.
 \item a function that draws a custom grid, e.g. \code{function(col, ...) abline(h = 0, col = col)}. It is called once per facet, after the plot window has
 been set up but before the data are drawn, and again if the window is
-resized. The following arguments are passed on by name, if the function
-accepts them: \code{col}, \code{lty} and \code{lwd}, the grid line settings of the
+resized. The following arguments are passed on, if the function names
+them: \code{col}, \code{lty} and \code{lwd}, the grid line settings of the
 current theme; \code{ifacet}, the index of the current facet; and \code{sides}, the
 sides of this facet where axes go (1 = bottom, 2 = left), which can
 differ if only the outer facets have axes.

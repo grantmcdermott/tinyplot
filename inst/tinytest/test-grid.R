@@ -111,8 +111,8 @@ expect_snapshot_plot(f, label = "grid_variable")
 expect_error(plt(mpg ~ wt, data = mtcars, grid = paste0("z", "z")), "grid")
 
 # Call that returns a grid function. It must see the local variables (incl. ones
-# with the same name as our internals, like `x`), and `col` must not be matched
-# to `colour`
+# with the same name as our internals, like `x`), and only gets the arguments that
+# it names, i.e. no `col` for `colour`
 f = function() {
   make_grid = function(h) function(colour = "red", ...) abline(h = h, col = colour)
   x = 20

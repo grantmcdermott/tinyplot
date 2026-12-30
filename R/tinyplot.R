@@ -2296,6 +2296,13 @@ tinyplot.formula = function(
     }
   }
 
+  ## a call like `grid()` must wait until the plot window is ready (#193), but
+  ## should still find the user's own variables then
+  grid_expr = substitute(grid)
+  if (is_plot_call(grid_expr)) {
+    grid = structure(grid_expr, envir = parent.frame())
+  }
+
   ## placeholder for legend title
   legend_args = list(x = NULL)
 
@@ -2471,7 +2478,7 @@ tinyplot.formula = function(
     axes = axes,
     frame.plot = frame.plot,
     asp = asp,
-    grid = if (is_plot_call(substitute(grid))) substitute(grid) else grid, # issue #193
+    grid = grid,
     legend_args = legend_args,
     aes_vars = aes_vars,
     pch = pch,

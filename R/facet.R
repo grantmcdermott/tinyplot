@@ -799,29 +799,34 @@ draw_facet_window = function(
       glty = get_tpar("grid.lty", tpar_list = tpars)
       glwd = get_tpar("grid.lwd", tpar_list = tpars)
 
-      if (isTRUE(grid)) {
+      igrid = grid
+      if (is.call(grid)) {
+        # Draws something itself, e.g. `grid()` (#193), or returns a value to use
+        igrid = eval(grid, attr(grid, "envir") %||% environment())
+        if (is.character(igrid)) assert_grid(igrid, name = "grid")
+      }
+      if (is.function(igrid)) {
+        # the sides that get an axis, by the same rules as above
+        gsides = Filter(function(s) {
+          if (isTRUE(facet.args[["free"]])) return(!identical(.axes, "none"))
+          draw_facet_axis(
+            s, ii, .fwa, framed = isTRUE(frame.plot), axes = .axes
+          )
+        }, 1:2)
+        call_accepted(igrid, list(
+          col = gcol, lty = glty, lwd = glwd, ifacet = ii, sides = gsides
+        ))
+      }
+
+      if (isTRUE(igrid)) {
         draw_x = draw_y = TRUE
         fine_x = fine_y = FALSE
-      } else if (is.character(grid)) {
-        draw_x = grepl("x", grid, fixed = TRUE) || grepl("X", grid, fixed = TRUE)
-        draw_y = grepl("y", grid, fixed = TRUE) || grepl("Y", grid, fixed = TRUE)
-        fine_x = grepl("x", grid, fixed = TRUE)
-        fine_y = grepl("y", grid, fixed = TRUE)
+      } else if (is.character(igrid)) {
+        draw_x = grepl("x", igrid, fixed = TRUE) || grepl("X", igrid, fixed = TRUE)
+        draw_y = grepl("y", igrid, fixed = TRUE) || grepl("Y", igrid, fixed = TRUE)
+        fine_x = grepl("x", igrid, fixed = TRUE)
+        fine_y = grepl("y", igrid, fixed = TRUE)
       } else {
-        # an unevaluated call (issue #193) or a function
-        gfun = if (is.function(grid)) grid else eval(grid)
-        if (is.function(gfun)) {
-          # the sides that get an axis, by the same rules as above
-          gsides = Filter(function(s) {
-            if (isTRUE(facet.args[["free"]])) return(!identical(.axes, "none"))
-            draw_facet_axis(
-              s, ii, .fwa, framed = isTRUE(frame.plot), axes = .axes
-            )
-          }, 1:2)
-          call_accepted(gfun, list(
-            col = gcol, lty = glty, lwd = glwd, ifacet = ii, sides = gsides
-          ))
-        }
         draw_x = draw_y = FALSE
       }
 

@@ -103,3 +103,28 @@ expect_snapshot_plot(f, label = "grid_function_base")
 g = TRUE
 f = function() tinyplot(mpg ~ wt, data = mtcars, grid = g)
 expect_snapshot_plot(f, label = "grid_variable")
+
+# ... or computed by a call
+opts = list(grid = TRUE)
+f = function() tinyplot(mpg ~ wt, data = mtcars, grid = opts$grid)
+expect_snapshot_plot(f, label = "grid_variable")
+expect_error(plt(mpg ~ wt, data = mtcars, grid = paste0("z", "z")), "grid")
+
+# Call that returns a grid function. It must see the local variables (incl. ones
+# with the same name as our internals, like `x`), and `col` must not be matched
+# to `colour`
+f = function() {
+  make_grid = function(h) function(colour = "red", ...) abline(h = h, col = colour)
+  x = 20
+  tinyplot(mpg ~ wt, data = mtcars, facet = ~am, grid = make_grid(x))
+}
+expect_snapshot_plot(f, label = "grid_function_local")
+
+# free facets all have their own axes, even if the theme only has outer ones
+sides_seen = list()
+plt(
+  mpg ~ wt, data = mtcars, facet = ~cyl, facet.args = list(free = TRUE),
+  theme = "minimal",
+  grid = function(ifacet, sides) sides_seen[[ifacet]] <<- sides
+)
+expect_equal(sides_seen, list(1:2, 1:2, 1:2))

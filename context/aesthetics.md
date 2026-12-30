@@ -24,8 +24,8 @@ for custom values, e.g. `pch = c(1, 16) ~ sex`.
   without fitting one line per `z`.
 - Numeric variables: gradient (`col`, `bg`) or bubbles (`cex`), without a
   split. A numeric `by` that nothing shows as a gradient is a plain grouping
-  variable, e.g. `y ~ time | id, col = ~z`. Missing values are grey, see
-  `gradient_colors()`.
+  variable, e.g. `y ~ time | id, col = ~z`. Missing values get
+  `tpar("col.na")`, see `gradient_colors()`.
 - `fill = "by"` follows `by`. `fill = 0.3`, and any default fill set by a type,
   follows `col`, or `by` if `col` is fixed.
 - `| factor(z)` and `pch = ~z` count as the same variable (`same_aes_var()`).

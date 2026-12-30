@@ -142,8 +142,9 @@ where the formatting is also better._
   `opts$grid`, and finds the user's local variables. Previously, these gave an
   error or no grid. (#785 @grantmcdermott)
 - Plots coloured by a numeric variable, e.g. `y ~ x | z`, no longer error if
-  that variable has missing values, which are now drawn in grey, or is constant.
-  (#784, #787 @grantmcdermott)
+  that variable has missing values or is constant. Missing values are drawn in
+  grey, which can be changed with the new `col.na` parameter, e.g.
+  `tpar(col.na = "pink")`. (#784, #787 @grantmcdermott)
 - Bubble size legends of grouped plots are now visible under the "dark" theme.
   (#782 @grantmcdermott)
 - `par(pch = )` is no longer ignored after a `tinytheme()` reset, and `lty` no

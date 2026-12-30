@@ -25,7 +25,8 @@
 #'   points, text, and simple lines), and a bubble plot for `cex` (points and
 #'   text). They are treated as categories by `pch`, `lty` and `lwd`. Use
 #'   `factor()` to get discrete groups in all cases. Missing values are grey in
-#'   a gradient, if they are kept, e.g. with `na.action = na.pass`.
+#'   a gradient, if they are kept, e.g. with `na.action = na.pass`. See `col.na`
+#'   in [`tpar`] for changing this colour.
 #' - Each variable gets its own legend. A custom legend title applies to the
 #'   first one.
 #' - Types that derive their fill or layout from a single variable (`"tile"`,

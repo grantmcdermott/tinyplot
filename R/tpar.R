@@ -59,6 +59,7 @@
 #' * `col.cap`: Character specifying the colour of the plot caption. Defaults to `"black"`.
 #' * `col.xaxs`, `col.yaxs`: Characters (or integers) specifying the colour of the x- and y-axis tick labels, respectively. Both default to `NULL`, whereby the shared `col.axis` value is used instead.
 #' * `col.default`: Default colour for single-group displays (i.e. plots without a `by` grouping). Can be `NULL`, a length-1 character colour, or a length-1 numeric index into `palette.qualitative`. Defaults to `NULL`, in which case the first colour of the active qualitative palette is used (or base `palette()[1]`, typically black, if no theme is set). A character value sets the single-group colour independently of the multi-group palette. A numeric value `i` selects the `i`th colour of `palette.qualitative` as the single-group default; a *negative* index additionally drops that colour from the palette used for grouped plots. For example, `col.default = -1` paired with `palette.qualitative = "Okabe-Ito"` uses black (the leading palette colour) for single-group plots and an Okabe-Ito-minus-black palette for grouped plots, avoiding the need to maintain a separate "no-black" palette.
+#' * `col.na`: Colour for missing values in a colour gradient, i.e. if `col`, `fill` or `by` is a numeric variable. Can be a length-1 character or (integer) numeric, or `NA` for no colour, which leaves fills empty and hides points. Follows the transparency of the gradient. Defaults to `"grey50"`.
 #' * `font.cap`: Integer specifying the font face for the plot caption (`1` = plain, `2` = bold, `3` = italic, `4` = bold italic). Defaults to `1`.
 #' * `line.cap`: Numeric specifying the margin line on which to draw the caption. If `NULL` (default), computed automatically based on the available bottom margin.
 #' * `dynmar`: Logical indicating whether `tinyplot` should attempt dynamic adjustment of margins to reduce whitespace and/or account for spacing of text elements (e.g., long horizontal y-axis labels). Note that this parameter is tightly coupled to internal `tinythemes()` logic and should _not_ be adjusted manually unless you really know what you are doing or don't mind risking unintended consequences to your plot.
@@ -291,6 +292,7 @@ known_tpar = c(
     "cex.ylab",
     "col.cap",
     "col.default",
+    "col.na",
     "col.xaxs",
     "col.yaxs",
     "cairo",
@@ -395,6 +397,12 @@ assert_tpar = function(.tpar) {
     assert_true(length(col.default) == 1, name = "length(col.default)==1")
   }
 
+  col.na = .tpar[["col.na"]]
+  if (!is.null(col.na) && !(length(col.na) == 1 &&
+      (is.na(col.na) || is.character(col.na) || is.numeric(col.na)))) {
+    stop("col.na needs to be a single colour or NA", call. = FALSE)
+  }
+
   facet.col = .tpar[["facet.col"]]
   if (!is.null(facet.col)) {
     if (!is.null(facet.col) && !is.numeric(facet.col) && !is.character(facet.col)) {
@@ -476,6 +484,9 @@ init_tpar = function(rm_hook = FALSE) {
   # Default colour for single-group displays (NULL defers to the first
   # qualitative palette colour, or base palette()[1] if no theme is active)
   .tpar[["col.default"]] = if (is.null(getOption("tinyplot_col.default"))) NULL else getOption("tinyplot_col.default")
+
+  # Colour for missing values in a gradient
+  .tpar[["col.na"]] = if (is.null(getOption("tinyplot_col.na"))) "grey50" else getOption("tinyplot_col.na")
 
   # Legend justification
   .tpar[["ljust"]] = if (is.null(getOption("tinyplot_ljust"))) "left" else getOption("tinyplot_ljust")

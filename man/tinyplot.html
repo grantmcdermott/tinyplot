@@ -1237,7 +1237,10 @@ a logical indicating whether a box should be drawn around the plot. Can also use
 <p>a character string controlling which axes get grid lines and at what resolution. Uppercase letters (<code>“X”</code>, <code>“Y”</code>, <code>“XY”</code>) draw grid lines at the standard axis tick positions (with the latter equivalent to <code>TRUE</code>), while lowercase letters (<code>“x”</code>, <code>“y”</code>, <code>“xy”</code>) draw a finer grid with additional lines at the midpoints between ticks. (Note: the finer grid has no effect on log-scale axes, since tick positions already include intermediate values.)</p>
 </li>
 <li>
-<p>a panel grid plotting function like <code>grid()</code>. Note that this argument replaces the <code>panel.first</code> and <code>panel.last</code> arguments from base <code>plot()</code> and tries to make the process more seamless with better default behaviour. The default behaviour is determined by (and can be set globally through) the value of <code>tpar(“grid”)</code>.</p>
+<p>a panel grid plotting function like <code>grid()</code>.</p>
+</li>
+<li>
+<p>a function that draws a custom grid, e.g.&nbsp;<code>function(col, …) abline(h = 0, col = col)</code>. It is called once per facet, after the plot window has been set up but before the data are drawn, and again if the window is resized. The following arguments are passed on, if the function names them: <code>col</code>, <code>lty</code> and <code>lwd</code>, the grid line settings of the current theme; <code>ifacet</code>, the index of the current facet; and <code>sides</code>, the sides of this facet where axes go (1 = bottom, 2 = left), which can differ if only the outer facets have axes. Note that this argument replaces the <code>panel.first</code> and <code>panel.last</code> arguments from base <code>plot()</code> and tries to make the process more seamless with better default behaviour. The default behaviour is determined by (and can be set globally through) the value of <code>tpar(“grid”)</code>.</p>
 </li>
 </ul>
 </td>

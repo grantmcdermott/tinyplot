@@ -2011,6 +2011,8 @@ tinyplot.default = function(
 
   if (!null_by && isTRUE(by_continuous)) {
     by_range = finite_range(datapoints$by)
+    col_na = na_color(col)
+    bg_na = na_color(bg)
   }
 
   ## Outer loop over the facets
@@ -2018,8 +2020,8 @@ tinyplot.default = function(
     idata = split_data[[i]]
     if (!null_by) {
       if (isTRUE(by_continuous)) {
-        idata[["col"]] = gradient_colors(col, idata$by, by_range)
-        idata[["bg"]] = gradient_colors(bg, idata$by, by_range)
+        idata[["col"]] = gradient_colors(col, idata$by, by_range, col_na)
+        idata[["bg"]] = gradient_colors(bg, idata$by, by_range, bg_na)
         idata = list(idata)
       }
     } else {

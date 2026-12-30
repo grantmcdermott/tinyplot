@@ -708,7 +708,7 @@ prepare_legend = function(settings) {
     empty_by_gradient = is.null(lgnd_labs)
     # any bubble legend then gets the colour for missing values, as in the plot
     if (empty_by_gradient) for (a in c("col", "bg")) {
-      settings[[a]] = gradient_colors(settings[[a]], rep(NA_real_, ncolors), 0:1)
+      settings[[a]] = rep(na_color(settings[[a]]), ncolors)
     }
   }
   legend_gradient = isTRUE(by_continuous) && !empty_by_gradient

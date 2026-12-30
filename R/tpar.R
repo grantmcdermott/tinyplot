@@ -397,9 +397,7 @@ assert_tpar = function(.tpar) {
     assert_true(length(col.default) == 1, name = "length(col.default)==1")
   }
 
-  col.na = .tpar[["col.na"]]
-  if (!is.null(col.na) && !(length(col.na) == 1 &&
-      (is.na(col.na) || is.character(col.na) || is.numeric(col.na)))) {
+  if (length(.tpar[["col.na"]]) > 1) {
     stop("col.na needs to be a single colour or NA", call. = FALSE)
   }
 

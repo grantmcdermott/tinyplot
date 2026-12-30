@@ -1467,7 +1467,7 @@ arguments passed to <code>model.frame</code> when extracting the data from <code
 <p>Discrete variables split the data into further groups, but only if the plot type draws that aesthetic. For example, <code>pch = ~z</code> has no effect on a regression line, so a <code>type = “lm”</code> layer ignores it.</p>
 </li>
 <li>
-<p>Numeric variables give a colour gradient for <code>col</code> and <code>bg</code> (supported for points, text, and simple lines), and a bubble plot for <code>cex</code> (points and text). They are treated as categories by <code>pch</code>, <code>lty</code> and <code>lwd</code>. Use <code>factor()</code> to get discrete groups in all cases.</p>
+<p>Numeric variables give a colour gradient for <code>col</code> and <code>bg</code> (supported for points, text, and simple lines), and a bubble plot for <code>cex</code> (points and text). They are treated as categories by <code>pch</code>, <code>lty</code> and <code>lwd</code>. Use <code>factor()</code> to get discrete groups in all cases. Missing values are grey in a gradient, if they are kept, e.g.&nbsp;with <code>na.action = na.pass</code>. See <code>col.na</code> in <code>tpar</code> for changing this colour.</p>
 </li>
 <li>
 <p>Each variable gets its own legend. A custom legend title applies to the first one.</p>

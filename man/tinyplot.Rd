@@ -804,7 +804,7 @@ regression line, so a \code{type = "lm"} layer ignores it.
 points, text, and simple lines), and a bubble plot for \code{cex} (points and
 text). They are treated as categories by \code{pch}, \code{lty} and \code{lwd}. Use
 \code{factor()} to get discrete groups in all cases. Missing values are grey in
-a gradient, if they are kept with \code{na.action = na.pass}.
+a gradient, if they are kept, e.g. with \code{na.action = na.pass}.
 \item Each variable gets its own legend. A custom legend title applies to the
 first one.
 \item Types that derive their fill or layout from a single variable (\code{"tile"},

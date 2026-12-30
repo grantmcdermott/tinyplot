@@ -156,6 +156,25 @@ finite_range = function(x, default = c(0, 1)) {
 }
 
 
+# Look up the gradient colours (`vals`) of a numeric variable, with `na` (see
+# na_color()) for missing values
+gradient_colors = function(vals, z, range, na) {
+  if (is.null(vals)) return(NULL)
+  cols = vals[round(rescale_num(z, from = range, to = c(1, 100)))]
+  cols[!is.finite(z)] = na
+  cols
+}
+
+
+# Colour for missing values in a gradient: the theme's `col.na`, as transparent as
+# the gradient itself. Fixed colours, e.g. `col = "red"`, stay the same.
+na_color = function(vals) {
+  if (length(unique(vals)) < 2L) return(vals[1L])
+  alpha = col2rgb(vals[1L], alpha = TRUE)[4L] / 255
+  adjustcolor(get_tpar("col.na", "grey50"), alpha.f = alpha)
+}
+
+
 # Rescale numeric (used for continuous legends, etc.)
 rescale_num = function(x, from = NULL, to = NULL) {
   if (is.null(from)) from = range(x)

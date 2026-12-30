@@ -197,15 +197,18 @@ expect_error(
 )
 
 # a numeric fill alone is a gradient without any groups, but still has a legend.
-# Missing values are left unfilled
+# Missing values are filled in grey
 f = function() plt(
   Temp ~ Day, data = airquality, fill = ~Ozone, pch = 21, cex = 1.5,
   na.action = na.pass
 )
 expect_snapshot_plot(f, label = "aes_fill_gradient_na")
 
-# missing values in the main (numeric) grouping variable
-f = function() plt(Temp ~ Day | Ozone, data = airquality, na.action = na.pass)
+# missing values in the main (numeric) grouping variable, with a custom colour
+f = function() plt(
+  Temp ~ Day | Ozone, data = airquality, na.action = na.pass, pch = 19,
+  theme = list("clean", col.na = "black")
+)
 expect_snapshot_plot(f, label = "aes_by_gradient_na")
 
 # a constant gets the middle of the gradient

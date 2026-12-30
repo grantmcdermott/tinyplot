@@ -24,7 +24,9 @@
 #' - Numeric variables give a colour gradient for `col` and `bg` (supported for
 #'   points, text, and simple lines), and a bubble plot for `cex` (points and
 #'   text). They are treated as categories by `pch`, `lty` and `lwd`. Use
-#'   `factor()` to get discrete groups in all cases.
+#'   `factor()` to get discrete groups in all cases. Missing values are grey in
+#'   a gradient, if they are kept, e.g. with `na.action = na.pass`. See `col.na`
+#'   in [`tpar`] for changing this colour.
 #' - Each variable gets its own legend. A custom legend title applies to the
 #'   first one.
 #' - Types that derive their fill or layout from a single variable (`"tile"`,
@@ -2009,6 +2011,8 @@ tinyplot.default = function(
 
   if (!null_by && isTRUE(by_continuous)) {
     by_range = finite_range(datapoints$by)
+    col_na = na_color(col)
+    bg_na = na_color(bg)
   }
 
   ## Outer loop over the facets
@@ -2016,9 +2020,8 @@ tinyplot.default = function(
     idata = split_data[[i]]
     if (!null_by) {
       if (isTRUE(by_continuous)) {
-        by_idx = round(rescale_num(idata$by, from = by_range, to = c(1, 100)))
-        idata[["col"]] = col[by_idx]
-        idata[["bg"]] = bg[by_idx]
+        idata[["col"]] = gradient_colors(col, idata$by, by_range, col_na)
+        idata[["bg"]] = gradient_colors(bg, idata$by, by_range, bg_na)
         idata = list(idata)
       }
     } else {

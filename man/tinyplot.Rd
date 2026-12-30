@@ -803,7 +803,9 @@ regression line, so a \code{type = "lm"} layer ignores it.
 \item Numeric variables give a colour gradient for \code{col} and \code{bg} (supported for
 points, text, and simple lines), and a bubble plot for \code{cex} (points and
 text). They are treated as categories by \code{pch}, \code{lty} and \code{lwd}. Use
-\code{factor()} to get discrete groups in all cases.
+\code{factor()} to get discrete groups in all cases. Missing values are grey in
+a gradient, if they are kept, e.g. with \code{na.action = na.pass}. See \code{col.na}
+in \code{\link{tpar}} for changing this colour.
 \item Each variable gets its own legend. A custom legend title applies to the
 first one.
 \item Types that derive their fill or layout from a single variable (\code{"tile"},

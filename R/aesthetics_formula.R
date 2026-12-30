@@ -446,7 +446,8 @@ by_aesthetics_mapped = function(settings) {
     aes[["ramps"]][[a]] = list(
       column = paste0("aes_", key),
       range = finite_range(x),
-      vals = vals[[a]]
+      vals = vals[[a]],
+      na = na_color(vals[[a]])
     )
   }
 
@@ -467,7 +468,7 @@ is_alpha_fill = function(x) {
 
 ramp_colors = function(ramp, idata) {
   z = idata[[ramp[["column"]]]]
-  ramp[["vals"]][round(rescale_num(z, from = ramp[["range"]], to = c(1, 100)))]
+  gradient_colors(ramp[["vals"]], z, ramp[["range"]], ramp[["na"]])
 }
 
 

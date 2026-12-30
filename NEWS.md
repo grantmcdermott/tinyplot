@@ -129,6 +129,8 @@ where the formatting is also better._
   Several symbols, e.g. `theme = list("clean", pch = c(16, 1))`, are used in
   order and recycled over the groups.
 
+- Plots coloured by a numeric variable, e.g. `y ~ x | z`, no longer error if
+  that variable has missing values or is constant. (#784 @grantmcdermott)
 - Bubble size legends of grouped plots are now visible under the "dark" theme.
   (#782 @grantmcdermott)
 - `par(pch = )` is no longer ignored after a `tinytheme()` reset, and `lty` no

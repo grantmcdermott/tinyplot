@@ -149,6 +149,13 @@ more_than_n_unique = function(x, n, small_vec_len = 1e3L) {
 }
 
 
+# Range of finite values, with a safe fallback for all-nonfinite inputs
+finite_range = function(x, default = c(0, 1)) {
+  x = x[is.finite(x)]
+  if (length(x)) range(x) else default
+}
+
+
 # Rescale numeric (used for continuous legends, etc.)
 rescale_num = function(x, from = NULL, to = NULL) {
   if (is.null(from)) from = range(x)
@@ -223,6 +230,14 @@ split_cells = function(datapoints, split_by = FALSE) {
     iby = if (is.null(rows)) by else by[rows]
     lapply(split(rows %||% seq_along(by), iby), take)
   })
+}
+
+
+# Is this expression a call that might draw something, e.g. `grid()`? If so, it
+# must not be evaluated until the plot window is ready. Not the case for a
+# function definition, which is a call as well.
+is_plot_call = function(expr) {
+  is.call(expr) && !identical(expr[[1L]], as.name("function"))
 }
 
 

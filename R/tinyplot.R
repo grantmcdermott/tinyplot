@@ -379,6 +379,14 @@
 #'      has no effect on log-scale axes, since tick positions already include
 #'      intermediate values.)
 #'    - a panel grid plotting function like `grid()`.
+#'    - a function that draws a custom grid, e.g. `function(col, ...) abline(h =
+#'      0, col = col)`. It is called once per facet, after the plot window has
+#'      been set up but before the data are drawn, and again if the window is
+#'      resized. The following arguments are passed on, if the function names
+#'      them: `col`, `lty` and `lwd`, the grid line settings of the
+#'      current theme; `ifacet`, the index of the current facet; and `sides`, the
+#'      sides of this facet where axes go (1 = bottom, 2 = left), which can
+#'      differ if only the outer facets have axes.
 #'   Note that this argument replaces the `panel.first` and `panel.last`
 #'   arguments from base `plot()` and tries to make the process more seamless
 #'   with better default behaviour. The default behaviour is determined by (and
@@ -924,6 +932,13 @@ tinyplot.default = function(
   # issues. Let sanitize_legend handle it
   if (!missing(legend) && is.symbol(substitute(legend))) {
     legend = legend
+  }
+
+  ## A call like `grid()` must wait until the plot window is ready (#193), but
+  ## should still find the user's own variables then.
+  grid_expr = substitute(grid)
+  if (is_plot_call(grid_expr)) {
+    grid = structure(grid_expr, envir = parent.frame())
   }
 
   #
@@ -1714,7 +1729,7 @@ tinyplot.default = function(
         lwd = lwd,
         col = col,
         bg = bg,
-        gradient = by_continuous,
+        gradient = legend_gradient,
         cex = lgnd_cex,
         has_sub = has_sub,
         has_cap = has_cap,
@@ -1923,6 +1938,7 @@ tinyplot.default = function(
       cap = cap,
       type = type,
       type_hints = type_hints,
+      type_info = type_info,
       xlab = xlab,
       x = x, xmax = xmax, xmin = xmin,
       ylab = ylab,
@@ -1961,6 +1977,7 @@ tinyplot.default = function(
       cap = cap,
       type = type,
       type_hints = type_hints,
+      type_info = type_info,
       xlab = xlab,
       x = datapoints$x, xmax = datapoints$xmax, xmin = datapoints$xmin,
       ylab = ylab,
@@ -1990,12 +2007,15 @@ tinyplot.default = function(
 
   if (direct_labels_flag) .dl_info = lapply(seq_along(split_data), function(x) vector("list", ngrps))
 
+  if (!null_by && isTRUE(by_continuous)) {
+    by_range = finite_range(datapoints$by)
+  }
+
   ## Outer loop over the facets
   for (i in seq_along(split_data)) {
     idata = split_data[[i]]
     if (!null_by) {
       if (isTRUE(by_continuous)) {
-        by_range = range(datapoints$by, na.rm = TRUE)
         by_idx = round(rescale_num(idata$by, from = by_range, to = c(1, 100)))
         idata[["col"]] = col[by_idx]
         idata[["bg"]] = bg[by_idx]
@@ -2288,6 +2308,13 @@ tinyplot.formula = function(
     }
   }
 
+  ## a call like `grid()` must wait until the plot window is ready (#193), but
+  ## should still find the user's own variables then
+  grid_expr = substitute(grid)
+  if (is_plot_call(grid_expr)) {
+    grid = structure(grid_expr, envir = parent.frame())
+  }
+
   ## placeholder for legend title
   legend_args = list(x = NULL)
 
@@ -2463,7 +2490,7 @@ tinyplot.formula = function(
     axes = axes,
     frame.plot = frame.plot,
     asp = asp,
-    grid = substitute(grid), # issue #193
+    grid = grid,
     legend_args = legend_args,
     aes_vars = aes_vars,
     pch = pch,

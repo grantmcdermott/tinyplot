@@ -67,6 +67,7 @@ draw_facet_window(
   cap,
   type,
   type_hints = NULL,
+  type_info = NULL,
   xlab,
   x,
   xmax,

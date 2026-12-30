@@ -212,6 +212,13 @@ expect_snapshot_plot(f, label = "aes_by_gradient_na")
 f = function() plt(mpg ~ wt | z, data = transform(mtcars, z = 3.7), pch = 19)
 expect_snapshot_plot(f, label = "aes_by_gradient_constant")
 
+# entirely missing gradient: no legend for it, but keep the one for bubble sizes
+f = function() plt(
+  mpg ~ wt | z, data = transform(mtcars, z = NA_real_), cex = ~hp,
+  na.action = na.pass
+)
+expect_snapshot_plot(f, label = "aes_by_gradient_all_na")
+
 #
 ## errors and warnings -----
 #

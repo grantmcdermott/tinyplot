@@ -82,3 +82,43 @@ expect_snapshot_plot(f, label = "grid_func_facet")
 
 expect_error(plt(wt ~ mpg, mtcars, grid = "zz"))
 expect_error(plt(wt ~ mpg, mtcars, grid = "abc"))
+
+# custom grid function: theme settings, facet index, and sides with an axis
+f = function() {
+  custom = function(col, lty, lwd, ifacet, sides) {
+    abline(h = 20, col = col, lty = lty, lwd = lwd)
+    usr = par("usr")
+    text(usr[2], usr[4], paste0(ifacet, ": ", toString(sides)), adj = c(1.1, 1.5))
+  }
+  tinyplot(mpg ~ wt, data = mtcars, facet = ~gear, facet.args = list(ncol = 2),
+           grid = custom, theme = "minimal")
+}
+expect_snapshot_plot(f, label = "grid_function_facets")
+
+# default method: drawing calls must wait for the plot window
+f = function() tinyplot(mtcars$wt, mtcars$mpg, grid = grid())
+expect_snapshot_plot(f, label = "grid_call_default")
+
+# formula method: value computed by a call
+opts = list(grid = TRUE)
+f = function() tinyplot(mpg ~ wt, data = mtcars, grid = opts$grid)
+expect_snapshot_plot(f, label = "grid_variable")
+
+# Call that returns a grid function. It must see the local variables (incl. ones
+# with the same name as our internals, like `x`), and only gets the arguments that
+# it names, i.e. no `col` for `colour`
+f = function() {
+  make_grid = function(h) function(colour = "red", ...) abline(h = h, col = colour)
+  x = 20
+  tinyplot(mpg ~ wt, data = mtcars, facet = ~am, grid = make_grid(x))
+}
+expect_snapshot_plot(f, label = "grid_function_local")
+
+# Types that draw their own axes must still report them. (Not a snapshot, since
+# `sides` would just be empty, without any error)
+spine_sides = NULL
+plt(
+  Species ~ Sepal.Width, data = iris, type = "spineplot",
+  grid = function(sides) spine_sides <<- sides
+)
+expect_equal(spine_sides, 1:2)

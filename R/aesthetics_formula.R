@@ -445,7 +445,7 @@ by_aesthetics_mapped = function(settings) {
     if (!is.numeric(x)) next
     aes[["ramps"]][[a]] = list(
       column = paste0("aes_", key),
-      range = range(x, na.rm = TRUE),
+      range = finite_range(x),
       vals = vals[[a]]
     )
   }
@@ -551,9 +551,11 @@ aes_legend_specs = function(settings) {
       s[a] = list(if (a %in% mine) vals[[a]] else neutral(a))
     }
     if (is.numeric(x)) {
-      s[["gradient"]] = TRUE
       if (!"col" %in% mine) s[["col"]] = s[["bg"]]
-      s[["lgnd_labs"]] = gradient_legend_labs(x, length(s[["col"]]))
+      labs = gradient_legend_labs(x, length(s[["col"]]))
+      if (is.null(labs)) next
+      s[["gradient"]] = TRUE
+      s[["lgnd_labs"]] = labs
     } else {
       s[["lgnd_labs"]] = levels(x)
       n = nlevels(x)

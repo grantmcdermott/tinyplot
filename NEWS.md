@@ -135,7 +135,7 @@ where the formatting is also better._
 - Mapping `fill` (alone) to a numeric variable, e.g. `y ~ x, fill = ~z`, now
   draws the gradient legend. (@grantmcdermott)
 - Plots coloured by a numeric variable, e.g. `y ~ x | z`, no longer error if
-  that variable has missing values. (@grantmcdermott)
+  that variable has missing values or is constant. (@grantmcdermott)
 - Bubble size legends of grouped plots are now visible under the "dark" theme.
   (#782 @grantmcdermott)
 - `par(pch = )` is no longer ignored after a `tinytheme()` reset, and `lty` no

@@ -208,6 +208,10 @@ expect_snapshot_plot(f, label = "aes_fill_gradient_na")
 f = function() plt(Temp ~ Day | Ozone, data = airquality, na.action = na.pass)
 expect_snapshot_plot(f, label = "aes_by_gradient_na")
 
+# a constant gets the middle of the gradient
+f = function() plt(mpg ~ wt | z, data = transform(mtcars, z = 3.7), pch = 19)
+expect_snapshot_plot(f, label = "aes_by_gradient_constant")
+
 #
 ## errors and warnings -----
 #

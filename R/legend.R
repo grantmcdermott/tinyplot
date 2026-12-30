@@ -619,7 +619,9 @@ gradient_legend_labs = function(x, ncolors, nlabs = 5) {
   xrange = range(ux)
   px = pretty(xrange, n = nlabs)
   px = px[px >= xrange[1] & px <= xrange[2]]
-  if (length(ux) == 2 && all(ux %in% px)) {
+  if (length(ux) == 1) {
+    px = ux
+  } else if (length(ux) == 2 && all(ux %in% px)) {
     px = ux
   } else if (length(px) > nlabs) {
     px = px[seq_along(px) %% 2 == 0]

@@ -153,6 +153,8 @@ more_than_n_unique = function(x, n, small_vec_len = 1e3L) {
 rescale_num = function(x, from = NULL, to = NULL) {
   if (is.null(from)) from = range(x)
   if (is.null(to)) to = c(0, 1)
+  # constant values go in the middle
+  if (isTRUE(diff(from) == 0)) return(x * 0 + mean(to))
   (x - from[1]) / diff(from) * diff(to) + to[1]
 }
 

@@ -75,6 +75,9 @@ where the formatting is also better._
   example, `fill = 0.3` is a transparent black under `theme = "minimal"`, rather
   than pink. For rectangles and polygons, `fill = "by"` is a light tint (light
   grey for black) that no longer hides the borders. (#788 @grantmcdermott)
+- Themes like `"minimal"` and `"broadsheet"` no longer repeat colours if there
+  are more groups than colours in their palette. They switch to a sequential
+  palette instead, as other themes already did. (#788 @grantmcdermott)
 - A single `cex` value is no longer mistaken for a bubble plot if the data has
   only one row. (@grantmcdermott)
 - Legend labels for date groups, e.g. `y ~ x | date`, are no longer attached to

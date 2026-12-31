@@ -71,6 +71,9 @@ where the formatting is also better._
 
 ### Bug fixes
 
+- Fills without groups now use the theme's default colour, like borders. For
+  example, `fill = 0.3` is a transparent black under `theme = "minimal"`, rather
+  than pink. (#788 @grantmcdermott)
 - A single `cex` value is no longer mistaken for a bubble plot if the data has
   only one row. (@grantmcdermott)
 - Legend labels for date groups, e.g. `y ~ x | date`, are no longer attached to

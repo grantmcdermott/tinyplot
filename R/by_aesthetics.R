@@ -169,11 +169,14 @@ by_bg = function(bg, fill, col, palette, alpha, by_ordered, by_continuous, ngrps
     }
     # Mirror by_col(): a relative col.default trims the grouped palette, so
     # grouped fills stay in step with grouped line colours.
+    col_default = NULL
     if (!ordered && !gradient) {
-      pal_theme = resolve_col_default(get_tpar("col.default", default = NULL), pal_theme)[["palette"]]
+      cd = resolve_col_default(get_tpar("col.default", default = NULL), pal_theme)
+      pal_theme = cd[["palette"]]
+      if (ngrps == 1L && is.null(palette)) col_default = cd[["col_default"]]
     }
     # Resolve opaque (alpha = 1); any user alpha is layered on below.
-    bg = resolve_palette_colors(
+    bg = col_default %||% resolve_palette_colors(
       palette = palette,
       theme_palette = pal_theme,
       ngrps = ngrps,

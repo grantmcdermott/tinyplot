@@ -527,11 +527,6 @@ resolve_palette_colors = function(palette, theme_palette, ngrps, ordered, gradie
       if (use_sequential) {
         palette_choice = get_tpar("palette.sequential", default = NULL)
       }
-    } else if (is.character(theme_palette) && ngrps > length(theme_palette) &&
-               !ordered && !gradient) {
-      # Likewise for a vector of colours, incl. a named palette that has lost its
-      # leading colour to a negative `col.default`
-      palette_choice = get_tpar("palette.sequential", default = NULL) %||% "Viridis"
     }
   }
 

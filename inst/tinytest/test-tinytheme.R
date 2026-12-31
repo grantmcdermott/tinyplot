@@ -321,9 +321,3 @@ expect_equal(tinytheme_get(), "float3")
 tinytheme_unregister("float3")
 
 tinytheme()
-
-# more groups than theme colours: switch to a sequential palette
-f = function() {
-  plt(1:9, 1:9, by = factor(1:9), pch = 19, cex = 2, theme = "minimal")
-}
-expect_snapshot_plot(f, label = "tinytheme_many_groups")

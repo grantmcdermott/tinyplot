@@ -42,13 +42,9 @@ expect_snapshot_plot(f, label = "rect_gradient_fill")
 
 # fills without groups follow the theme's default colour, like borders
 f = function() {
-  op = par(mfrow = c(1, 2))
-  on.exit(par(op))
-  for (fill in list(0.3, "by")) {
-    plt(
-      xmin = 1:3, xmax = 2:4, ymin = 0, ymax = 1:3,
-      type = "rect", fill = fill, theme = "minimal"
-    )
-  }
+  plt(
+    xmin = 1:3, xmax = 2:4, ymin = 0, ymax = 1:3,
+    type = "rect", fill = 0.3, theme = "minimal"
+  )
 }
 expect_snapshot_plot(f, label = "rect_fill_single_group")

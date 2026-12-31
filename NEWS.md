@@ -73,8 +73,7 @@ where the formatting is also better._
 
 - Fills without groups now use the theme's default colour, like borders. For
   example, `fill = 0.3` is a transparent black under `theme = "minimal"`, rather
-  than pink. For rectangles and polygons, `fill = "by"` is a light tint (light
-  grey for black) that no longer hides the borders. (#788 @grantmcdermott)
+  than pink. (#788 @grantmcdermott)
 - Themes like `"minimal"` and `"broadsheet"` no longer repeat colours if there
   are more groups than colours in their palette. They switch to a sequential
   palette instead, as other themes already did. (#788 @grantmcdermott)

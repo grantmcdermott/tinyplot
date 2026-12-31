@@ -146,7 +146,8 @@ by_bg = function(bg, fill, col, palette, alpha, by_ordered, by_continuous, ngrps
   # base fill, and defer to the "by" palette for the base colour itself. Applying
   # alpha last -- after lightening -- means a fill request blends a light tint
   # toward the background rather than darkening a saturated base (issue #646).
-  if (!is.null(bg) && length(bg) == 1 && is.numeric(bg) && bg >= 0 && bg <= 1) {
+  bg_is_alpha = !is.null(bg) && length(bg) == 1 && is.numeric(bg) && bg >= 0 && bg <= 1
+  if (bg_is_alpha) {
     alpha = bg
     bg = "by"
   }
@@ -169,11 +170,14 @@ by_bg = function(bg, fill, col, palette, alpha, by_ordered, by_continuous, ngrps
     }
     # Mirror by_col(): a relative col.default trims the grouped palette, so
     # grouped fills stay in step with grouped line colours.
+    col_default = NULL
     if (!ordered && !gradient) {
-      pal_theme = resolve_col_default(get_tpar("col.default", default = NULL), pal_theme)[["palette"]]
+      cd = resolve_col_default(get_tpar("col.default", default = NULL), pal_theme)
+      pal_theme = cd[["palette"]]
+      if (ngrps == 1L && is.null(palette)) col_default = cd[["col_default"]]
     }
     # Resolve opaque (alpha = 1); any user alpha is layered on below.
-    bg = resolve_palette_colors(
+    bg = col_default %||% resolve_palette_colors(
       palette = palette,
       theme_palette = pal_theme,
       ngrps = ngrps,
@@ -216,6 +220,10 @@ by_bg = function(bg, fill, col, palette, alpha, by_ordered, by_continuous, ngrps
     if (light_ok) {
       bg = lighten_fill(bg)
     } else if (type == "histogram" && ngrps == 1L) {
+      bg = lighten_fill(bg)
+    } else if (lighten && ngrps == 1L && !gradient && !bg_is_alpha &&
+               type %in% c("rect", "polygon", "polypath")) {
+      # A solid fill in the default colour would hide the borders
       bg = lighten_fill(bg)
     }
     # Layer any user-supplied transparency on top of the (lightened) base fill.
